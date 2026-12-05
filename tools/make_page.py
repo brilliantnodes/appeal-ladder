@@ -83,7 +83,7 @@ TITLES = {
     "A4b": ("A4b · Repeat of A4", "Same path, separate contract; again appealed by the third party."),
     "A1": ("A1 · Successful leader appeal", "Clock says reject → UNDETERMINED. After the flip our appellant appeals; a new round of 11 accepts."),
     "A2": ("A2 · Successful validator appeal", "Clock says accept → ACCEPTED. After the flip our appellant appeals; the jury of 7 overturns it."),
-    "A3": ("A3 · The ladder: validator appeal, then leader appeal", "Two flips inside one appeal window. The validator appeal succeeded; the chain then refused the second step (CanNotAppeal) on the 47-seat UNDETERMINED outcome, recorded as \"path not reached\"."),
+    "A3": ("A3 · The ladder: validator appeal, then leader appeal", "Two flips inside one appeal window. The validator appeal succeeded; the chain then refused the second step (CanNotAppeal, by 22:05:41 UTC) on the 47-seat UNDETERMINED outcome, recorded as \"path not reached\"."),
     "A4": ("A4 · Successful leader-timeout appeal", "Only the first leader is slow. The third-party appellant appeals; the same committee minus that leader accepts."),
     "A5": ("A5 · Unsuccessful leader-timeout appeals", "Every leader is slow. The third-party appellant keeps appealing; each new leader times out too."),
     "smoke_T": ("Observed before registration · smoke_T", "Unplanned: four chained leader-timeout appeals by the third party (bonds 1030 → 9430)."),
@@ -126,7 +126,7 @@ def scenario(sid):
         rows.append(f'<tr{cls}><td>{r}</td><td>{E(short(lab))}</td><td class="num">{len(cells)}</td><td class="num">{E(fmt(ch))}</td><td class="num">{E(fmt(si)) if simok else "—"}</td><td>{mark}</td></tr>')
     detail = "".join(f'<tr{"" if (x["chain"] == x["sim"] or not simok) else " class=diff"}><td>{x["round"]}</td><td class="mono">{E(x["address"])}</td><td class="num">{x["chain"]}</td><td class="num">{x["sim"] if simok else "—"}</td></tr>' for x in c["per_round"])
     note = (f'{c["addresses_compared"]} addresses, {c["address_mismatches"]} differ by total; {len(c["per_round"])} (round, address) cells, {c["round_mismatches"]} differ. Invariants: {E(str(c.get("invariants")))}.'
-            if simok else f'Under the transaction\'s declared budget the simulator raises <span class="mono">{E(c["sim_error"][:110])}</span>: the chain re-executed with {max(c["committees"])} seats (the simulator table\'s round-6 size) and funded it beyond that budget. Post hoc, with appealRounds ≥ 2, the simulator reproduces every validator credit (compare-posthoc.json).')
+            if simok else f'Under the transaction\'s declared budget (appealRounds 0, raised to 1 by our harness for the appeal) the simulator raises <span class="mono">{E(c["sim_error"][:110])}</span>: the chain re-executed with {max(c["committees"])} seats (the simulator table\'s round-6 size, and about the active set of 48; which rule produced 47 is not established) and funded it beyond that budget. Post hoc, with appealRounds ≥ 2, the simulator reproduces every validator credit (compare-posthoc.json).')
     bonds = []
     for b in c["bonds"]:
         who = b.get("appealer") or b.get("appellant") or ""
@@ -183,7 +183,7 @@ def main():
 <p>Every validator reads the current time from Cloudflare's public <span class="mono">/cdn-cgi/trace</span>. The contract's rule changes at flip times written into the transaction itself, so anyone can see on chain why each vote went the way it did. The original committee votes before the flip; the appeal jury votes after it. These are <b>induced</b> successful appeals: real Bradbury validators and the protocol's own success record, but the appellant knew the outcome. They test fee accounting on the successful paths, not whether appeals correct a faulty majority.</p></div>
 </section>
 <section class="card alert"><h2>The finding for GenLayer: who pays the appellant</h2>
-<p>On every successful leader-type appeal (5 of 5) the chain penalised the <b>original round's leader</b> to fund the appellant's profit: <span class="mono">ValidatorPenaltyRecorded</span> 4025 = <span class="mono">LeaderCorrectionCharged</span> appellantBonus 3450 + gainBound 575 on a leader appeal, 1975 = 1650 + 325 on a leader-timeout appeal. The simulator has no such penalty: it charges the reward to the sender. Fee credits match it exactly; the penalty side does not. Draft reports in <a href="https://github.com/brilliantnodes/appeal-ladder/tree/main/issues">issues/</a> (not opened).</p></section>
+<p>On every successful leader-type appeal (4 of 4 registered and repeat runs, plus smoke_T2) the chain penalised the <b>original round's leader</b>; the penalty's appellantBonus part equals the appellant's profit: <span class="mono">ValidatorPenaltyRecorded</span> 4025 = <span class="mono">LeaderCorrectionCharged</span> appellantBonus 3450 + gainBound 575 on a leader appeal, 1975 = 1650 + 325 on a leader-timeout appeal. The simulator has no such penalty: it charges the reward to the sender. That the penalty funds the profit is our inference. Fee credits match it exactly; the penalty side does not. Draft reports in <a href="https://github.com/brilliantnodes/appeal-ladder/tree/main/issues">issues/</a> (not opened).</p></section>
 <h2>Registered scenarios</h2>
 {"".join(scenario(s) for s in order if s in ("A1","A2","A3","A4","A5"))}
 <h2>Unplanned repeats</h2>
@@ -198,7 +198,7 @@ def main():
 <section class="card"><h2>Limits</h2><ul>
 <li>Bradbury testnet on one day; one to three transactions per path. Nothing about mainnet or Clarke.</li>
 <li>Induced appeals: the overturn follows a public clock rule, not a faulty majority.</li>
-<li>The simulator models time-unit fees only. Execution budget, receipt and storage fees are outside the comparison. Txid-less burn events were searched for the penalised leaders and not found up to block 832790.</li>
+<li>The simulator models time-unit fees only. Execution budget, receipt and storage fees are outside the comparison. Txid-less burn events were scanned over blocks 832000–832934; none concerns the penalised leaders.</li>
 <li>The binary checks script, the penalty comparison, the post-hoc budget run and the repeats were decided after the data were seen.</li>
 <li>GENPerTimeUnit is 1 wei on Bradbury, so every amount here is in time units and economically negligible.</li>
 </ul></section>

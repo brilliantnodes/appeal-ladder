@@ -1,16 +1,16 @@
-# Draft issue (not opened): successful leader / leader-timeout appeals penalise the original leader on chain; the simulator charges the sender instead
+# Draft issue (not opened): successful leader / leader-timeout appeals penalise the original leader on chain; the simulator has no such penalty
 
 **Repo:** genlayerlabs/genlayer-fee-distribution-simulator (at `101c31e`) · **Network:** Bradbury testnet, chain 4221, 5 Dec 2026
 **Severity guess:** high for the specification (who funds the appellant's reward differs on every successful leader-type appeal); negligible value at testnet prices (GENPerTimeUnit = 1 wei).
 
 ## Observed
 
-On every successful leader appeal and successful leader-timeout appeal we produced (5 of 5), the settlement transaction emits, indexed by the GenLayer txId:
+On every successful leader appeal and successful leader-timeout appeal we observed (A1, A4 and repeats A1b, A4b: 4 of 4; plus smoke_T2, sent before our design was registered), the settlement transaction emits, indexed by the GenLayer txId:
 
 - `ValidatorPenaltyRecorded(txId, round=0, validator=<round-0 leader>, penaltyAmount)`
 - `LeaderCorrectionCharged(txId, sourceRound=0, leader=<same>, sourceRotation=0, appellantBonus, gainBound)`
 
-with `penaltyAmount = appellantBonus + gainBound`, and `appellantBonus` equal to the appellant's profit (`AppealerRewardsWithdrawn.profitAmount`, = 1.5 × bond).
+with `penaltyAmount = appellantBonus + gainBound`, and `appellantBonus` equal to the appellant's profit (`AppealerRewardsWithdrawn.profitAmount`, = 1.5 × bond). That the penalty funds the profit is our inference; we did not compute the sender's net cost on chain.
 
 | Path | GenLayer txId | Settlement EVM tx (block, log index) | Penalised leader | penalty | appellantBonus | gainBound |
 |---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@ with `penaltyAmount = appellantBonus + gainBound`, and `appellantBonus` equal to
 | leader-timeout appeal | 0x6581aef7…ee75 | 0x164a764d…706d (832527, logs 1–2) | 0x860f65B8…B225 | 1975 | 1650 | 325 |
 
 Budgets: leader 100 / validator 200 time units, rotations [0]; bonds 2300 (leader appeal) and 1100 (leader-timeout appeal).
-We found no `ValidatorFeePenaltyBurned`, `BurnAccrued`, `ForfeitedRewardsBurned` or `SharelessFeesBurned` for these leaders up to block 832790, so where the `gainBound` part goes is not visible to us.
+Scanning blocks 832000–832934 for `ValidatorFeePenaltyBurned`, `ForfeitedRewardsBurned`, `SharelessFeesBurned` and `BurnAccrued` found none on these leaders (only two epoch-level `BurnAccrued` pairs, at 832370 and 832721), so where the `gainBound` part goes is not visible to us.
 
 On successful **validator** appeals (txIds 0xc97ef274…dff, 0x264423f9…a773, 0x4200a716…1de) there is no such event, although the appellant's profit (2100) is also paid.
 
@@ -33,7 +33,9 @@ On successful **validator** appeals (txIds 0xc97ef274…dff, 0x264423f9…a773, 
 
 ```bash
 git clone https://github.com/brilliantnodes/appeal-ladder && cd appeal-ladder
+npm install
 git clone https://github.com/genlayerlabs/genlayer-fee-distribution-simulator vendor/sim && git -C vendor/sim checkout 101c31e
+python3 -m venv .venv && .venv/bin/pip install -r vendor/sim/requirements.txt
 (cd vendor/sim && NET=bradbury ../../.venv/bin/python ../../tools/compare.py A1 A4)   # see "penalties" in data/bradbury/compare.json
 ```
 

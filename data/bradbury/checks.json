@@ -148,7 +148,7 @@
   },
   "jury pay": {
    "pass": true,
-   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs the simulator's rule 200 each (simulator could not run)",
+   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs 200 each; the simulator raised under the declared budget; post hoc it agrees (compare-posthoc.json)",
    "registered": true
   },
   "per-seat rules (our hand-coded rule; simulator did not run)": {
@@ -195,7 +195,7 @@
   },
   "jury pay": {
    "pass": true,
-   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs the simulator's rule 200 each (simulator could not run)",
+   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs 200 each; the simulator raised under the declared budget; post hoc it agrees (compare-posthoc.json)",
    "registered": true
   },
   "per-seat rules (our hand-coded rule; simulator did not run)": {
@@ -405,7 +405,7 @@
   },
   "jury pay": {
    "pass": true,
-   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs the simulator's rule 200 each (simulator could not run)",
+   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs 200 each; the simulator raised under the declared budget; post hoc it agrees (compare-posthoc.json)",
    "registered": true
   },
   "per-seat rules (our hand-coded rule; simulator did not run)": {
@@ -428,8 +428,8 @@
   "pre-registered transactions exact (fee credits)": "3 of 5",
   "registered checks passed (pre-registered runs)": "22 of 22",
   "unplanned repeats exact": "2 of 3",
-  "fee credits equal per address": "39 of 39",
-  "leader penalties the simulator does not model": "5 of 5",
+  "fee credits equal per address": "22 of 22 registered, 17 of 17 repeats",
+  "leader penalty not modelled by the simulator (post hoc)": "4 of 4 successful leader-type appeals (A1, A4, A1b, A4b), and smoke_T2",
   "successful appeals observed": "7"
  }
 }

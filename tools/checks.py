@@ -135,7 +135,7 @@ def checks_for(sid):
     if jury:
         cells = [x for x in c["per_round"] if x["round"] in jury]
         if c.get("sim_error"):
-            out["jury pay"] = {"pass": all(x["chain"] == V for x in cells), "detail": f"{len(cells)} jurors: chain {[x['chain'] for x in cells]} vs the simulator's rule {V} each (simulator could not run)"}
+            out["jury pay"] = {"pass": all(x["chain"] == V for x in cells), "detail": f"{len(cells)} jurors: chain {[x['chain'] for x in cells]} vs {V} each; the simulator raised under the declared budget; post hoc it agrees (compare-posthoc.json)"}
         else:
             out["jury pay"] = {"pass": all(x["chain"] == x["sim"] for x in cells), "detail": f"{len(cells)} jurors: chain {[x['chain'] for x in cells]}, simulator {[x['sim'] for x in cells]}"}
     else:
@@ -169,14 +169,22 @@ def tally(ids):
 re_, rn, rp, rt = tally(REGISTERED)
 pe, pn, pp, pt = tally(REPEATS)
 pens = [p for s in REGISTERED + REPEATS + ["smoke_T2"] if s in CMP for p in CMP[s].get("penalties", [])]
-addr = sum(CMP[s]["addresses_compared"] for s in REGISTERED + REPEATS if s in CMP and not CMP[s].get("sim_error"))
-addr_ok = addr - sum(CMP[s]["address_mismatches"] for s in REGISTERED + REPEATS if s in CMP and not CMP[s].get("sim_error"))
+def addr_pool(ids):
+    n = sum(CMP[s]["addresses_compared"] for s in ids if s in CMP and not CMP[s].get("sim_error"))
+    return n - sum(CMP[s]["address_mismatches"] for s in ids if s in CMP and not CMP[s].get("sim_error")), n
+
+
+ra_ok, ra_n = addr_pool(REGISTERED)
+pa_ok, pa_n = addr_pool(REPEATS)
+pen_runs = [s for s in REGISTERED + REPEATS if s in CMP and CMP[s].get("penalties")]
+pen_diff = [s for s in pen_runs if CMP[s].get("penalty_mismatches")]
+lt_appeals = [s for s in REGISTERED + REPEATS if s in CMP and any(l in ("APPEAL_LEADER_SUCCESSFUL", "APPEAL_LEADER_TIMEOUT_SUCCESSFUL") for l in (CMP[s].get("labels_final") or []))]
 out["_headline"] = {
     "pre-registered transactions exact (fee credits)": f"{re_} of {rn}",
     "registered checks passed (pre-registered runs)": f"{rp} of {rt}",
     "unplanned repeats exact": f"{pe} of {pn}",
-    "fee credits equal per address": f"{addr_ok} of {addr}",
-    "leader penalties the simulator does not model": f"{len(pens)} of {len(pens)}",
+    "fee credits equal per address": f"{ra_ok} of {ra_n} registered, {pa_ok} of {pa_n} repeats",
+    "leader penalty not modelled by the simulator (post hoc)": f"{len(pen_diff)} of {len(lt_appeals)} successful leader-type appeals ({', '.join(lt_appeals)}), and smoke_T2",
     "successful appeals observed": str(sum(1 for s in REGISTERED + REPEATS if s in CMP for l in (CMP[s].get("labels_final") or CMP[s].get("labels") or []) if l.endswith("_SUCCESSFUL") and "UNSUCCESSFUL" not in l)),
 }
 json.dump(out, open(os.path.join(D, "checks.json"), "w"), indent=1)
