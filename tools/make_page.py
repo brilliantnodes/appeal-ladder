@@ -16,6 +16,17 @@ SCAN = "https://scan.bradbury.genlayer.com"
 E = html.escape
 
 RT = PRED.get("_round_type_hypothesis", {})
+OURS = {a["appellant"].lower() for t in ST["tx"].values() for a in t.get("appeals", []) if a.get("appellant")}
+
+
+def labels_of(c):
+    if c.get("labels_final"):
+        return c["labels_final"]
+    labels = list(c.get("labels") or [])
+    for i, l in enumerate(labels):
+        if l in ("APPEAL_VALIDATOR_SUCCESSFUL", "APPEAL_LEADER_SUCCESSFUL") and i > 0 and labels[i - 1] == "NORMAL_ROUND":
+            labels[i - 1] = "SKIP_ROUND"
+    return labels
 COLORS = {"SKIP": "#6b7280", "SUCCESSFUL": "#10b981", "UNSUCCESSFUL": "#f59e0b", "NORMAL": "#60a5fa", "LEADER_TIMEOUT": "#f472b6", "SPLIT": "#a78bfa"}
 
 
@@ -41,7 +52,7 @@ def short(label):
 
 def ribbon(sid):
     c = CMP.get(sid, {})
-    labels = c.get("labels_final") or []
+    labels = labels_of(c)
     sizes = c.get("committees") or []
     rts = c.get("chain_round_types") or []
     cells = []
@@ -67,9 +78,12 @@ def ribbon(sid):
 
 
 TITLES = {
+    "A1b": ("A1b · Repeat of A1", "Same path, separate contract, a few minutes later."),
+    "A2b": ("A2b · Repeat of A2", "Same path, separate contract, a few minutes later."),
+    "A4b": ("A4b · Repeat of A4", "Same path, separate contract; again appealed by the third party."),
     "A1": ("A1 · Successful leader appeal", "Clock says reject → UNDETERMINED. After the flip our appellant appeals; a new round of 11 accepts."),
     "A2": ("A2 · Successful validator appeal", "Clock says accept → ACCEPTED. After the flip our appellant appeals; the jury of 7 overturns it."),
-    "A3": ("A3 · The ladder: validator appeal, then leader appeal", "Two flips inside one appeal window: 5 → jury 7 → 11 → leader appeal → 23."),
+    "A3": ("A3 · The ladder: validator appeal, then leader appeal", "Two flips inside one appeal window. The validator appeal succeeded; the chain then refused the second step (CanNotAppeal) on the 47-seat UNDETERMINED outcome, recorded as \"path not reached\"."),
     "A4": ("A4 · Successful leader-timeout appeal", "Only the first leader is slow. The third-party appellant appeals; the same committee minus that leader accepts."),
     "A5": ("A5 · Unsuccessful leader-timeout appeals", "Every leader is slow. The third-party appellant keeps appealing; each new leader times out too."),
     "smoke_T": ("Observed before registration · smoke_T", "Unplanned: four chained leader-timeout appeals by the third party (bonds 1030 → 9430)."),
@@ -88,15 +102,29 @@ def scenario(sid):
     t = ST["tx"][sid]
     title, sub = TITLES.get(sid, (sid, ""))
     exact = c["address_mismatches"] == 0 and c["round_mismatches"] == 0 and c.get("invariants") == "pass"
-    badge = '<span class="badge ok">exact</span>' if exact else ('<span class="badge warn">attribution only</span>' if c.get("attribution_only") else '<span class="badge bad">differs</span>')
+    badge = '<span class="badge ok">exact</span>' if exact else '<span class="badge warn">simulator could not run</span>' if c.get("sim_error") else ('<span class="badge warn">attribution only</span>' if c.get("attribution_only") else '<span class="badge bad">differs</span>')
+    from collections import Counter
+    simok = not c.get("sim_error")
+    labels = labels_of(c)
     rows = []
-    for x in c["per_round"]:
-        cls = "" if x["chain"] == x["sim"] else ' class="diff"'
-        rows.append(f'<tr{cls}><td>{x["round"]}</td><td class="mono">{E(x["address"][:8])}…{E(x["address"][-4:])}</td><td class="num">{x["chain"]}</td><td class="num">{x["sim"]}</td></tr>')
+    rounds = sorted({x["round"] for x in c["per_round"]})
+    for r in rounds:
+        cells = [x for x in c["per_round"] if x["round"] == r]
+        ch = Counter(x["chain"] for x in cells)
+        si = Counter(x["sim"] for x in cells)
+        fmt = lambda cn: ", ".join(f"{v}×{k}" if v > 1 else f"{k}" for k, v in sorted(cn.items(), key=lambda kv: -kv[0]))
+        same = all(x["chain"] == x["sim"] for x in cells) if simok else None
+        mark = "✓" if same else ("—" if same is None else "≠")
+        cls = "" if same in (True, None) else ' class="diff"'
+        lab = labels[r] if r < len(labels) else ""
+        rows.append(f'<tr{cls}><td>{r}</td><td>{E(short(lab))}</td><td class="num">{len(cells)}</td><td class="num">{E(fmt(ch))}</td><td class="num">{E(fmt(si)) if simok else "—"}</td><td>{mark}</td></tr>')
+    detail = "".join(f'<tr{"" if (x["chain"] == x["sim"] or not simok) else " class=diff"}><td>{x["round"]}</td><td class="mono">{E(x["address"])}</td><td class="num">{x["chain"]}</td><td class="num">{x["sim"] if simok else "—"}</td></tr>' for x in c["per_round"])
+    note = (f'{c["addresses_compared"]} addresses, {c["address_mismatches"]} differ by total; {len(c["per_round"])} (round, address) cells, {c["round_mismatches"]} differ. Invariants: {E(str(c.get("invariants")))}.'
+            if simok else f'The simulator could not process this record: <span class="mono">{E(c["sim_error"][:110])}</span>. The chain re-executed with {max(c["committees"])} seats; the simulator budgets the 11 its table gives. Per-seat rules are checked instead (see the checks above).')
     bonds = []
     for b in c["bonds"]:
         who = b.get("appealer") or b.get("appellant") or ""
-        tag = "ours" if who.lower() in [a.lower() for a in ST.get("appellants", [])] else ("third party" if who else "")
+        tag = "our appellant" if who.lower() in OURS else ("third party 0xD20E…" if who else "")
         amt = b.get("amount") or b.get("bondAmount") or ""
         extra = ""
         if b["event"] == "AppealBondResolved":
@@ -113,13 +141,14 @@ def scenario(sid):
   {ribbon(sid)}
   <div class="chks">{chk_html}</div>
   <div class="grid2">
-    <div><h4>Payout per round and address (wei of time units)</h4>
-      <table><thead><tr><th>round</th><th>validator</th><th>chain</th><th>simulator</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
-      <p class="dim">{c["addresses_compared"]} addresses, {c["address_mismatches"]} differ by total; {len(c["per_round"])} (round, address) cells, {c["round_mismatches"]} differ. Invariants: {E(str(c.get("invariants")))}.</p>
+    <div><h4>Payout per round (time units; GENPerTimeUnit = 1 wei)</h4>
+      <table><thead><tr><th>round</th><th>label</th><th>seats</th><th>chain paid</th><th>simulator</th><th></th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+      <p class="dim">{note}</p>
+      <details><summary>Every address</summary><table><thead><tr><th>round</th><th>validator</th><th>chain</th><th>simulator</th></tr></thead><tbody>{detail}</tbody></table></details>
     </div>
     <div><h4>Bond events</h4><ul class="bonds">{"".join(bonds) or "<li class=dim>none</li>"}</ul>
       <h4>Transaction</h4><p>{tx_link(t["txId"])} · sent {E(t["sentAt"][:19])} UTC · args <span class="mono">{E(json.dumps(t["args"]))}</span></p>
-      <p class="dim">Simulator labels: {E(", ".join(c.get("labels_final") or []))}</p>
+      <p class="dim">Simulator labels: {E(", ".join(labels_of(c)))}</p>
     </div>
   </div>
 </section>'''

@@ -225,10 +225,40 @@
    "detail": "0 address and 0 round mismatches"
   }
  },
+ "A4b": {
+  "SKIP round unpaid": {
+   "pass": true,
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+  },
+  "appellant return = bond \u00d7 2.5": {
+   "pass": true,
+   "detail": "bond 1100 success True return 2750"
+  },
+  "150% leader fee": {
+   "pass": true,
+   "detail": "leader part of round 2 (isLeader events): chain 150, expected 1.5 \u00d7 100 = 150; the leader also gets 200 as a validator"
+  },
+  "bond = formula": {
+   "pass": true,
+   "detail": "first bond 1100 vs leader_timeout formula 1100; all bonds ['1100']"
+  },
+  "chain round types = labels": {
+   "pass": true,
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_TIMEOUT_SUCCESSFUL/12; 2:LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND/7"
+  },
+  "jury pay": {
+   "pass": null,
+   "detail": "no validator jury on this path"
+  },
+  "transaction exact": {
+   "pass": true,
+   "detail": "0 address and 0 round mismatches"
+  }
+ },
  "_headline": {
-  "registered transactions exact": "3 of 5",
-  "binary checks passed": "24 of 26",
-  "payouts equal (per address, where the simulator ran)": "22 of 22",
-  "successful appeals observed": "4"
+  "registered transactions exact": "4 of 6",
+  "binary checks passed": "29 of 31",
+  "payouts equal (per address, where the simulator ran)": "27 of 27",
+  "successful appeals observed": "5"
  }
 }

@@ -22,11 +22,34 @@ These are **induced** successful appeals. They are successful in the protocol's 
 
 ## Results
 
-RESULTS_TABLE
+**Headline:** registered transactions exact: **4 of 6**; binary checks passed: **29 of 31**; payouts equal (per address, where the simulator ran): **27 of 27**; successful appeals observed: **5**.
+
+| ID | Path | Seats per round | Simulator labels (chain round types) | Payouts chain = simulator | Appellant | Checks passed | On chain |
+|---|---|---|---|---|---|---|---|
+| A1 | Successful leader appeal | 5 → – → 11 | SKIP (2), A·LEADER✓ (10), NORMAL (1) | 12 of 12 addresses; 16 of 16 round cells | ours | 4 of 4 | [0x63756e9f…](https://scan.bradbury.genlayer.com/tx/0x63756e9f2915be92ff3ac70a7170d5b790e79deb4f08fb49849d83586417a0ac) re-checked ✓ |
+| A2 | Successful validator appeal | 5 → 7 → 47 | SKIP (2), A·VALIDATOR✓ (8), NORMAL (1) | simulator could not run (committee 47 vs 11); per-seat rules match | ours | 6 of 7 | [0xc97ef274…](https://scan.bradbury.genlayer.com/tx/0xc97ef274e7e8db6e0e28a22657d0d6ce9bf6a0a72799476809f7e7f352b5edff)  |
+| A3 | Ladder: validator appeal, then leader appeal | 5 → 7 → 47 | SKIP (2), A·VALIDATOR✓ (8), NORMAL (1) | simulator could not run (committee 47 vs 11); per-seat rules match | ours; 2nd step refused (CanNotAppeal) | 6 of 7 | [0x4200a716…](https://scan.bradbury.genlayer.com/tx/0x4200a7166c6df623fcfdab20ce29186551b86219b55bb724a37063615d7fb1de)  |
+| A4 | Successful leader-timeout appeal (third-party appellant) | 1 → – → 4 | SKIP (2), A·LT✓ (12), LT 150 prev NORMAL (7) | 5 of 5 addresses; 5 of 5 round cells | third party | 5 of 5 | [0x9b5d6770…](https://scan.bradbury.genlayer.com/tx/0x9b5d67701cdfb47613b2434a1443766e51c90acbf5eadc2dbaa78099f19218ac) re-checked ✓ |
+| A4b | Repeat of A4 | 1 → – → 4 | SKIP (2), A·LT✓ (12), LT 150 prev NORMAL (7) | 5 of 5 addresses; 5 of 5 round cells | third party | 5 of 5 | [0xab0d0fff…](https://scan.bradbury.genlayer.com/tx/0xab0d0fffd6af3a029beaf3b8e700ab78743dd761f358717ba3f9484637c4b542)  |
+| A5 | Chained unsuccessful leader-timeout appeals (third party) | 1, then 4 × [–, 1] | LT 50% (5), then 4 × [A·LT✗ (13), LT 50 prev A·BOND (6)] | 5 of 5 addresses; 5 of 5 round cells | third party | 3 of 3 | [0x7e7947db…](https://scan.bradbury.genlayer.com/tx/0x7e7947db95800b105199e683faf93d2a1fbfadfe425d9d745a520437bfc9e289)  |
+| smoke_T | Observed before registration: chained leader-timeout appeals | 1, then 4 × [–, 1] | LT 50% (5), then 4 × [A·LT✗ (13), LT 50 prev A·BOND (6)] | 5 of 5 addresses; 5 of 5 round cells | third party | 3 of 3 | [0x5244533a…](https://scan.bradbury.genlayer.com/tx/0x5244533ac5a31bf1bb8e6590d16562b2a83cef060bb9f6501493b43a1bacb9e5) re-checked ✓ |
+| smoke_T2 | Observed before registration: successful leader-timeout appeal | 1 → – → 4 | SKIP (2), A·LT✓ (12), LT 150 prev NORMAL (7) | 5 of 5 addresses; 5 of 5 round cells | third party | 5 of 5 | [0x6581aef7…](https://scan.bradbury.genlayer.com/tx/0x6581aef7b554dec20ccb4751689caafe10ee42754d8fc48cde3456ca7babee75) re-checked ✓ |
+
+"–" marks a leader or leader-timeout appeal: there is no jury on chain (the simulator uses an all-NA placeholder round). Round-type codes in brackets are the chain's last `RoundTypeAssigned`; every one matched the pre-registered hypothesis.
 
 ### Findings
 
-FINDINGS
+1. **Where the simulator can read the record, the chain pays exactly what it says, including on successful appeals.** The successful leader appeal (A1, A1b), the successful leader-timeout appeal (A4, A4b) and four chained unsuccessful leader-timeout appeals (A5) match address by address and round by round, and all invariants pass. So do the two unplanned paths recorded before registration (smoke_T, nine rounds; smoke_T2).
+2. **The appealed round is skipped, as the simulator predicts.** In every successful appeal the original round's validators were paid nothing for that round and the chain marked it round type 2 (SKIP): 5 seats in A1, A2 and A3, the timed-out leader in A4. This was the key falsifiable prediction (DESIGN §4).
+3. **The appellant gets 2.5 × the bond back.** `AppealBondResolved.returnAmount` was exactly bond × 5 // 2 on every successful appeal: 5750 on a 2300 bond (A1), 3500 on 1400 (A2, A3), 2750 on 1100 (A4, paid to the third party). Failed bonds were forfeited and split as the simulator says (A5: the next leader gets half).
+4. **The 150% leader fee after a successful leader-timeout appeal is real:** the new leader got 150 (1.5 × 100) plus 200 as a validator; the induced round was the same committee minus the timed-out leader (4 seats).
+5. **New: after a successful validator appeal, Bradbury re-executes with 47 seats, not the 11 in the simulator's round-size table** (A2, A2b and A3). That is almost the whole active set: we saw 48 distinct validators across all our transactions. The simulator cannot process such a record (it raises "Fee pot overdrawn: credits (14400) exceed pot (9750)"), so these transactions are not counted as exact. The chain's per-seat payments still follow the simulator's per-seat rules on every seat (skipped round 0, jurors 200 each, leader 300 and members 200).
+6. **New: the chain then refuses any further appeal.** A3's registered second step (a leader appeal on the 47-seat UNDETERMINED outcome) was refused with `CanNotAppeal()`; logged as "path not reached". A plausible reason, not verified: the next round would need more validators than the network has.
+7. **New: round types are written twice.** At appeal start the chain assigns the *unsuccessful* type (9, 11, 13); on success it rewrites it to the successful one (8, 10, 12) and rewrites the appealed round to 2. All 12 codes matched the pre-registered hypothesis.
+8. **New: a third-party appellant** (section below) appeals every leader timeout within seconds and chains appeals.
+9. **The appeal window is not reset by an appeal:** `appealDeadline` moved only by the appeal's processing time (8–27 s), confirming the design review's reading.
+10. **Smaller notes.** `UnifiedBudgetRefund` was emitted three times with identical values on the validator-appeal paths (A2, A3), extending Mutu-s's F7 (twice on S3); indexers that sum it will triple-count. Only Mutu-s's SDK header (`# v0.4.0`, `py-genlayer:kzybg95x…`) deployed our contract on Bradbury; the Studio header and `py-genlayer:latest` ended FINISHED_WITH_ERROR. With leader 100, our slow leader was timed out 77 s after activation.
+
 
 ## The third-party appellant
 

@@ -2218,5 +2218,126 @@
   "sim_sender_cost": 109300,
   "dao": 2,
   "developer": 6
+ },
+ "A4b": {
+  "segments": [
+   "leader_timeout",
+   "leader_appeal",
+   "rotation"
+  ],
+  "sender": "0x1f84ff56f47b142a167d24026662df615948c27f",
+  "appellants": [
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d"
+  ],
+  "committees": [
+   1,
+   7,
+   4
+  ],
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "labels_final": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "invariants": "pass",
+  "chain_round_types": [
+   2,
+   12,
+   7
+  ],
+  "per_address": [
+   {
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 350,
+    "sim": 350
+   },
+   {
+    "address": "0x490d67973adb18235b062671cda20c76dd27e9f1",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0x6eb53260b0a5d7755a54d3de38aee28d5b0853ec",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "address": "0x77aae1971413200077e05a08f89367fa69cc1b09",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 200,
+    "sim": 200
+   }
+  ],
+  "address_mismatches": 0,
+  "addresses_compared": 5,
+  "per_round": [
+   {
+    "round": 0,
+    "address": "0x6eb53260b0a5d7755a54d3de38aee28d5b0853ec",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 350,
+    "sim": 350
+   },
+   {
+    "round": 2,
+    "address": "0x490d67973adb18235b062671cda20c76dd27e9f1",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0x77aae1971413200077e05a08f89367fa69cc1b09",
+    "chain": 200,
+    "sim": 200
+   }
+  ],
+  "round_mismatches": 0,
+  "attribution_only": false,
+  "chain_total": 950,
+  "sim_total_validators": 950,
+  "bonds": [
+   {
+    "event": "BondDeposited",
+    "block": 832330,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "1100"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832713,
+    "round": "1",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "1100",
+    "success": "True",
+    "returnAmount": "2750"
+   }
+  ],
+  "sim_appellant_earned": {
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d": 2750
+  },
+  "sim_sender_earned": 5750,
+  "sim_sender_cost": 8350,
+  "dao": 55,
+  "developer": 112
  }
 }
