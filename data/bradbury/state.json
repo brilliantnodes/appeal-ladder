@@ -192,7 +192,10 @@
      "atUnix": 1796507657,
      "at": "2026-12-05T21:54:17.000Z",
      "evmTx": "0x63756e9f2915be92ff3ac70a7170d5b790e79deb4f08fb49849d83586417a0ac",
-     "appellantBalanceBefore": "47975344719983677"
+     "appellantBalanceBefore": "47975344719983677",
+     "appealEvmTx": "0xc5f75e6ce95c7d697faa317c6d686d1f5a616232a2a134256101a6f007dfd887",
+     "appealBlock": 832139,
+     "evmTx_note": "the \"evmTx\" field holds the GenLayer txId returned by genlayer-js appealTransaction, not the appeal EVM transaction; see appealEvmTx (fixed after the final audit, L5)"
     }
    ]
   },
@@ -239,7 +242,10 @@
      "atUnix": 1796507656,
      "at": "2026-12-05T21:54:16.000Z",
      "evmTx": "0xc97ef274e7e8db6e0e28a22657d0d6ce9bf6a0a72799476809f7e7f352b5edff",
-     "appellantBalanceBefore": "50000000000000000"
+     "appellantBalanceBefore": "50000000000000000",
+     "appealEvmTx": "0x9b0943691055baddd2f9cb3918780d03706fe801d7da3041f80116ceb76659ee",
+     "appealBlock": 832136,
+     "evmTx_note": "the \"evmTx\" field holds the GenLayer txId returned by genlayer-js appealTransaction, not the appeal EVM transaction; see appealEvmTx (fixed after the final audit, L5)"
     }
    ]
   },
@@ -286,7 +292,10 @@
      "atUnix": 1796507661,
      "at": "2026-12-05T21:54:21.000Z",
      "evmTx": "0x4200a7166c6df623fcfdab20ce29186551b86219b55bb724a37063615d7fb1de",
-     "appellantBalanceBefore": "45945597369975222"
+     "appellantBalanceBefore": "45945597369975222",
+     "appealEvmTx": "0xe5bba5abcb491bc1a18f3794b634bc708c1465e1bebf6bfcbe79d8d284af6fe2",
+     "appealBlock": 832144,
+     "evmTx_note": "the \"evmTx\" field holds the GenLayer txId returned by genlayer-js appealTransaction, not the appeal EVM transaction; see appealEvmTx (fixed after the final audit, L5)"
     }
    ]
   },
@@ -395,7 +404,10 @@
      "atUnix": 1796508416,
      "at": "2026-12-05T22:06:56.000Z",
      "evmTx": "0xffe6a967f84491d8ab616aaa17815f983dfac1c4f1b126ca515455f2232cbb54",
-     "appellantBalanceBefore": "41896805039942576"
+     "appellantBalanceBefore": "41896805039942576",
+     "appealEvmTx": "0xeb1a23806b6479069533479cc74438ff2985afdc1657b436eb816bf41f1aaa99",
+     "appealBlock": 832440,
+     "evmTx_note": "the \"evmTx\" field holds the GenLayer txId returned by genlayer-js appealTransaction, not the appeal EVM transaction; see appealEvmTx (fixed after the final audit, L5)"
     }
    ]
   },
@@ -442,7 +454,10 @@
      "atUnix": 1796508415,
      "at": "2026-12-05T22:06:55.000Z",
      "evmTx": "0x264423f9bf0a2886a0d223740a528591c427a551abdc5df81f0ee1404beda773",
-     "appellantBalanceBefore": "43921173299958899"
+     "appellantBalanceBefore": "43921173299958899",
+     "appealEvmTx": "0x1cfc5447a800687d531ce336c3ac3afc6d282426ab4563acdf99a32348f42602",
+     "appealBlock": 832435,
+     "evmTx_note": "the \"evmTx\" field holds the GenLayer txId returned by genlayer-js appealTransaction, not the appeal EVM transaction; see appealEvmTx (fixed after the final audit, L5)"
     }
    ]
   },

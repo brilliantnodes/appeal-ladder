@@ -164,3 +164,13 @@ appealed both of our leader-timeout transactions within 3–8 seconds of the tim
 and the exact minimum bond, and chained four appeals on smoke_T (bonds 1030, 2230, 4630, 9430). It did
 not appeal an UNDETERMINED transaction (smoke_U) or an ACCEPTED one (smoke_S0). We report it as a
 finding; we do not know who runs it.
+
+## 10. Corrections after registration (final audit, 5 Dec 2026 ~22:50 UTC)
+
+The text above is kept as registered. Two statements in it turned out wrong or incomplete; the README and
+results page carry the corrected versions, and REVIEWS.md §2 records each change:
+- §6 "Burn and penalty events carry no transaction id and are not fetched": two penalty events,
+  `ValidatorPenaltyRecorded` and `LeaderCorrectionCharged`, do carry the txId and were in our stored logs;
+  they are now compared with the simulator. Txid-less burn events were searched separately (`tools/burns.cjs`).
+- §8 timing: the first counted transaction is A1 at 21:44:17 UTC (block 832039); 21:44:14 was the schedule's T.
+  The registration push is GitHub's push event at 21:44:03 UTC.

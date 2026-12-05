@@ -2,331 +2,434 @@
  "smoke_T": {
   "SKIP round unpaid": {
    "pass": null,
-   "detail": "no skipped round on this path"
+   "detail": "no skipped round on this path",
+   "registered": true
   },
   "appellant return = bond \u00d7 2.5": {
    "pass": true,
-   "detail": "bond 1030 success False return 0; bond 2230 success False return 0; bond 4630 success False return 0; bond 9430 success False return 0"
+   "detail": "bond 1030 success False return 0; bond 2230 success False return 0; bond 4630 success False return 0; bond 9430 success False return 0; simulator's appellant earnings 0",
+   "registered": true
   },
   "150% leader fee": {
    "pass": null,
-   "detail": "not on this path"
+   "detail": "not on this path",
+   "registered": true
   },
   "bond = formula": {
    "pass": true,
-   "detail": "first bond 1030 vs leader_timeout formula 1030; all bonds ['1030', '2230', '4630', '9430']"
+   "detail": "first bond 1030 vs leader_timeout formula 1030; all bonds ['1030', '2230', '4630', '9430']",
+   "registered": true
   },
   "chain round types = labels": {
    "pass": true,
-   "detail": "0:LEADER_TIMEOUT_50_PERCENT/5; 1:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 2:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 3:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 4:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 5:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 6:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 7:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 8:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6"
+   "detail": "0:LEADER_TIMEOUT_50_PERCENT/5; 1:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 2:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 3:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 4:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 5:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 6:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 7:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 8:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6",
+   "registered": true
   },
   "jury pay": {
    "pass": null,
-   "detail": "no validator jury on this path"
+   "detail": "no validator jury on this path",
+   "registered": true
   },
   "transaction exact": {
    "pass": true,
-   "detail": "0 address and 0 round mismatches"
+   "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
+   "registered": true
   }
  },
  "smoke_T2": {
   "SKIP round unpaid": {
    "pass": true,
-   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]",
+   "registered": true
   },
   "appellant return = bond \u00d7 2.5": {
    "pass": true,
-   "detail": "bond 1100 success True return 2750"
+   "detail": "bond 1100 success True return 2750; simulator's appellant earnings 2750",
+   "registered": true
   },
   "150% leader fee": {
    "pass": true,
-   "detail": "leader part of round 2 (isLeader events): chain 150, expected 1.5 \u00d7 100 = 150; the leader also gets 200 as a validator"
+   "detail": "leader part of round 2 (isLeader events): chain 150, expected 1.5 \u00d7 100 = 150; the leader also gets 200 as a validator",
+   "registered": true
   },
   "bond = formula": {
    "pass": true,
-   "detail": "first bond 1100 vs leader_timeout formula 1100; all bonds ['1100']"
+   "detail": "first bond 1100 vs leader_timeout formula 1100; all bonds ['1100']",
+   "registered": true
   },
   "chain round types = labels": {
    "pass": true,
-   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_TIMEOUT_SUCCESSFUL/12; 2:LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND/7"
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_TIMEOUT_SUCCESSFUL/12; 2:LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND/7",
+   "registered": true
   },
   "jury pay": {
    "pass": null,
-   "detail": "no validator jury on this path"
+   "detail": "no validator jury on this path",
+   "registered": true
+  },
+  "leader penalty = simulator": {
+   "pass": false,
+   "detail": "round 0 0x860f65b8: chain penalty 1975, simulator slashed+burned 0",
+   "registered": false
   },
   "transaction exact": {
    "pass": true,
-   "detail": "0 address and 0 round mismatches"
+   "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
+   "registered": true
   }
  },
  "A1": {
   "SKIP round unpaid": {
    "pass": true,
-   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]",
+   "registered": true
   },
   "appellant return = bond \u00d7 2.5": {
    "pass": true,
-   "detail": "bond 2300 success True return 5750"
+   "detail": "bond 2300 success True return 5750; simulator's appellant earnings 5750",
+   "registered": true
   },
   "150% leader fee": {
    "pass": null,
-   "detail": "not on this path"
+   "detail": "not on this path",
+   "registered": true
   },
   "bond = formula": {
    "pass": true,
-   "detail": "first bond 2300 vs leader formula 2300; all bonds ['2300']"
+   "detail": "first bond 2300 vs leader formula 2300; all bonds ['2300']",
+   "registered": true
   },
   "chain round types = labels": {
    "pass": true,
-   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_SUCCESSFUL/10; 2:NORMAL_ROUND/1"
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_SUCCESSFUL/10; 2:NORMAL_ROUND/1",
+   "registered": true
   },
   "jury pay": {
    "pass": null,
-   "detail": "no validator jury on this path"
+   "detail": "no validator jury on this path",
+   "registered": true
+  },
+  "leader penalty = simulator": {
+   "pass": false,
+   "detail": "round 0 0x2fd8b3ce: chain penalty 4025, simulator slashed+burned 0",
+   "registered": false
   },
   "transaction exact": {
    "pass": true,
-   "detail": "0 address and 0 round mismatches"
+   "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
+   "registered": true
   }
  },
  "A2": {
   "SKIP round unpaid": {
    "pass": true,
-   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]",
+   "registered": true
   },
   "appellant return = bond \u00d7 2.5": {
    "pass": true,
-   "detail": "bond 1400 success True return 3500"
+   "detail": "bond 1400 success True return 3500; compared with bond \u00d7 5 // 2 (simulator did not run or no appellant earnings)",
+   "registered": true
   },
   "150% leader fee": {
    "pass": null,
-   "detail": "not on this path"
+   "detail": "not on this path",
+   "registered": true
   },
   "bond = formula": {
    "pass": true,
-   "detail": "first bond 1400 vs validator formula 1400; all bonds ['1400']"
+   "detail": "first bond 1400 vs validator formula 1400; all bonds ['1400']",
+   "registered": true
   },
   "chain round types = labels": {
    "pass": true,
-   "detail": "0:SKIP_ROUND/2; 1:APPEAL_VALIDATOR_SUCCESSFUL/8; 2:NORMAL_ROUND/1"
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_VALIDATOR_SUCCESSFUL/8; 2:NORMAL_ROUND/1",
+   "registered": true
   },
   "jury pay": {
    "pass": true,
-   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs the simulator's rule 200 each (simulator could not run)"
+   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs the simulator's rule 200 each (simulator could not run)",
+   "registered": true
   },
-  "per-seat rules (simulator could not run)": {
+  "per-seat rules (our hand-coded rule; simulator did not run)": {
    "pass": true,
-   "detail": "59 seats checked against the simulator's per-seat rules; differing: []; simulator error: ValueError('Fee pot overdrawn: credits (14400) exceed pot (9750)')"
+   "detail": "59 seats checked against OUR coding of the simulator's per-seat rules (skip 0, juror V, leader L+V, member V), not simulator output; differing: []; simulator error under the declared budget: ValueError('Fee pot overdrawn: credits (14400) exceed pot (9750)'). Post-hoc, with appealRounds >= 2 the simulator itself matches every validator (compare-posthoc.json).",
+   "registered": false
   },
-  "committee sizes = simulator table": {
+  "re-execution seats = 11 (simulator's round index 1)": {
    "pass": false,
-   "detail": "chain committees [5, 7, 47]; the simulator's table gives 5, 7, 11 for this path"
+   "detail": "chain committees [5, 7, 47]; 47 is NORMAL_ROUND_SIZES[3] in the simulator's own table, whereas its labels for this path imply index 1 (11)",
+   "registered": false
   },
   "transaction exact": {
    "pass": false,
-   "detail": "47 address and 54 round mismatches"
+   "detail": "not computed: the simulator raised under the declared budget",
+   "registered": true
   }
  },
  "A3": {
   "SKIP round unpaid": {
    "pass": true,
-   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]",
+   "registered": true
   },
   "appellant return = bond \u00d7 2.5": {
    "pass": true,
-   "detail": "bond 1400 success True return 3500"
+   "detail": "bond 1400 success True return 3500; compared with bond \u00d7 5 // 2 (simulator did not run or no appellant earnings)",
+   "registered": true
   },
   "150% leader fee": {
    "pass": null,
-   "detail": "not on this path"
+   "detail": "not on this path",
+   "registered": true
   },
   "bond = formula": {
    "pass": true,
-   "detail": "first bond 1400 vs validator formula 1400; all bonds ['1400']"
+   "detail": "first bond 1400 vs validator formula 1400; all bonds ['1400']",
+   "registered": true
   },
   "chain round types = labels": {
    "pass": true,
-   "detail": "0:SKIP_ROUND/2; 1:APPEAL_VALIDATOR_SUCCESSFUL/8; 2:NORMAL_ROUND/1"
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_VALIDATOR_SUCCESSFUL/8; 2:NORMAL_ROUND/1",
+   "registered": true
   },
   "jury pay": {
    "pass": true,
-   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs the simulator's rule 200 each (simulator could not run)"
+   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs the simulator's rule 200 each (simulator could not run)",
+   "registered": true
   },
-  "per-seat rules (simulator could not run)": {
+  "per-seat rules (our hand-coded rule; simulator did not run)": {
    "pass": true,
-   "detail": "59 seats checked against the simulator's per-seat rules; differing: []; simulator error: ValueError('Fee pot overdrawn: credits (14400) exceed pot (9750)')"
+   "detail": "59 seats checked against OUR coding of the simulator's per-seat rules (skip 0, juror V, leader L+V, member V), not simulator output; differing: []; simulator error under the declared budget: ValueError('Fee pot overdrawn: credits (14400) exceed pot (9750)'). Post-hoc, with appealRounds >= 2 the simulator itself matches every validator (compare-posthoc.json).",
+   "registered": false
   },
-  "committee sizes = simulator table": {
+  "re-execution seats = 11 (simulator's round index 1)": {
    "pass": false,
-   "detail": "chain committees [5, 7, 47]; the simulator's table gives 5, 7, 11 for this path"
+   "detail": "chain committees [5, 7, 47]; 47 is NORMAL_ROUND_SIZES[3] in the simulator's own table, whereas its labels for this path imply index 1 (11)",
+   "registered": false
   },
   "transaction exact": {
    "pass": false,
-   "detail": "47 address and 54 round mismatches"
+   "detail": "not computed: the simulator raised under the declared budget",
+   "registered": true
   }
  },
  "A4": {
   "SKIP round unpaid": {
    "pass": true,
-   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]",
+   "registered": true
   },
   "appellant return = bond \u00d7 2.5": {
    "pass": true,
-   "detail": "bond 1100 success True return 2750"
+   "detail": "bond 1100 success True return 2750; simulator's appellant earnings 2750",
+   "registered": true
   },
   "150% leader fee": {
    "pass": true,
-   "detail": "leader part of round 2 (isLeader events): chain 150, expected 1.5 \u00d7 100 = 150; the leader also gets 200 as a validator"
+   "detail": "leader part of round 2 (isLeader events): chain 150, expected 1.5 \u00d7 100 = 150; the leader also gets 200 as a validator",
+   "registered": true
   },
   "bond = formula": {
    "pass": true,
-   "detail": "first bond 1100 vs leader_timeout formula 1100; all bonds ['1100']"
+   "detail": "first bond 1100 vs leader_timeout formula 1100; all bonds ['1100']",
+   "registered": true
   },
   "chain round types = labels": {
    "pass": true,
-   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_TIMEOUT_SUCCESSFUL/12; 2:LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND/7"
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_TIMEOUT_SUCCESSFUL/12; 2:LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND/7",
+   "registered": true
   },
   "jury pay": {
    "pass": null,
-   "detail": "no validator jury on this path"
+   "detail": "no validator jury on this path",
+   "registered": true
+  },
+  "leader penalty = simulator": {
+   "pass": false,
+   "detail": "round 0 0x47ae0f52: chain penalty 1975, simulator slashed+burned 0",
+   "registered": false
   },
   "transaction exact": {
    "pass": true,
-   "detail": "0 address and 0 round mismatches"
+   "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
+   "registered": true
   }
  },
  "A5": {
   "SKIP round unpaid": {
    "pass": null,
-   "detail": "no skipped round on this path"
+   "detail": "no skipped round on this path",
+   "registered": true
   },
   "appellant return = bond \u00d7 2.5": {
    "pass": true,
-   "detail": "bond 1100 success False return 0; bond 2300 success False return 0; bond 4700 success False return 0; bond 9500 success False return 0"
+   "detail": "bond 1100 success False return 0; bond 2300 success False return 0; bond 4700 success False return 0; bond 9500 success False return 0; simulator's appellant earnings 0",
+   "registered": true
   },
   "150% leader fee": {
    "pass": null,
-   "detail": "not on this path"
+   "detail": "not on this path",
+   "registered": true
   },
   "bond = formula": {
    "pass": true,
-   "detail": "first bond 1100 vs leader_timeout formula 1100; all bonds ['1100', '2300', '4700', '9500']"
+   "detail": "first bond 1100 vs leader_timeout formula 1100; all bonds ['1100', '2300', '4700', '9500']",
+   "registered": true
   },
   "chain round types = labels": {
    "pass": true,
-   "detail": "0:LEADER_TIMEOUT_50_PERCENT/5; 1:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 2:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 3:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 4:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 5:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 6:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 7:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 8:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6"
+   "detail": "0:LEADER_TIMEOUT_50_PERCENT/5; 1:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 2:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 3:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 4:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 5:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 6:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6; 7:APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL/13; 8:LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND/6",
+   "registered": true
   },
   "jury pay": {
    "pass": null,
-   "detail": "no validator jury on this path"
+   "detail": "no validator jury on this path",
+   "registered": true
   },
   "transaction exact": {
    "pass": true,
-   "detail": "0 address and 0 round mismatches"
+   "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
+   "registered": true
   }
  },
  "A4b": {
   "SKIP round unpaid": {
    "pass": true,
-   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]",
+   "registered": true
   },
   "appellant return = bond \u00d7 2.5": {
    "pass": true,
-   "detail": "bond 1100 success True return 2750"
+   "detail": "bond 1100 success True return 2750; simulator's appellant earnings 2750",
+   "registered": true
   },
   "150% leader fee": {
    "pass": true,
-   "detail": "leader part of round 2 (isLeader events): chain 150, expected 1.5 \u00d7 100 = 150; the leader also gets 200 as a validator"
+   "detail": "leader part of round 2 (isLeader events): chain 150, expected 1.5 \u00d7 100 = 150; the leader also gets 200 as a validator",
+   "registered": true
   },
   "bond = formula": {
    "pass": true,
-   "detail": "first bond 1100 vs leader_timeout formula 1100; all bonds ['1100']"
+   "detail": "first bond 1100 vs leader_timeout formula 1100; all bonds ['1100']",
+   "registered": true
   },
   "chain round types = labels": {
    "pass": true,
-   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_TIMEOUT_SUCCESSFUL/12; 2:LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND/7"
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_TIMEOUT_SUCCESSFUL/12; 2:LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND/7",
+   "registered": true
   },
   "jury pay": {
    "pass": null,
-   "detail": "no validator jury on this path"
+   "detail": "no validator jury on this path",
+   "registered": true
+  },
+  "leader penalty = simulator": {
+   "pass": false,
+   "detail": "round 0 0x6eb53260: chain penalty 1975, simulator slashed+burned 0",
+   "registered": false
   },
   "transaction exact": {
    "pass": true,
-   "detail": "0 address and 0 round mismatches"
+   "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
+   "registered": true
   }
  },
  "A1b": {
   "SKIP round unpaid": {
    "pass": true,
-   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]",
+   "registered": true
   },
   "appellant return = bond \u00d7 2.5": {
    "pass": true,
-   "detail": "bond 2300 success True return 5750"
+   "detail": "bond 2300 success True return 5750; simulator's appellant earnings 5750",
+   "registered": true
   },
   "150% leader fee": {
    "pass": null,
-   "detail": "not on this path"
+   "detail": "not on this path",
+   "registered": true
   },
   "bond = formula": {
    "pass": true,
-   "detail": "first bond 2300 vs leader formula 2300; all bonds ['2300']"
+   "detail": "first bond 2300 vs leader formula 2300; all bonds ['2300']",
+   "registered": true
   },
   "chain round types = labels": {
    "pass": true,
-   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_SUCCESSFUL/10; 2:NORMAL_ROUND/1"
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_SUCCESSFUL/10; 2:NORMAL_ROUND/1",
+   "registered": true
   },
   "jury pay": {
    "pass": null,
-   "detail": "no validator jury on this path"
+   "detail": "no validator jury on this path",
+   "registered": true
+  },
+  "leader penalty = simulator": {
+   "pass": false,
+   "detail": "round 0 0xde5bbcfc: chain penalty 4025, simulator slashed+burned 0",
+   "registered": false
   },
   "transaction exact": {
    "pass": true,
-   "detail": "0 address and 0 round mismatches"
+   "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
+   "registered": true
   }
  },
  "A2b": {
   "SKIP round unpaid": {
    "pass": true,
-   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]",
+   "registered": true
   },
   "appellant return = bond \u00d7 2.5": {
    "pass": true,
-   "detail": "bond 1400 success True return 3500"
+   "detail": "bond 1400 success True return 3500; compared with bond \u00d7 5 // 2 (simulator did not run or no appellant earnings)",
+   "registered": true
   },
   "150% leader fee": {
    "pass": null,
-   "detail": "not on this path"
+   "detail": "not on this path",
+   "registered": true
   },
   "bond = formula": {
    "pass": true,
-   "detail": "first bond 1400 vs validator formula 1400; all bonds ['1400']"
+   "detail": "first bond 1400 vs validator formula 1400; all bonds ['1400']",
+   "registered": true
   },
   "chain round types = labels": {
    "pass": true,
-   "detail": "0:SKIP_ROUND/2; 1:APPEAL_VALIDATOR_SUCCESSFUL/8; 2:NORMAL_ROUND/1"
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_VALIDATOR_SUCCESSFUL/8; 2:NORMAL_ROUND/1",
+   "registered": true
   },
   "jury pay": {
    "pass": true,
-   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs the simulator's rule 200 each (simulator could not run)"
+   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs the simulator's rule 200 each (simulator could not run)",
+   "registered": true
   },
-  "per-seat rules (simulator could not run)": {
+  "per-seat rules (our hand-coded rule; simulator did not run)": {
    "pass": true,
-   "detail": "59 seats checked against the simulator's per-seat rules; differing: []; simulator error: ValueError('Fee pot overdrawn: credits (14400) exceed pot (9750)')"
+   "detail": "59 seats checked against OUR coding of the simulator's per-seat rules (skip 0, juror V, leader L+V, member V), not simulator output; differing: []; simulator error under the declared budget: ValueError('Fee pot overdrawn: credits (14400) exceed pot (9750)'). Post-hoc, with appealRounds >= 2 the simulator itself matches every validator (compare-posthoc.json).",
+   "registered": false
   },
-  "committee sizes = simulator table": {
+  "re-execution seats = 11 (simulator's round index 1)": {
    "pass": false,
-   "detail": "chain committees [5, 7, 47]; the simulator's table gives 5, 7, 11 for this path"
+   "detail": "chain committees [5, 7, 47]; 47 is NORMAL_ROUND_SIZES[3] in the simulator's own table, whereas its labels for this path imply index 1 (11)",
+   "registered": false
   },
   "transaction exact": {
    "pass": false,
-   "detail": "47 address and 54 round mismatches"
+   "detail": "not computed: the simulator raised under the declared budget",
+   "registered": true
   }
  },
  "_headline": {
-  "registered transactions exact": "5 of 8",
-  "binary checks passed": "39 of 42",
-  "payouts equal (per address, where the simulator ran)": "39 of 39",
+  "pre-registered transactions exact (fee credits)": "3 of 5",
+  "registered checks passed (pre-registered runs)": "22 of 22",
+  "unplanned repeats exact": "2 of 3",
+  "fee credits equal per address": "39 of 39",
+  "leader penalties the simulator does not model": "5 of 5",
   "successful appeals observed": "7"
  }
 }

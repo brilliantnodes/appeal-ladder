@@ -18,6 +18,9 @@
   "chain_round_types": [
    1
   ],
+  "penalties": [],
+  "leader_corrections": [],
+  "penalty_mismatches": 0,
   "per_address": [
    {
     "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
@@ -116,6 +119,9 @@
    1,
    9
   ],
+  "penalties": [],
+  "leader_corrections": [],
+  "penalty_mismatches": 0,
   "per_address": [
    {
     "address": "0x24b59ffb8051332a1f05d63cdd2db87cca04c85a",
@@ -323,6 +329,9 @@
    11,
    3
   ],
+  "penalties": [],
+  "leader_corrections": [],
+  "penalty_mismatches": 0,
   "per_address": [
    {
     "address": "0x2359d6786d21c9c7c59c287b5c7057f0311d03ed",
@@ -561,6 +570,9 @@
    1,
    9
   ],
+  "penalties": [],
+  "leader_corrections": [],
+  "penalty_mismatches": 0,
   "per_address": [
    {
     "address": "0x0a5d45e2886bf15e8880d6cd04cd56de08750309",
@@ -744,6 +756,9 @@
   "chain_round_types": [
    1
   ],
+  "penalties": [],
+  "leader_corrections": [],
+  "penalty_mismatches": 0,
   "per_address": [
    {
     "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
@@ -835,6 +850,9 @@
   "chain_round_types": [
    1
   ],
+  "penalties": [],
+  "leader_corrections": [],
+  "penalty_mismatches": 0,
   "per_address": [
    {
     "address": "0x090f497e558a0bc69cb119bc44907cc41c89d3cf",
@@ -926,6 +944,9 @@
   "chain_round_types": [
    5
   ],
+  "penalties": [],
+  "leader_corrections": [],
+  "penalty_mismatches": 0,
   "per_address": [
    {
     "address": "0x24b59ffb8051332a1f05d63cdd2db87cca04c85a",

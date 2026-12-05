@@ -62,7 +62,7 @@ async function appellant() {
   s = state();
   s.tx[id].appeals.push({ appellant: account.address, statusAtAppeal: st, charge: String(charge), chargeSource: src, minBondQuote: bondQuote,
     decidedAt, appealDeadline, flip, fromBlock: String(fromBlock), atUnix: at, at: new Date(at * 1000).toISOString(),
-    evmTx: typeof evm === "string" ? evm : J(evm).slice(0, 200), appellantBalanceBefore: String(bal) });
+    returnedByAppealTransaction: typeof evm === "string" ? evm : J(evm).slice(0, 200), appellantBalanceBefore: String(bal) });
   save(s);
   log({ step: "appeal", id, txId: t.txId, appellant: account.address, statusAtAppeal: st, value: charge, minBondQuote: bondQuote, decidedAt, appealDeadline });
   console.log(id, "appealed at", st, "value", String(charge), "bond quote", bondQuote, "deadline in", appealDeadline - at, "s");

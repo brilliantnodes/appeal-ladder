@@ -58,3 +58,26 @@ def test_vote_type_2_counts_as_agreement_only_with_the_leader():
         assert m.vote_of(2, 2) == "AGREE" and m.vote_of(2, 1) == "DISAGREE" and m.vote_of(1, None) == "AGREE" and m.vote_of(4, 1) == "DISAGREE"
     finally:
         os.chdir(cwd)
+
+
+@pytest.mark.parametrize("sid,pen", [("A1", 4025), ("A1b", 4025), ("A4", 1975), ("A4b", 1975), ("smoke_T2", 1975)])
+def test_leader_penalty_is_on_chain_and_not_in_the_simulator(sid, pen):
+    d = run_compare("bradbury", [sid], None)[sid]
+    assert [p["chain_penalty"] for p in d["penalties"]] == [pen]
+    assert [p["sim_slashed_plus_burned"] for p in d["penalties"]] == [0]
+    q = d["leader_corrections"][0]
+    assert q["appellantBonus"] + q["gainBound"] == pen
+
+
+def test_sim_error_gives_null_mismatches():
+    d = run_compare("bradbury", ["A2"], None)["A2"]
+    assert d["address_mismatches"] is None and d["round_mismatches"] is None
+
+
+def test_posthoc_budget_reproduces_the_47_seat_records():
+    env = dict(os.environ, NET="bradbury", POSTHOC_APPEAL_ROUNDS="2")
+    out = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "compare.py"), "A2", "A2b", "A3"], cwd=SIM, env=env, capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    d = json.load(open(os.path.join(ROOT, "data", "bradbury", "compare-posthoc.json")))
+    for sid in ("A2", "A2b", "A3"):
+        assert d[sid]["address_mismatches"] == 0 and d[sid]["round_mismatches"] == 0

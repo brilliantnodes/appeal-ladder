@@ -102,7 +102,13 @@ def scenario(sid):
     t = ST["tx"][sid]
     title, sub = TITLES.get(sid, (sid, ""))
     exact = c["address_mismatches"] == 0 and c["round_mismatches"] == 0 and c.get("invariants") == "pass"
-    badge = '<span class="badge ok">exact</span>' if exact else '<span class="badge warn">simulator could not run</span>' if c.get("sim_error") else ('<span class="badge warn">attribution only</span>' if c.get("attribution_only") else '<span class="badge bad">differs</span>')
+    penm = c.get("penalty_mismatches")
+    if exact:
+        badge = '<span class="badge warn">fee credits exact · leader penalty not in simulator</span>' if penm else '<span class="badge ok">exact</span>'
+    elif c.get("sim_error"):
+        badge = '<span class="badge warn">not exact under the declared budget</span>'
+    else:
+        badge = '<span class="badge warn">attribution only</span>' if c.get("attribution_only") else '<span class="badge bad">differs</span>'
     from collections import Counter
     simok = not c.get("sim_error")
     labels = labels_of(c)
@@ -120,7 +126,7 @@ def scenario(sid):
         rows.append(f'<tr{cls}><td>{r}</td><td>{E(short(lab))}</td><td class="num">{len(cells)}</td><td class="num">{E(fmt(ch))}</td><td class="num">{E(fmt(si)) if simok else "—"}</td><td>{mark}</td></tr>')
     detail = "".join(f'<tr{"" if (x["chain"] == x["sim"] or not simok) else " class=diff"}><td>{x["round"]}</td><td class="mono">{E(x["address"])}</td><td class="num">{x["chain"]}</td><td class="num">{x["sim"] if simok else "—"}</td></tr>' for x in c["per_round"])
     note = (f'{c["addresses_compared"]} addresses, {c["address_mismatches"]} differ by total; {len(c["per_round"])} (round, address) cells, {c["round_mismatches"]} differ. Invariants: {E(str(c.get("invariants")))}.'
-            if simok else f'The simulator could not process this record: <span class="mono">{E(c["sim_error"][:110])}</span>. The chain re-executed with {max(c["committees"])} seats; the simulator budgets the 11 its table gives. Per-seat rules are checked instead (see the checks above).')
+            if simok else f'Under the transaction\'s declared budget the simulator raises <span class="mono">{E(c["sim_error"][:110])}</span>: the chain re-executed with {max(c["committees"])} seats (the simulator table\'s round-6 size) and funded it beyond that budget. Post hoc, with appealRounds ≥ 2, the simulator reproduces every validator credit (compare-posthoc.json).')
     bonds = []
     for b in c["bonds"]:
         who = b.get("appealer") or b.get("appellant") or ""
@@ -132,8 +138,12 @@ def scenario(sid):
         if b["event"] == "AppealerRewardsCredited":
             extra = " " + " ".join(f"{k}={v}" for k, v in b.items() if k not in ("event", "block"))
         bonds.append(f'<li><b>{E(b["event"])}</b> {E(str(amt))} <span class="dim">{E(tag)}{E(extra)}</span></li>')
+    pens = "".join(f'<li><b>ValidatorPenaltyRecorded</b> {p["chain_penalty"]} on round-{p["round"]} leader <span class="mono">{E(p["address"][:10])}…</span> <span class="dim">simulator: {p["sim_slashed_plus_burned"]}; EVM tx {E(p["evmTx"][:10])}… block {p["block"]} log {p["logIndex"]}</span></li>' for p in c.get("penalties", []))
+    pens += "".join(f'<li><b>LeaderCorrectionCharged</b> appellantBonus {q["appellantBonus"]} + gainBound {q["gainBound"]}</li>' for q in c.get("leader_corrections", []))
+    if pens:
+        bonds.append(pens)
     checks = CHK.get(sid, {})
-    chk_html = "".join(f'<span class="chk {"ok" if v.get("pass") else ("na" if v.get("pass") is None else "bad")}" title="{E(v.get("detail", ""))}">{E(k)}</span>' for k, v in checks.items())
+    chk_html = "".join(f'<span class="chk {"ok" if v.get("pass") else ("na" if v.get("pass") is None else "bad")}{"" if v.get("registered") else " extra"}" title="{E(v.get("detail", ""))}">{E(k)}{"" if v.get("registered") else " ·added"}</span>' for k, v in checks.items())
     return f'''
 <section class="card" id="{E(sid)}">
   <div class="head"><h3>{E(title)}</h3>{badge}</div>
@@ -172,17 +182,24 @@ def main():
 <div class="clock"><div class="lane"><div class="seg a">accept</div><div class="flip">flip</div><div class="seg r">reject</div></div>
 <p>Every validator reads the current time from Cloudflare's public <span class="mono">/cdn-cgi/trace</span>. The contract's rule changes at flip times written into the transaction itself, so anyone can see on chain why each vote went the way it did. The original committee votes before the flip; the appeal jury votes after it. These are <b>induced</b> successful appeals: real Bradbury validators and the protocol's own success record, but the appellant knew the outcome. They test fee accounting on the successful paths, not whether appeals correct a faulty majority.</p></div>
 </section>
+<section class="card alert"><h2>The finding for GenLayer: who pays the appellant</h2>
+<p>On every successful leader-type appeal (5 of 5) the chain penalised the <b>original round's leader</b> to fund the appellant's profit: <span class="mono">ValidatorPenaltyRecorded</span> 4025 = <span class="mono">LeaderCorrectionCharged</span> appellantBonus 3450 + gainBound 575 on a leader appeal, 1975 = 1650 + 325 on a leader-timeout appeal. The simulator has no such penalty: it charges the reward to the sender. Fee credits match it exactly; the penalty side does not. Draft reports in <a href="https://github.com/brilliantnodes/appeal-ladder/tree/main/issues">issues/</a> (not opened).</p></section>
 <h2>Registered scenarios</h2>
-{"".join(scenario(s) for s in order)}
+{"".join(scenario(s) for s in order if s in ("A1","A2","A3","A4","A5"))}
+<h2>Unplanned repeats</h2>
+<p class="dim">Added after the first runs succeeded, to get n = 2; reported apart.</p>
+{"".join(scenario(s) for s in order if s not in ("A1","A2","A3","A4","A5"))}
 <h2>Observed before registration</h2>
 <p class="dim">Smoke transactions sent before the design was registered (DESIGN.md §8). Compared the same way, kept apart.</p>
 {"".join(scenario(s) for s in observed)}
 <section class="card"><h2>The third-party appellant</h2>
 <p>Address <a class="mono" href="{SCAN}/address/0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d" target="_blank" rel="noopener">0xD20EA26E…De7d</a> (about 1,000,000 test GEN) appealed every leader timeout we produced within seconds, depositing exactly the minimum bond, and chained appeals while leaders kept timing out. It did not appeal UNDETERMINED or ACCEPTED transactions. We do not know who runs it.</p></section>
+<section class="card"><h2>Effects on others</h2><p>Test GEN on a testnet, but it touched other parties. Five validators were penalised for doing their job by their own clock (round-0 leaders of A1 and A1b: 4025 each; of A4, A4b and smoke_T2: 1975 each). The third-party appellant lost eight bonds (1100 + 2300 + 4700 + 9500 on A5, which we designed knowing it would appeal and lose; 1030 + 2230 + 4630 + 9430 on smoke_T). We offer this list to GenLayer with the report.</p></section>
 <section class="card"><h2>Limits</h2><ul>
 <li>Bradbury testnet on one day; one to three transactions per path. Nothing about mainnet or Clarke.</li>
 <li>Induced appeals: the overturn follows a public clock rule, not a faulty majority.</li>
-<li>The simulator models time-unit fees only. Execution budget, receipt and storage fees, and burns, are outside the comparison.</li>
+<li>The simulator models time-unit fees only. Execution budget, receipt and storage fees are outside the comparison. Txid-less burn events were searched for the penalised leaders and not found up to block 832790.</li>
+<li>The binary checks script, the penalty comparison, the post-hoc budget run and the repeats were decided after the data were seen.</li>
 <li>GENPerTimeUnit is 1 wei on Bradbury, so every amount here is in time units and economically negligible.</li>
 </ul></section>
 <section class="card"><h2>Credit and reproduce</h2>

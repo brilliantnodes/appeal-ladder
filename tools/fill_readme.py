@@ -23,11 +23,24 @@ def labels_of(c):
     return labels
 
 
-order = [k for k in ["A1", "A1b", "A2", "A2b", "A3", "A4", "A4b", "A5", "smoke_T", "smoke_T2"] if k in CMP]
+GROUPS = [("Registered runs (DESIGN.md §3)", ["A1", "A2", "A3", "A4", "A5"]), ("Unplanned repeats", ["A1b", "A2b", "A4b"]),
+          ("Observed before registration (smoke tests; not counted)", ["smoke_T", "smoke_T2", "smoke_S0", "smoke_U"])]
+NAMES.update({"smoke_S0": "Smoke: gate(start=accept), not appealed", "smoke_U": "Smoke: gate(start=reject), not appealed (third party did not appeal)"})
 h = CHK["_headline"]
-lines = ["**Headline:** " + "; ".join(f"{k}: **{v}**" for k, v in h.items()) + ".", "",
-         "| ID | Path | Seats per round | Simulator labels (chain round types) | Payouts chain = simulator | Appellant | Checks passed | On chain |",
-         "|---|---|---|---|---|---|---|---|"]
+lines = ["**Headline:** " + "; ".join(f"{k}: **{v}**" for k, v in h.items()) + ".", ""]
+HDR = ["| ID | Path | Seats per round | Simulator labels (chain round types) | Fee credits chain = simulator | Leader penalty (chain / simulator) | Appellant | Registered checks | On chain |",
+       "|---|---|---|---|---|---|---|---|---|"]
+order = []
+for title, ids in GROUPS:
+    ids = [i for i in ids if i in CMP]
+    if not ids:
+        continue
+    lines += [f"**{title}**", ""] + HDR
+    for sid in ids:
+        order.append(sid)
+        lines.append(None)  # placeholder, filled below
+    lines.append("")
+rows = {}
 for sid in order:
     c, k = CMP[sid], CHK.get(sid, {})
     labs = labels_of(c)
@@ -50,19 +63,24 @@ for sid in order:
     seat_list = ["–" if (i < len(kinds) and kinds[i] == "leader_appeal") else str(n) for i, n in enumerate(c["committees"])]
     seats = " → ".join(seat_list) if len(seat_list) <= 5 else f"{seat_list[0]}, then {(len(seat_list) - 1) // 2} × [–, {seat_list[2]}]"
     if c.get("sim_error"):
-        pay = "simulator could not run (committee 47 vs 11); per-seat rules " + ("match" if k.get("per-seat rules (simulator could not run)", {}).get("pass") else "differ")
+        ph = json.load(open(os.path.join(D, "compare-posthoc.json"))).get(sid) if os.path.exists(os.path.join(D, "compare-posthoc.json")) else None
+        pay = "not computed: simulator raised under the declared budget (47-seat round)" + (f"; post hoc (appealRounds 2): {ph['addresses_compared'] - ph['address_mismatches']} of {ph['addresses_compared']}" if ph and ph.get("address_mismatches") is not None else "")
     else:
         pay = f'{c["addresses_compared"] - c["address_mismatches"]} of {c["addresses_compared"]} addresses; {len(c["per_round"]) - c["round_mismatches"]} of {len(c["per_round"])} round cells'
     ours = {a["appellant"].lower() for a in ST["tx"][sid].get("appeals", [])}
     who = "ours" if c["appellants"] and all(a in ours for a in c["appellants"]) else ("third party" if c["appellants"] else "none")
     if sid == "A3":
         who += "; 2nd step refused (CanNotAppeal)"
-    passed = [v["pass"] for kk, v in k.items() if v["pass"] is not None and kk != "transaction exact"]
+    passed = [v["pass"] for kk, v in k.items() if v.get("registered") and v["pass"] is not None and kk != "transaction exact"]
     v = VER.get(sid, {})
     onchain = ("re-checked " + ("✓" if v.get("match") else "✗")) if v else ""
-    lines.append(f'| {sid} | {NAMES.get(sid, sid)} | {seats} | {lt} | {pay} | {who} | {sum(passed)} of {len(passed)} | [{c and ST["tx"][sid]["txId"][:10]}…]({SCAN}{ST["tx"][sid]["txId"]}) {onchain} |')
-lines.append("")
-lines.append("\"–\" marks a leader or leader-timeout appeal: there is no jury on chain (the simulator uses an all-NA placeholder round). Round-type codes in brackets are the chain's last `RoundTypeAssigned`; every one matched the pre-registered hypothesis.")
+    pen = "; ".join(f'{p["chain_penalty"]} / {p["sim_slashed_plus_burned"]}' for p in c.get("penalties", [])) or "none"
+    chk = f"{sum(passed)} of {len(passed)}" if passed else "–"
+    rows[sid] = f'| {sid} | {NAMES.get(sid, sid)} | {seats} | {lt} | {pay} | {pen} | {who} | {chk} | [{ST["tx"][sid]["txId"][:10]}…]({SCAN}{ST["tx"][sid]["txId"]}) {onchain} |'
+it = iter(order)
+lines = [rows[next(it)] if x is None else x for x in lines]
+lines.append("\"Registered checks\" counts the six checks named in DESIGN.md §5 that apply to the path. \"–\" in the seats column marks a leader or leader-timeout appeal: there is no jury on chain (the simulator uses an all-NA placeholder round). Round-type codes in brackets are the chain's last `RoundTypeAssigned`; every one matched the pre-registered hypothesis.")
 src = open(os.path.join(ROOT, "README.in.md")).read()
-open(os.path.join(ROOT, "README.md"), "w").write(src.replace("RESULTS_TABLE", "\n".join(lines)))
+cost = json.load(open(os.path.join(D, "cost.json")))
+open(os.path.join(ROOT, "README.md"), "w").write(src.replace("RESULTS_TABLE", "\n".join(lines)).replace("NET_COST", f'{cost["net_cost_gen"]:.4f}'))
 print("README.md written")

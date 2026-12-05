@@ -1,6 +1,10 @@
-"""The pre-registered binary checks (DESIGN.md section 5) per transaction, from data/bradbury/compare.json
-and the stored events. Writes data/bradbury/checks.json with a _headline block.
-Usage: python3 tools/checks.py
+"""Binary checks per transaction, from data/bradbury/compare.json and the stored events. Writes
+data/bradbury/checks.json with a _headline block. Usage: python3 tools/checks.py
+
+Written after the data were seen (first committed with the data, 67faa8d). The six checks named in
+DESIGN.md section 5 are marked registered=True; the others were added afterwards and are reported apart.
+Where the simulator ran, the appellant return and jury pay are compared with the simulator's own output;
+otherwise with the rule the design names (bond x 5 // 2; juror = V), and the detail says which.
 """
 import json
 import os
@@ -11,7 +15,9 @@ CMP = json.load(open(os.path.join(D, "compare.json")))
 PRED = json.load(open(os.path.join(ROOT, "data", "predictions.json")))
 ST = json.load(open(os.path.join(D, "state.json")))
 RT = PRED["_round_type_hypothesis"]
-COUNTED = [k for k in ST["tx"] if not k.startswith("smoke")]
+REGISTERED = ["A1", "A2", "A3", "A4", "A5"]
+REPEATS = ["A1b", "A2b", "A4b"]
+SIX = ["SKIP round unpaid", "appellant return = bond × 2.5", "150% leader fee", "bond = formula", "chain round types = labels", "jury pay"]
 
 
 def ev(sid):
@@ -78,7 +84,15 @@ def checks_for(sid):
         for b in res:
             bond = int(b["bondAmount"]); ret = int(b["returnAmount"]); succ = b["success"] in (True, "True", "true")
             good.append(ret == (bond * 5 // 2 if succ else 0) or (not succ and ret == 0))
-        out["appellant return = bond × 2.5"] = {"pass": all(good), "detail": "; ".join(f'bond {b["bondAmount"]} success {b["success"]} return {b["returnAmount"]}' for b in res)}
+        detail = "; ".join(f'bond {b["bondAmount"]} success {b["success"]} return {b["returnAmount"]}' for b in res)
+        if not c.get("sim_error") and c.get("sim_appellant_earned"):
+            succ_ret = sum(int(b["returnAmount"]) for b in res)
+            sim_ret = sum(c["sim_appellant_earned"].values())
+            good.append(succ_ret == sim_ret)
+            detail += f"; simulator's appellant earnings {sim_ret}"
+        else:
+            detail += "; compared with bond × 5 // 2 (simulator did not run or no appellant earnings)"
+        out["appellant return = bond × 2.5"] = {"pass": all(good), "detail": detail}
     else:
         dep = [b for b in c["bonds"] if b["event"] == "BondDeposited"]
         out["appellant return = bond × 2.5"] = {"pass": None, "detail": "no AppealBondResolved event" + (" (bond deposited)" if dep else "")}
@@ -127,24 +141,43 @@ def checks_for(sid):
     else:
         out["jury pay"] = {"pass": None, "detail": "no validator jury on this path"}
     if c.get("sim_error"):
-        out["per-seat rules (simulator could not run)"] = {"pass": not bad, "detail": f"{n} seats checked against the simulator's per-seat rules; differing: {bad[:5]}; simulator error: {c['sim_error'][:120]}"}
-        out["committee sizes = simulator table"] = {"pass": False, "detail": f"chain committees {c['committees']}; the simulator's table gives 5, 7, 11 for this path"}
-    out["transaction exact"] = {"pass": c["address_mismatches"] == 0 and c["round_mismatches"] == 0 and c.get("invariants") == "pass",
-                                "detail": f'{c["address_mismatches"]} address and {c["round_mismatches"]} round mismatches'}
+        out["per-seat rules (our hand-coded rule; simulator did not run)"] = {"pass": not bad, "detail": f"{n} seats checked against OUR coding of the simulator's per-seat rules (skip 0, juror V, leader L+V, member V), not simulator output; differing: {bad[:5]}; simulator error under the declared budget: {c['sim_error'][:100]}. Post-hoc, with appealRounds >= 2 the simulator itself matches every validator (compare-posthoc.json)."}
+        out["re-execution seats = 11 (simulator's round index 1)"] = {"pass": False, "detail": f"chain committees {c['committees']}; 47 is NORMAL_ROUND_SIZES[3] in the simulator's own table, whereas its labels for this path imply index 1 (11)"}
+    # extra (after the final audit, C1): leader penalties vs the simulator
+    if c.get("penalties"):
+        pm = c.get("penalty_mismatches")
+        out["leader penalty = simulator"] = {"pass": (pm == 0) if pm is not None else None,
+            "detail": "; ".join(f'round {p["round"]} {p["address"][:10]}: chain penalty {p["chain_penalty"]}, simulator slashed+burned {p["sim_slashed_plus_burned"]}' for p in c["penalties"])}
+    for k, v in out.items():
+        v["registered"] = k in SIX
+    out["transaction exact"] = {"pass": (c["address_mismatches"] == 0 and c["round_mismatches"] == 0 and c.get("invariants") == "pass") if not c.get("sim_error") else False,
+                                "detail": (f'{c["address_mismatches"]} address and {c["round_mismatches"]} round mismatches in ValidatorFeeDistributed credits'
+                                           if not c.get("sim_error") else "not computed: the simulator raised under the declared budget"), "registered": True}
     return out
 
 
-out = {sid: checks_for(sid) for sid in CMP if sid in ST["tx"] and not sid.startswith("smoke_S") and not sid.startswith("smoke_U")}
-counted = [s for s in out if s in COUNTED]
-exact = sum(1 for s in counted if out[s]["transaction exact"]["pass"])
-addr = sum(CMP[s]["addresses_compared"] for s in counted if not CMP[s].get("sim_error"))
-addr_ok = addr - sum(CMP[s]["address_mismatches"] for s in counted if not CMP[s].get("sim_error"))
-binary = [(s, k, v["pass"]) for s in counted for k, v in out[s].items() if k != "transaction exact" and v["pass"] is not None]
+out = {sid: checks_for(sid) for sid in CMP if sid in ST["tx"] and sid not in ("smoke_S0", "smoke_U")}
+
+
+def tally(ids):
+    ids = [s for s in ids if s in out]
+    exact = sum(1 for s in ids if out[s]["transaction exact"]["pass"])
+    six = [(s, k, v["pass"]) for s in ids for k, v in out[s].items() if v.get("registered") and k != "transaction exact" and v["pass"] is not None]
+    return exact, len(ids), sum(1 for b in six if b[2]), len(six)
+
+
+re_, rn, rp, rt = tally(REGISTERED)
+pe, pn, pp, pt = tally(REPEATS)
+pens = [p for s in REGISTERED + REPEATS + ["smoke_T2"] if s in CMP for p in CMP[s].get("penalties", [])]
+addr = sum(CMP[s]["addresses_compared"] for s in REGISTERED + REPEATS if s in CMP and not CMP[s].get("sim_error"))
+addr_ok = addr - sum(CMP[s]["address_mismatches"] for s in REGISTERED + REPEATS if s in CMP and not CMP[s].get("sim_error"))
 out["_headline"] = {
-    "registered transactions exact": f"{exact} of {len(counted)}",
-    "binary checks passed": f"{sum(1 for b in binary if b[2])} of {len(binary)}",
-    "payouts equal (per address, where the simulator ran)": f"{addr_ok} of {addr}",
-    "successful appeals observed": str(sum(1 for s in counted for l in (CMP[s].get("labels_final") or CMP[s].get("labels") or []) if l.endswith("_SUCCESSFUL") and "UNSUCCESSFUL" not in l)),
+    "pre-registered transactions exact (fee credits)": f"{re_} of {rn}",
+    "registered checks passed (pre-registered runs)": f"{rp} of {rt}",
+    "unplanned repeats exact": f"{pe} of {pn}",
+    "fee credits equal per address": f"{addr_ok} of {addr}",
+    "leader penalties the simulator does not model": f"{len(pens)} of {len(pens)}",
+    "successful appeals observed": str(sum(1 for s in REGISTERED + REPEATS if s in CMP for l in (CMP[s].get("labels_final") or CMP[s].get("labels") or []) if l.endswith("_SUCCESSFUL") and "UNSUCCESSFUL" not in l)),
 }
 json.dump(out, open(os.path.join(D, "checks.json"), "w"), indent=1)
 for s in out:
