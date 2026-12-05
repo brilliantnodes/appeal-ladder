@@ -22,7 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const J = (o) => JSON.stringify(o, (k, v) => (typeof v === "bigint" ? v.toString() : v));
 const LEDGER = path.join(DATA, "ledger.jsonl");
 const log = (o) => fs.appendFileSync(LEDGER, J({ t: new Date().toISOString(), net: NET, ...o }) + "\n");
-const BUDGET_WEI = BigInt(process.env.BUDGET_WEI || String(45n * 10n ** 17n)); // stop if more than this is spent
+const BUDGET_WEI = BigInt(process.env.BUDGET_WEI || String(25n * 10n ** 16n)); // stop if more than this is spent
 
 async function owner() {
   let pk;

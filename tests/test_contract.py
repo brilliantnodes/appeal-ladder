@@ -101,9 +101,9 @@ def test_slow_loops_before_until(mod):
     web = mod._gl._web
     web.clock[0] = 1000
     web.tick = 5
-    c.slow("T", 2000)
+    c.slow("T", 2000, 75)
     t0, t1 = c.last.split("|")[1:]
-    assert int(t1) - int(t0) >= mod.SLOW_SECONDS
+    assert int(t1) - int(t0) >= 75
     assert mod._gl._ran["validator"] is True
 
 
@@ -112,7 +112,7 @@ def test_slow_fast_after_until(mod):
     web = mod._gl._web
     web.clock[0] = 3000
     web.tick = 5
-    c.slow("T", 2000)
+    c.slow("T", 2000, 75)
     assert len(web.calls) == 1
     assert c.last == "T|3000|3000"
 
@@ -121,3 +121,45 @@ def test_det_counts(mod):
     c = _contract(mod)
     c.det(); c.det()
     assert c.counter == 2 and c.state() == "2|"
+
+
+def test_validator_clock_failure_is_disagreement(mod):
+    c = _contract(mod)
+    gl = mod._gl
+    out = {}
+
+    def run(leader_fn, validator_fn):
+        res = leader_fn()
+        gl._web.fail.update(mod.TIME_URLS)
+        out["v"] = validator_fn(gl.vm.Return(res))
+        return res
+
+    gl.vm.run_nondet = run
+    c.gate("A", "", "accept")
+    assert out["v"] is False
+
+
+def test_slow_keeps_holding_through_failed_reads(mod):
+    c = _contract(mod)
+    web = mod._gl._web
+    web.clock[0] = 1000
+    web.tick = 5
+    real_get = web.get
+    n = {"i": 0}
+
+    def flaky(url):
+        n["i"] += 1
+        if n["i"] in (3, 4, 5):
+            raise RuntimeError("blip")
+        return real_get(url)
+
+    web.get = flaky
+    c.slow("T", 2000, 40)
+    t0, t1 = c.last.split("|")[1:]
+    assert int(t1) - int(t0) >= 40
+
+
+@pytest.mark.parametrize("hold", [0, 601])
+def test_slow_bad_hold(mod, hold):
+    with pytest.raises(mod._gl.vm.UserError):
+        _contract(mod).slow("T", 1, hold)

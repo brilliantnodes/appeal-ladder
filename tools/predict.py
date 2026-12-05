@@ -35,9 +35,18 @@ def normal(size, vote, leader_vote=None):
     return Round(rotations=[Rotation(votes=v)])
 
 
-def timeout_round():
-    a = addrs(1)
+def timeout_round(committee=None):
+    a = committee[:1] if committee else addrs(1)
     return Round(rotations=[Rotation(votes={a[0]: ["LEADER_TIMEOUT", "NA"]})])
+
+
+def induced_round(committee, vote):
+    """Round after a leader-timeout appeal: the same committee minus the timed-out leader
+    (simulator docs/ADDRESS_ALLOCATION_ALGORITHM.md section 3; observed on Bradbury in smoke_T2)."""
+    rest = committee[1:]
+    v = {rest[0]: ["LEADER_RECEIPT", vote]}
+    v.update({x: vote for x in rest[1:]})
+    return Round(rotations=[Rotation(votes=v)])
 
 
 def validator_appeal(size, vote):
@@ -48,12 +57,13 @@ def leader_appeal():
     return Round(rotations=[Rotation(votes={x: "NA" for x in addrs(7)})])
 
 
+C4 = addrs(5)
 PATHS = {
     "A1_leader_appeal_successful": ([normal(5, "DISAGREE"), leader_appeal(), normal(11, "AGREE")], 100),
     "A2_validator_appeal_successful": ([normal(5, "AGREE"), validator_appeal(7, "DISAGREE"), normal(11, "DISAGREE")], 100),
     "A3_chain_validator_then_leader": ([normal(5, "AGREE"), validator_appeal(7, "DISAGREE"), normal(11, "DISAGREE"), leader_appeal(), normal(23, "AGREE")], 100),
-    "A4_leader_timeout_appeal_successful": ([timeout_round(), leader_appeal(), normal(11, "AGREE")], 30),
-    "A5_leader_timeout_appeal_unsuccessful": ([timeout_round(), leader_appeal(), timeout_round()], 30),
+    "A4_leader_timeout_appeal_successful": ([timeout_round(C4), leader_appeal(), induced_round(C4, "AGREE")], 100),
+    "A5_leader_timeout_appeal_unsuccessful": ([timeout_round(), leader_appeal(), timeout_round()], 100),
 }
 
 out = {}
@@ -82,5 +92,22 @@ for name, (rounds, lt) in PATHS.items():
                  "validators_total": sum(v for k, v in earned.items() if k != SENDER), "sender_earned": earned[SENDER], "rounds": per_round}
     print(name, final_labels, "validators", out[name]["validators_total"], "sender back", earned[SENDER], inv)
 
+# Appeal bonds (FeeManager.calculateMinAppealBond as the simulator mirrors it, bond_computing.py) and the
+# appellant's return on a successful appeal (appeal_economics.py: bond * 5 // 2), leader 100 / validator 200.
+L, V = 100, 200
+BONDS = {
+    "A1_leader_appeal_successful": [("leader", (0 + 1) * (L + 11 * V))],
+    "A2_validator_appeal_successful": [("validator", 7 * V)],
+    "A3_chain_validator_then_leader": [("validator", 7 * V), ("leader", (0 + 1) * (L + 23 * V))],
+    "A4_leader_timeout_appeal_successful": [("leader_timeout", (0 + 1) * (L + 5 * V))],
+    "A5_leader_timeout_appeal_unsuccessful": [("leader_timeout", (0 + 1) * (L + 5 * V))],
+}
+for k, b in BONDS.items():
+    out[k]["bonds"] = [{"kind": kind, "bond": v, "return_if_successful": v * 5 // 2} for kind, v in b]
+# Chain round-type codes, a hypothesis from smoke and Mutu-s data (design review L5), to be tested:
+out["_round_type_hypothesis"] = {"1": "NORMAL_ROUND", "2": "SKIP_ROUND", "3": "SPLIT_PREVIOUS_APPEAL_BOND", "5": "LEADER_TIMEOUT_50_PERCENT",
+    "6": "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND", "7": "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND", "8": "APPEAL_VALIDATOR_SUCCESSFUL",
+    "9": "APPEAL_VALIDATOR_UNSUCCESSFUL", "10": "APPEAL_LEADER_SUCCESSFUL", "11": "APPEAL_LEADER_UNSUCCESSFUL",
+    "12": "APPEAL_LEADER_TIMEOUT_SUCCESSFUL", "13": "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL"}
 os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "data", "predictions.json"), "w"), indent=1)

@@ -1,0 +1,1734 @@
+{
+ "id": "S3_disagree_rot3",
+ "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+ "latest": "805774",
+ "events": [
+  {
+   "block": 804802,
+   "logIndex": 4,
+   "evmTx": "0x4d0dbca6f8d9e55a3fa97722d879146c9c0ce5ac4985e0abca752b8569b03795",
+   "contract": "0xf80d6551ef06c98cc375c9da14627e187096868f",
+   "event": "FeeBudgetDeposited",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "amount": "4000000000010352",
+    "newBudget": "4000000000010352"
+   }
+  },
+  {
+   "block": 804802,
+   "logIndex": 6,
+   "evmTx": "0x4d0dbca6f8d9e55a3fa97722d879146c9c0ce5ac4985e0abca752b8569b03795",
+   "contract": "FeeManager",
+   "event": "FeesDeposited",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "depositor": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
+    "amount": "4000000000010352"
+   }
+  },
+  {
+   "block": 804828,
+   "logIndex": 5,
+   "evmTx": "0x6a99dec4b9d61c3f57d585bc831e6e922e4e54b42b1f0864e1e7de04c54761cd",
+   "contract": "ConsensusMain",
+   "event": "TransactionActivated",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "leader": "0x76D18f671B22A6c60abbce39cD0893EcbcA78977"
+   }
+  },
+  {
+   "block": 804829,
+   "logIndex": 2,
+   "evmTx": "0x22f312421f59ea2591f933c35b2f850c8b36dca3cba34cebef3b0a1bade941b8",
+   "contract": "ConsensusMain",
+   "event": "ReceiptFeeEstimated",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "receiptFee": "2476240000000",
+    "gasPrice": "10000000",
+    "estimatedGas": "247624",
+    "receiptBytes": "1039"
+   }
+  },
+  {
+   "block": 804829,
+   "logIndex": 3,
+   "evmTx": "0x22f312421f59ea2591f933c35b2f850c8b36dca3cba34cebef3b0a1bade941b8",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 804829,
+   "logIndex": 4,
+   "evmTx": "0x22f312421f59ea2591f933c35b2f850c8b36dca3cba34cebef3b0a1bade941b8",
+   "contract": "ConsensusMain",
+   "event": "TransactionReceiptProposed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validators": [
+     "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+     "0x673172922d695aEfFFF895AEC62209D60daea453",
+     "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+     "0x76D18f671B22A6c60abbce39cD0893EcbcA78977",
+     "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264"
+    ]
+   }
+  },
+  {
+   "block": 804838,
+   "logIndex": 0,
+   "evmTx": "0x0d6e8d0d9a701581526012d6f067f1f94866b0d8349f2790230c4942d782ffc3",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x76D18f671B22A6c60abbce39cD0893EcbcA78977",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804839,
+   "logIndex": 0,
+   "evmTx": "0xf12b92706c0fef6632d1566446143b30156f66831cbcbf2c4dbc2e44483169b2",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804840,
+   "logIndex": 0,
+   "evmTx": "0xba9992a367ce816a0ef20fffdb6100dc8732facc4379e0f422b0887ecdf12251",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804841,
+   "logIndex": 0,
+   "evmTx": "0x5ec757ed9c51c45ecd936a008f81d1815bb2ea856624fe8e39572db361c68b9b",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804842,
+   "logIndex": 3,
+   "evmTx": "0x580aa708934eef651a621cc993d359b2712a9a092d8653f4ebe8465453686b35",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 804842,
+   "logIndex": 4,
+   "evmTx": "0x580aa708934eef651a621cc993d359b2712a9a092d8653f4ebe8465453686b35",
+   "contract": "ConsensusMain",
+   "event": "TransactionLeaderRotated",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "newLeader": "0x673172922d695aEfFFF895AEC62209D60daea453"
+   }
+  },
+  {
+   "block": 804842,
+   "logIndex": 5,
+   "evmTx": "0x580aa708934eef651a621cc993d359b2712a9a092d8653f4ebe8465453686b35",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x673172922d695aEfFFF895AEC62209D60daea453",
+    "voteType": 4,
+    "isLastVote": true,
+    "result": 2
+   }
+  },
+  {
+   "block": 804844,
+   "logIndex": 2,
+   "evmTx": "0xdc98913ad97939a8109be61cb27fbb1dc975f18bc924b799767ced3a8e259b1a",
+   "contract": "ConsensusMain",
+   "event": "ReceiptFeeEstimated",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "receiptFee": "2476240000000",
+    "gasPrice": "10000000",
+    "estimatedGas": "247624",
+    "receiptBytes": "1039"
+   }
+  },
+  {
+   "block": 804844,
+   "logIndex": 3,
+   "evmTx": "0xdc98913ad97939a8109be61cb27fbb1dc975f18bc924b799767ced3a8e259b1a",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 804844,
+   "logIndex": 4,
+   "evmTx": "0xdc98913ad97939a8109be61cb27fbb1dc975f18bc924b799767ced3a8e259b1a",
+   "contract": "ConsensusMain",
+   "event": "TransactionReceiptProposed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validators": [
+     "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+     "0x673172922d695aEfFFF895AEC62209D60daea453",
+     "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+     "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+     "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D"
+    ]
+   }
+  },
+  {
+   "block": 804856,
+   "logIndex": 0,
+   "evmTx": "0x8c8b0237e09aa01614da3c6c0222aa04688f1bddffbf1ab5a5b4d4d24444127f",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804857,
+   "logIndex": 0,
+   "evmTx": "0x1b1270b3e39d5cfc51a7f33241a2d4c6f424633684fe6f608bc4192ceaa913ee",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804858,
+   "logIndex": 0,
+   "evmTx": "0xe2c87765f90baacfc05f57661f3e398ef12e3337318385ecadea15f4338d1ed3",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804859,
+   "logIndex": 0,
+   "evmTx": "0x48fed8e120f330f662c4c792ed798acccd06623d6a3d3f29f6676cae818a82ec",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804860,
+   "logIndex": 4,
+   "evmTx": "0x168693d42a76f3b1bb65863b3d541e64b9ebe22ebb6c4940fbd13d45a9c97838",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 804860,
+   "logIndex": 5,
+   "evmTx": "0x168693d42a76f3b1bb65863b3d541e64b9ebe22ebb6c4940fbd13d45a9c97838",
+   "contract": "ConsensusMain",
+   "event": "TransactionLeaderRotated",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "newLeader": "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34"
+   }
+  },
+  {
+   "block": 804860,
+   "logIndex": 6,
+   "evmTx": "0x168693d42a76f3b1bb65863b3d541e64b9ebe22ebb6c4940fbd13d45a9c97838",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x673172922d695aEfFFF895AEC62209D60daea453",
+    "voteType": 4,
+    "isLastVote": true,
+    "result": 2
+   }
+  },
+  {
+   "block": 804869,
+   "logIndex": 2,
+   "evmTx": "0xd7f41cd1c4f0fa55d85385c61cb1454cee5a56b3597026fe82205db786f33307",
+   "contract": "ConsensusMain",
+   "event": "ReceiptFeeEstimated",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "receiptFee": "2476240000000",
+    "gasPrice": "10000000",
+    "estimatedGas": "247624",
+    "receiptBytes": "1039"
+   }
+  },
+  {
+   "block": 804869,
+   "logIndex": 3,
+   "evmTx": "0xd7f41cd1c4f0fa55d85385c61cb1454cee5a56b3597026fe82205db786f33307",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 804869,
+   "logIndex": 4,
+   "evmTx": "0xd7f41cd1c4f0fa55d85385c61cb1454cee5a56b3597026fe82205db786f33307",
+   "contract": "ConsensusMain",
+   "event": "TransactionReceiptProposed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validators": [
+     "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+     "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+     "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+     "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+     "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED"
+    ]
+   }
+  },
+  {
+   "block": 804876,
+   "logIndex": 0,
+   "evmTx": "0x68370fdead80350bd5a0c4585bb9873b69e420d66b155791fa341abd14a5f3f2",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804877,
+   "logIndex": 0,
+   "evmTx": "0x022c9aa3b681b9b8d46cbd1f2aff4f0eb22ec9b875fd28f2ece1facb74f409be",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804878,
+   "logIndex": 0,
+   "evmTx": "0xa1d6ce4a9a12ba8b15e8d618fbc8fcfb74ebc7d22aaf471b65c405517d33f7c7",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804879,
+   "logIndex": 0,
+   "evmTx": "0x667c972b6b2c0959b7d8e7c46355c2c45765d0b192eb5256b78f8a2e79fe48c5",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804879,
+   "logIndex": 4,
+   "evmTx": "0xe7c86c0e1aca3470d8af32f479fb2024ae410ce379389c3c3f8682a64ec38a48",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 804879,
+   "logIndex": 5,
+   "evmTx": "0xe7c86c0e1aca3470d8af32f479fb2024ae410ce379389c3c3f8682a64ec38a48",
+   "contract": "ConsensusMain",
+   "event": "TransactionLeaderRotated",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "newLeader": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb"
+   }
+  },
+  {
+   "block": 804879,
+   "logIndex": 6,
+   "evmTx": "0xe7c86c0e1aca3470d8af32f479fb2024ae410ce379389c3c3f8682a64ec38a48",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+    "voteType": 4,
+    "isLastVote": true,
+    "result": 2
+   }
+  },
+  {
+   "block": 804880,
+   "logIndex": 2,
+   "evmTx": "0x81fd636a2013af8cc22c349752bf7e92d19aee74a540fecbcb900d5e75794e45",
+   "contract": "ConsensusMain",
+   "event": "ReceiptFeeEstimated",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "receiptFee": "2476240000000",
+    "gasPrice": "10000000",
+    "estimatedGas": "247624",
+    "receiptBytes": "1039"
+   }
+  },
+  {
+   "block": 804880,
+   "logIndex": 3,
+   "evmTx": "0x81fd636a2013af8cc22c349752bf7e92d19aee74a540fecbcb900d5e75794e45",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 804880,
+   "logIndex": 4,
+   "evmTx": "0x81fd636a2013af8cc22c349752bf7e92d19aee74a540fecbcb900d5e75794e45",
+   "contract": "ConsensusMain",
+   "event": "TransactionReceiptProposed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validators": [
+     "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+     "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+     "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+     "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED",
+     "0xfD9AC8d8CDeb58D70b95CC4C4F0B29743E0F9942"
+    ]
+   }
+  },
+  {
+   "block": 804887,
+   "logIndex": 0,
+   "evmTx": "0x9e8180ed97394b601fcb2d55876a166d1195ef82ab075e51a027cf0c30eaa40b",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xfD9AC8d8CDeb58D70b95CC4C4F0B29743E0F9942",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804888,
+   "logIndex": 0,
+   "evmTx": "0x127f06664af36446a8fc2655e954a42c004d04cfc6dc2829ea3064c2c9fa9a8d",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804889,
+   "logIndex": 0,
+   "evmTx": "0x536027ee02648ce43cb26c52b0c31999d104dfcb30ce22a0d2a043f7eb3b08ed",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804890,
+   "logIndex": 0,
+   "evmTx": "0x0ec00292d77e67aefb7bc3df1eaba769a0cea31c224a7a348a4957f3174b3d57",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804890,
+   "logIndex": 2,
+   "evmTx": "0xee1ada10b9d45f82f8440f96e7fb319aaf39a72148f7bb7f1838c8612aa0ac50",
+   "contract": "0x0d0bb0b33a0a781385e148286b0f12f6c085942e",
+   "event": "DecisionMaterialized",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "decisionId": "1",
+    "resultHash": "0xc3df6d527f01a01c07066a1404bbc95de4242b671a5b75f426c1c91f21cd0aa9",
+    "sourceStatus": 4,
+    "status": 6,
+    "result": 2,
+    "basisDecisionId": "0",
+    "context": 0,
+    "source": 6,
+    "sourceAttemptId": "0x5a5e2d6ca80a26657b14abcdee8c7e3c56825f6b02523bfdb93facd2ba5075f4",
+    "sourceRound": "0",
+    "sourceGeneration": "4",
+    "sourceRoundContextHash": "0x28eff85df1273b90d594dd4725c22b6e8b1a718f829e3c7f98c821679623c33d",
+    "roundPlanHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "resultRound": "0",
+    "resultGeneration": "4",
+    "effectiveAt": "1796296374",
+    "materializedAt": "1796296374",
+    "appealDeadline": "1796298174"
+   }
+  },
+  {
+   "block": 804890,
+   "logIndex": 5,
+   "evmTx": "0xee1ada10b9d45f82f8440f96e7fb319aaf39a72148f7bb7f1838c8612aa0ac50",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 804890,
+   "logIndex": 6,
+   "evmTx": "0xee1ada10b9d45f82f8440f96e7fb319aaf39a72148f7bb7f1838c8612aa0ac50",
+   "contract": "ConsensusMain",
+   "event": "TransactionUndetermined",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784"
+   }
+  },
+  {
+   "block": 804890,
+   "logIndex": 8,
+   "evmTx": "0xee1ada10b9d45f82f8440f96e7fb319aaf39a72148f7bb7f1838c8612aa0ac50",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+    "voteType": 4,
+    "isLastVote": true,
+    "result": 2
+   }
+  },
+  {
+   "block": 804961,
+   "logIndex": 6,
+   "evmTx": "0xfca935febc06aefb410594f867dc853ab21b10f75b50b2228c654037b87ea237",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "1",
+    "roundType": 11
+   }
+  },
+  {
+   "block": 804961,
+   "logIndex": 7,
+   "evmTx": "0xfca935febc06aefb410594f867dc853ab21b10f75b50b2228c654037b87ea237",
+   "contract": "0xf80d6551ef06c98cc375c9da14627e187096868f",
+   "event": "FeeBudgetDeposited",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "amount": "2000000000006155",
+    "newBudget": "6000000000016507"
+   }
+  },
+  {
+   "block": 804961,
+   "logIndex": 8,
+   "evmTx": "0xfca935febc06aefb410594f867dc853ab21b10f75b50b2228c654037b87ea237",
+   "contract": "FeeManager",
+   "event": "FeesDeposited",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "depositor": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
+    "amount": "2000000000006155"
+   }
+  },
+  {
+   "block": 804961,
+   "logIndex": 9,
+   "evmTx": "0xfca935febc06aefb410594f867dc853ab21b10f75b50b2228c654037b87ea237",
+   "contract": "0xf80d6551ef06c98cc375c9da14627e187096868f",
+   "event": "BondDeposited",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "appealer": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
+    "amount": "2300"
+   }
+  },
+  {
+   "block": 804961,
+   "logIndex": 16,
+   "evmTx": "0xfca935febc06aefb410594f867dc853ab21b10f75b50b2228c654037b87ea237",
+   "contract": "ConsensusMain",
+   "event": "TransactionActivated",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "leader": "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D"
+   }
+  },
+  {
+   "block": 804969,
+   "logIndex": 2,
+   "evmTx": "0x82318b8322a307aed4fa4fd61053738b4e775c51b322ff8ef73c10c82c802f8a",
+   "contract": "ConsensusMain",
+   "event": "ReceiptFeeEstimated",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "receiptFee": "2476240000000",
+    "gasPrice": "10000000",
+    "estimatedGas": "247624",
+    "receiptBytes": "1039"
+   }
+  },
+  {
+   "block": 804969,
+   "logIndex": 3,
+   "evmTx": "0x82318b8322a307aed4fa4fd61053738b4e775c51b322ff8ef73c10c82c802f8a",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 804969,
+   "logIndex": 4,
+   "evmTx": "0x82318b8322a307aed4fa4fd61053738b4e775c51b322ff8ef73c10c82c802f8a",
+   "contract": "ConsensusMain",
+   "event": "TransactionReceiptProposed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validators": [
+     "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+     "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+     "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED",
+     "0xfD9AC8d8CDeb58D70b95CC4C4F0B29743E0F9942",
+     "0x7507d4eA7eAd36038Ccc5B781b306B505ddd87Cf",
+     "0x24B59fFB8051332a1F05D63Cdd2db87CCA04C85A",
+     "0xE9259007EF1de0d8dE1998cd6bc24A00E7958F78",
+     "0x4Fe20b9431357a539aA67f1Fa8B73BDf5Bf2dD82",
+     "0xe6b2fE9f8f9d3096746545AAE3D5E51663747CAd",
+     "0x4fD57f7b17E8A82C4e645B9ef281aa66fdae3A38",
+     "0x47aE0f5258B9123183da8B8473e6ED55803049dA"
+    ]
+   }
+  },
+  {
+   "block": 804983,
+   "logIndex": 0,
+   "evmTx": "0xf055d9054189a005253ccc25e9aee936ffa8f12fe32082b8da1ad827a92978d1",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xE9259007EF1de0d8dE1998cd6bc24A00E7958F78",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804984,
+   "logIndex": 0,
+   "evmTx": "0x8f5099886b8466b70e26ff980ed59a36908707618586c549ff19d8105ffdcdca",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xfD9AC8d8CDeb58D70b95CC4C4F0B29743E0F9942",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804985,
+   "logIndex": 0,
+   "evmTx": "0x4ea43b6e3cb5554a71e75cf7a6b328f5973bb656f6ab687475b4d087e666c8ce",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804986,
+   "logIndex": 0,
+   "evmTx": "0x9836a6fe5bc2b170352b7d12b7e8b08b0b01bbc0b1d379b7fd988026b26a1158",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804986,
+   "logIndex": 1,
+   "evmTx": "0x4be20d99ac0511afdcaa2e805b85d73501017c1d9f432bfe7262dde06d5505bd",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xe6b2fE9f8f9d3096746545AAE3D5E51663747CAd",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804987,
+   "logIndex": 0,
+   "evmTx": "0xf51e781a1c8c84ab54cce70fc3c27981b33890d9a6cdfb098bbf20d1222e82b0",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x4fD57f7b17E8A82C4e645B9ef281aa66fdae3A38",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804987,
+   "logIndex": 1,
+   "evmTx": "0xb4e7e4feb75e2b1a0232317ca959a4070c48af26a50777b4738aab881f0eb861",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804987,
+   "logIndex": 2,
+   "evmTx": "0xf14b53ef7eca41546db41950b6f7ddf849e9230ef18433f86e8a51882efb1cb9",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x4Fe20b9431357a539aA67f1Fa8B73BDf5Bf2dD82",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804988,
+   "logIndex": 0,
+   "evmTx": "0x7e82e96e1f546214c9683b234d59f4faf6df08a3e4470041d188634efde9327c",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x7507d4eA7eAd36038Ccc5B781b306B505ddd87Cf",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804988,
+   "logIndex": 1,
+   "evmTx": "0x7c4508e7ae9518331f11a5543ac72a2de1e167b93e98f0294e0740feb03e97f4",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x47aE0f5258B9123183da8B8473e6ED55803049dA",
+    "voteType": 4,
+    "isLastVote": false,
+    "result": 0
+   }
+  },
+  {
+   "block": 804989,
+   "logIndex": 3,
+   "evmTx": "0x974480e6b9805467f949bcf1936069f70480e13493686996715e6e34488be191",
+   "contract": "0x0d0bb0b33a0a781385e148286b0f12f6c085942e",
+   "event": "DecisionMaterialized",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "decisionId": "2",
+    "resultHash": "0xa223ec2effc16cad025101b66293ccd81d21598a140d0c2e241a64ce3bc471e8",
+    "sourceStatus": 4,
+    "status": 6,
+    "result": 2,
+    "basisDecisionId": "1",
+    "context": 1,
+    "source": 6,
+    "sourceAttemptId": "0xb5bb8bbdced34a98a6a667f1e2aa46da5b582a5fcb84fa017b19112a7397a7ff",
+    "sourceRound": "2",
+    "sourceGeneration": "2",
+    "sourceRoundContextHash": "0x39cd201c4545337ef93e239d92ba650e76463b0b7f2d5817590c8c7bc03ad343",
+    "roundPlanHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "resultRound": "2",
+    "resultGeneration": "2",
+    "effectiveAt": "1796296492",
+    "materializedAt": "1796296492",
+    "appealDeadline": "1796298196"
+   }
+  },
+  {
+   "block": 804989,
+   "logIndex": 6,
+   "evmTx": "0x974480e6b9805467f949bcf1936069f70480e13493686996715e6e34488be191",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 804989,
+   "logIndex": 7,
+   "evmTx": "0x974480e6b9805467f949bcf1936069f70480e13493686996715e6e34488be191",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "1",
+    "roundType": 11
+   }
+  },
+  {
+   "block": 804989,
+   "logIndex": 8,
+   "evmTx": "0x974480e6b9805467f949bcf1936069f70480e13493686996715e6e34488be191",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "roundType": 3
+   }
+  },
+  {
+   "block": 804989,
+   "logIndex": 9,
+   "evmTx": "0x974480e6b9805467f949bcf1936069f70480e13493686996715e6e34488be191",
+   "contract": "ConsensusMain",
+   "event": "TransactionUndetermined",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784"
+   }
+  },
+  {
+   "block": 804989,
+   "logIndex": 10,
+   "evmTx": "0x974480e6b9805467f949bcf1936069f70480e13493686996715e6e34488be191",
+   "contract": "ConsensusMain",
+   "event": "VoteRevealed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validator": "0x24B59fFB8051332a1F05D63Cdd2db87CCA04C85A",
+    "voteType": 4,
+    "isLastVote": true,
+    "result": 2
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 0,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 1,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "1",
+    "roundType": 11
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 2,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "roundType": 3
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 3,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0xf80d6551ef06c98cc375c9da14627e187096868f",
+   "event": "BondForfeited",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "appealer": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
+    "amount": "2300"
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 4,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0xfD9AC8d8CDeb58D70b95CC4C4F0B29743E0F9942",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 5,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 6,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 7,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 8,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 9,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+    "feeAmount": "100",
+    "isLeader": true
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 10,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 11,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 12,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 13,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 14,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+    "feeAmount": "50",
+    "isLeader": true
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 15,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 16,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 17,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 18,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 19,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x673172922d695aEfFFF895AEC62209D60daea453",
+    "feeAmount": "50",
+    "isLeader": true
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 20,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 21,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 22,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 23,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x673172922d695aEfFFF895AEC62209D60daea453",
+    "feeAmount": "200",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 24,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "validator": "0x76D18f671B22A6c60abbce39cD0893EcbcA78977",
+    "feeAmount": "50",
+    "isLeader": true
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 25,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "AppealBondResolved",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "1",
+    "appealer": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
+    "bondAmount": "2300",
+    "success": false,
+    "returnAmount": "0"
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 26,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0xE9259007EF1de0d8dE1998cd6bc24A00E7958F78",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 27,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0xfD9AC8d8CDeb58D70b95CC4C4F0B29743E0F9942",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 28,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 29,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 30,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0xe6b2fE9f8f9d3096746545AAE3D5E51663747CAd",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 31,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0x4fD57f7b17E8A82C4e645B9ef281aa66fdae3A38",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 32,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 33,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0x4Fe20b9431357a539aA67f1Fa8B73BDf5Bf2dD82",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 34,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0x7507d4eA7eAd36038Ccc5B781b306B505ddd87Cf",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 35,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0x47aE0f5258B9123183da8B8473e6ED55803049dA",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 36,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0x24B59fFB8051332a1F05D63Cdd2db87CCA04C85A",
+    "feeAmount": "409",
+    "isLeader": false
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 37,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0x0c74ac5e70e07c5e10ec8c8fc6d852f36f944ea4",
+   "event": "ValidatorFeeDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "validator": "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+    "feeAmount": "100",
+    "isLeader": true
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 38,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "FeeManager",
+   "event": "UnifiedBudgetRefund",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "totalUnifiedRefund": "5987618300000000",
+    "unusedSlotsBudget": "1000000000000000",
+    "usedSlotExcess": "4987618300000000",
+    "storageConsumed": "500000000",
+    "receiptConsumed": "12381200000000"
+   }
+  },
+  {
+   "block": 805190,
+   "logIndex": 39,
+   "evmTx": "0x2b904d83d135290ee19db0984b507d8c9c6e63c68c1a6c0c9de21c641af64ce5",
+   "contract": "0xf80d6551ef06c98cc375c9da14627e187096868f",
+   "event": "BatchFeesRecorded",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "validatorCount": "35",
+    "totalFees": "0",
+    "epoch": "10"
+   }
+  },
+  {
+   "block": 805191,
+   "logIndex": 0,
+   "evmTx": "0xf23dac00b014def39bd19ae122639bbf114d46054ec3f9ed64a132ec717654bf",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "0",
+    "roundType": 1
+   }
+  },
+  {
+   "block": 805191,
+   "logIndex": 1,
+   "evmTx": "0xf23dac00b014def39bd19ae122639bbf114d46054ec3f9ed64a132ec717654bf",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "1",
+    "roundType": 11
+   }
+  },
+  {
+   "block": 805191,
+   "logIndex": 2,
+   "evmTx": "0xf23dac00b014def39bd19ae122639bbf114d46054ec3f9ed64a132ec717654bf",
+   "contract": "0xb484f95c677adcf89ac8502098a12842dcf5b747",
+   "event": "RoundTypeAssigned",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "round": "2",
+    "roundType": 3
+   }
+  },
+  {
+   "block": 805191,
+   "logIndex": 3,
+   "evmTx": "0xf23dac00b014def39bd19ae122639bbf114d46054ec3f9ed64a132ec717654bf",
+   "contract": "FeeManager",
+   "event": "UnifiedBudgetRefund",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "totalUnifiedRefund": "5987618300000000",
+    "unusedSlotsBudget": "1000000000000000",
+    "usedSlotExcess": "4987618300000000",
+    "storageConsumed": "500000000",
+    "receiptConsumed": "12381200000000"
+   }
+  },
+  {
+   "block": 805191,
+   "logIndex": 4,
+   "evmTx": "0xf23dac00b014def39bd19ae122639bbf114d46054ec3f9ed64a132ec717654bf",
+   "contract": "0xf80d6551ef06c98cc375c9da14627e187096868f",
+   "event": "TransactionFeesFinalized",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "totalFees": "12381700008244",
+    "totalPenalties": "0",
+    "validatorCount": "15",
+    "epoch": "10"
+   }
+  },
+  {
+   "block": 805191,
+   "logIndex": 6,
+   "evmTx": "0xf23dac00b014def39bd19ae122639bbf114d46054ec3f9ed64a132ec717654bf",
+   "contract": "0xf80d6551ef06c98cc375c9da14627e187096868f",
+   "event": "DeveloperRewardsFunded",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "ghost": "0xA50CD422A33B08BBBB062187F8306D110B44f25f",
+    "epoch": "9",
+    "amount": "700"
+   }
+  },
+  {
+   "block": 805191,
+   "logIndex": 8,
+   "evmTx": "0xf23dac00b014def39bd19ae122639bbf114d46054ec3f9ed64a132ec717654bf",
+   "contract": "0xf80d6551ef06c98cc375c9da14627e187096868f",
+   "event": "FeeBudgetWithdrawn",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "to": "0xefB951e463C9eA6E986cA2A0154c0c4D5aB5CF6c",
+    "amount": "350"
+   }
+  },
+  {
+   "block": 805191,
+   "logIndex": 9,
+   "evmTx": "0xf23dac00b014def39bd19ae122639bbf114d46054ec3f9ed64a132ec717654bf",
+   "contract": "FeeManager",
+   "event": "DeepthoughtFeePaid",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "dao": "0xefB951e463C9eA6E986cA2A0154c0c4D5aB5CF6c",
+    "amount": "350"
+   }
+  },
+  {
+   "block": 805191,
+   "logIndex": 10,
+   "evmTx": "0xf23dac00b014def39bd19ae122639bbf114d46054ec3f9ed64a132ec717654bf",
+   "contract": "FeeManager",
+   "event": "FeesCommitted",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "amount": "12381700008244"
+   }
+  },
+  {
+   "block": 805192,
+   "logIndex": 1,
+   "evmTx": "0x5d6384ae0330d9587c70c7758d2f7f5e4c1fe617c43764f2278f125c2ce2ed26",
+   "contract": "0x29f80b0240da2f549a05b6c83fbed0396a4b6363",
+   "event": "FinalizedGateAdvanced",
+   "args": {
+    "recipient": "0xA50CD422A33B08BBBB062187F8306D110B44f25f",
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "previousFinalizedCount": "3",
+    "newFinalizedCount": "4",
+    "reason": 0
+   }
+  },
+  {
+   "block": 805192,
+   "logIndex": 8,
+   "evmTx": "0x5d6384ae0330d9587c70c7758d2f7f5e4c1fe617c43764f2278f125c2ce2ed26",
+   "contract": "0xf80d6551ef06c98cc375c9da14627e187096868f",
+   "event": "FeeBudgetWithdrawn",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "to": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
+    "amount": "3990095040006057"
+   }
+  },
+  {
+   "block": 805192,
+   "logIndex": 9,
+   "evmTx": "0x5d6384ae0330d9587c70c7758d2f7f5e4c1fe617c43764f2278f125c2ce2ed26",
+   "contract": "ConsensusMain",
+   "event": "FeesRefunded",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "sender": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
+    "amount": "3990095040006057"
+   }
+  },
+  {
+   "block": 805192,
+   "logIndex": 10,
+   "evmTx": "0x5d6384ae0330d9587c70c7758d2f7f5e4c1fe617c43764f2278f125c2ce2ed26",
+   "contract": "0xf80d6551ef06c98cc375c9da14627e187096868f",
+   "event": "FeeBudgetWithdrawn",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "to": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
+    "amount": "1997523260003456"
+   }
+  },
+  {
+   "block": 805192,
+   "logIndex": 11,
+   "evmTx": "0x5d6384ae0330d9587c70c7758d2f7f5e4c1fe617c43764f2278f125c2ce2ed26",
+   "contract": "ConsensusMain",
+   "event": "FeesRefunded",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "sender": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
+    "amount": "1997523260003456"
+   }
+  },
+  {
+   "block": 805192,
+   "logIndex": 12,
+   "evmTx": "0x5d6384ae0330d9587c70c7758d2f7f5e4c1fe617c43764f2278f125c2ce2ed26",
+   "contract": "ConsensusMain",
+   "event": "UnifiedFeesDistributed",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784",
+    "chunkIndex": "0",
+    "recipients": [
+     "0xfD9AC8d8CDeb58D70b95CC4C4F0B29743E0F9942",
+     "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+     "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+     "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED",
+     "0xD9AdCd39fFD0000F0C16f9159F0879534c84aD2D",
+     "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+     "0x673172922d695aEfFFF895AEC62209D60daea453",
+     "0x76D18f671B22A6c60abbce39cD0893EcbcA78977",
+     "0xE9259007EF1de0d8dE1998cd6bc24A00E7958F78",
+     "0xe6b2fE9f8f9d3096746545AAE3D5E51663747CAd",
+     "0x4fD57f7b17E8A82C4e645B9ef281aa66fdae3A38",
+     "0x4Fe20b9431357a539aA67f1Fa8B73BDf5Bf2dD82",
+     "0x7507d4eA7eAd36038Ccc5B781b306B505ddd87Cf",
+     "0x47aE0f5258B9123183da8B8473e6ED55803049dA",
+     "0x24B59fFB8051332a1F05D63Cdd2db87CCA04C85A",
+     "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc"
+    ],
+    "amounts": [
+     "33333942",
+     "33334542",
+     "2476273334233",
+     "33334142",
+     "2476273334442",
+     "2476273333783",
+     "2476273333583",
+     "2476273333383",
+     "33333742",
+     "33333742",
+     "33333742",
+     "33333742",
+     "33333742",
+     "33333742",
+     "33333742",
+     "5987618300009513"
+    ]
+   }
+  },
+  {
+   "block": 805192,
+   "logIndex": 14,
+   "evmTx": "0x5d6384ae0330d9587c70c7758d2f7f5e4c1fe617c43764f2278f125c2ce2ed26",
+   "contract": "ConsensusMain",
+   "event": "TransactionFinalized",
+   "args": {
+    "txId": "0x1b8ec44215b34943d489f528fe2f47f6b91298dd134831d833fb1a1a751c8784"
+   }
+  }
+ ]
+}

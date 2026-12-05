@@ -1,4 +1,5 @@
-// Deploy contracts/appeal_ladder.py. Usage: NET=studio|bradbury node tools/deploy.cjs
+// Deploy contracts/appeal_ladder.py. Usage: NET=studio|bradbury node tools/deploy.cjs [name]
+// With a name, the address is kept as state.contracts[name] (one instance per scenario).
 const fs = require("fs");
 const path = require("path");
 const { NET, pub, owner, guard, log, state, save, J, ROOT } = require("./common.cjs");
@@ -21,5 +22,8 @@ const { NET, pub, owner, guard, log, state, save, J, ROOT } = require("./common.
   const b1 = await pub.getBalance({ address: account.address });
   console.log("status", r?.statusName || r?.status_name, "contract", addr, "secs", (Date.now() - t0) / 1000);
   log({ step: "deploy-accepted", txId: hash, contract: addr, status: r?.statusName || r?.status_name, balanceAfter: b1 });
-  const s = state(); s.contract = addr; s.deployTx = hash; s.codeSha256 = sha; save(s);
+  const s = state(); const name = process.argv[2];
+  if (name) { s.contracts = s.contracts || {}; s.contracts[name] = { contract: addr, deployTx: hash, codeSha256: sha, status: r?.txExecutionResultName || null }; }
+  else { s.contract = addr; s.deployTx = hash; s.codeSha256 = sha; }
+  save(s);
 })().catch((e) => { console.error("ERR", e.shortMessage || e.message); process.exit(1); });

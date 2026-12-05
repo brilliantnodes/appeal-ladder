@@ -59,6 +59,13 @@
      200
     ]
    }
+  ],
+  "bonds": [
+   {
+    "kind": "leader",
+    "bond": 2300,
+    "return_if_successful": 5750
+   }
   ]
  },
  "A2_validator_appeal_successful": {
@@ -120,6 +127,13 @@
      200,
      200
     ]
+   }
+  ],
+  "bonds": [
+   {
+    "kind": "validator",
+    "bond": 1400,
+    "return_if_successful": 3500
    }
   ]
  },
@@ -231,6 +245,18 @@
      200
     ]
    }
+  ],
+  "bonds": [
+   {
+    "kind": "validator",
+    "bond": 1400,
+    "return_if_successful": 3500
+   },
+   {
+    "kind": "leader",
+    "bond": 4700,
+    "return_if_successful": 11750
+   }
   ]
  },
  "A4_leader_timeout_appeal_successful": {
@@ -246,8 +272,8 @@
   ],
   "invariants": "pass",
   "appeal_rounds": 1,
-  "validators_total": 2245,
-  "sender_earned": 6820,
+  "validators_total": 950,
+  "sender_earned": 8500,
   "rounds": [
    {
     "round": 0,
@@ -273,21 +299,21 @@
    },
    {
     "round": 2,
-    "size": 11,
+    "size": 4,
     "label": "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND",
     "earned": [
-     245,
-     200,
-     200,
-     200,
-     200,
-     200,
-     200,
-     200,
+     350,
      200,
      200,
      200
     ]
+   }
+  ],
+  "bonds": [
+   {
+    "kind": "leader_timeout",
+    "bond": 1100,
+    "return_if_successful": 2750
    }
   ]
  },
@@ -304,15 +330,15 @@
   ],
   "invariants": "pass",
   "appeal_rounds": 1,
-  "validators_total": 530,
-  "sender_earned": 8535,
+  "validators_total": 600,
+  "sender_earned": 8850,
   "rounds": [
    {
     "round": 0,
     "size": 1,
     "label": "LEADER_TIMEOUT_50_PERCENT",
     "earned": [
-     15
+     50
     ]
    },
    {
@@ -334,9 +360,30 @@
     "size": 1,
     "label": "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
     "earned": [
-     515
+     550
     ]
    }
+  ],
+  "bonds": [
+   {
+    "kind": "leader_timeout",
+    "bond": 1100,
+    "return_if_successful": 2750
+   }
   ]
+ },
+ "_round_type_hypothesis": {
+  "1": "NORMAL_ROUND",
+  "2": "SKIP_ROUND",
+  "3": "SPLIT_PREVIOUS_APPEAL_BOND",
+  "5": "LEADER_TIMEOUT_50_PERCENT",
+  "6": "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+  "7": "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND",
+  "8": "APPEAL_VALIDATOR_SUCCESSFUL",
+  "9": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+  "10": "APPEAL_LEADER_SUCCESSFUL",
+  "11": "APPEAL_LEADER_UNSUCCESSFUL",
+  "12": "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+  "13": "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL"
  }
 }

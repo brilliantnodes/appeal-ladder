@@ -60,6 +60,132 @@
    },
    "balanceBefore": "4969713371429971532",
    "appeals": []
+  },
+  "smoke_T": {
+   "txId": "0x5244533ac5a31bf1bb8e6590d16562b2a83cef060bb9f6501493b43a1bacb9e5",
+   "fn": "slow",
+   "args": [
+    "T0",
+    1796506839
+   ],
+   "fromBlock": "831811",
+   "sentAt": "2026-12-05T21:25:42.175Z",
+   "sentUnix": 1796505942,
+   "feeValue": "1000000000002423",
+   "distribution": {
+    "leaderTimeunitsAllocation": "30",
+    "validatorTimeunitsAllocation": "200",
+    "appealRounds": "0",
+    "executionBudgetPerRound": "1000000000000000",
+    "executionConsumed": "0",
+    "totalMessageFees": "0",
+    "rotations": [
+     "0"
+    ],
+    "maxPriceGenPerTimeUnit": "2",
+    "storageFeeMaxGasPrice": "300000000",
+    "receiptFeeMaxGasPrice": "12000000"
+   },
+   "balanceBefore": "4968687501899968944",
+   "appeals": []
+  },
+  "smoke_U": {
+   "txId": "0x47610e54e545bb6308e5ff79a44f03e2a7d049a4369e87a78b34695ef3fb8967",
+   "fn": "gate",
+   "args": [
+    "U0",
+    "",
+    "reject"
+   ],
+   "fromBlock": "831915",
+   "sentAt": "2026-12-05T21:36:15.173Z",
+   "sentUnix": 1796506575,
+   "feeValue": "1000000000002588",
+   "distribution": {
+    "leaderTimeunitsAllocation": "100",
+    "validatorTimeunitsAllocation": "200",
+    "appealRounds": "0",
+    "executionBudgetPerRound": "1000000000000000",
+    "executionConsumed": "0",
+    "totalMessageFees": "0",
+    "rotations": [
+     "0"
+    ],
+    "maxPriceGenPerTimeUnit": "2",
+    "storageFeeMaxGasPrice": "300000000",
+    "receiptFeeMaxGasPrice": "12000000"
+   },
+   "balanceBefore": "4967665271189966521",
+   "appeals": []
+  },
+  "smoke_T2": {
+   "txId": "0x6581aef7b554dec20ccb4751689caafe10ee42754d8fc48cde3456ca7babee75",
+   "contract": "0x97B1c3E3E57400970D4545F7D626d63085EbCdb2",
+   "contractName": "smoke2",
+   "fn": "slow",
+   "args": [
+    "T2",
+    1796506764,
+    150
+   ],
+   "fromBlock": "831943",
+   "sentAt": "2026-12-05T21:39:14.498Z",
+   "sentUnix": 1796506754,
+   "feeValue": "1000000000002588",
+   "distribution": {
+    "leaderTimeunitsAllocation": "100",
+    "validatorTimeunitsAllocation": "200",
+    "appealRounds": "0",
+    "executionBudgetPerRound": "1000000000000000",
+    "executionConsumed": "0",
+    "totalMessageFees": "0",
+    "rotations": [
+     "0"
+    ],
+    "maxPriceGenPerTimeUnit": "2",
+    "storageFeeMaxGasPrice": "300000000",
+    "receiptFeeMaxGasPrice": "12000000"
+   },
+   "balanceBefore": "4915575718099961345",
+   "appeals": []
+  }
+ },
+ "contracts": {
+  "smoke2": {
+   "contract": "0x97B1c3E3E57400970D4545F7D626d63085EbCdb2",
+   "deployTx": "0xf7649477ac2e8ae1a185fde4625486262f675502493aae2c743069ecfa9915a1",
+   "codeSha256": "1e291803ee4d537f3122552c518bccd3591da78314adbde322c06f548b1956bf",
+   "status": "FINISHED_WITH_RETURN"
+  },
+  "A1": {
+   "contract": "0x4413791564176b0ab2cecc2Ae02a140F70f3535b",
+   "deployTx": "0xea4aa05c0bc0b20b27412f6aad2eec9536d3f5ad1f2550feb66214ee85202737",
+   "codeSha256": "1e291803ee4d537f3122552c518bccd3591da78314adbde322c06f548b1956bf",
+   "status": "FINISHED_WITH_RETURN"
+  },
+  "A2": {
+   "contract": "0x4234cD76CA64f7B84c126c99ee32BaAAd64B13a3",
+   "deployTx": "0xc517c25f0a005acc79cb380778df1ac7a3abf58563b19e318cfdbe9595a0df13",
+   "codeSha256": "1e291803ee4d537f3122552c518bccd3591da78314adbde322c06f548b1956bf",
+   "status": "FINISHED_WITH_RETURN"
+  },
+  "A3": {
+   "contract": "0x146b1235017599717F56D185b2c2D244c4Ead310",
+   "deployTx": "0x4044f2006d3cd4cb7843f73642f2074231511e21e6f6372c6e7618d2f1de6a11",
+   "codeSha256": "1e291803ee4d537f3122552c518bccd3591da78314adbde322c06f548b1956bf",
+   "status": "FINISHED_WITH_RETURN"
+  },
+  "A4": {
+   "contract": "0x8385E81f1d3F30F7b26128B8e11e8FcE48F3230f",
+   "deployTx": "0xe989c0928ce6be6dfcc433ee605355dfb9010c5b7a87974e2f16ad5c3c92859b",
+   "codeSha256": "1e291803ee4d537f3122552c518bccd3591da78314adbde322c06f548b1956bf",
+   "status": "FINISHED_WITH_RETURN"
+  },
+  "A5": {
+   "contract": "0x697B667408544CE7e7F99b583E37fAD797fBf339",
+   "deployTx": "0x203a96ab1ef09115d87e19ff7f5674a728c084846f4836abef97c6cd41ab10ec",
+   "codeSha256": "1e291803ee4d537f3122552c518bccd3591da78314adbde322c06f548b1956bf",
+   "status": "FINISHED_WITH_RETURN"
   }
  }
 }

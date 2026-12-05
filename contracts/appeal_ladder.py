@@ -19,10 +19,11 @@ Methods
                               validator's own clock is "accept". The mode starts as
                               `start` ("accept" or "reject") and toggles at each unix
                               time in `flips` (comma-separated, increasing).
-  slow(label, slow_until)     the leader keeps fetching the clock for ~75 s while its
-                              clock is before slow_until (to overrun a 30 s propose
-                              deadline), else returns at once; validators accept the
-                              label without delay.
+  slow(label, slow_until, hold)  while the leader's clock is before slow_until it keeps
+                              re-reading the clock for `hold` seconds (to overrun the
+                              propose deadline), else returns at once; validators accept
+                              the label without delay. Only the first leader is meant
+                              to be slow: slow_until is set a few seconds after sending.
   det()                       deterministic write (a control).
 """
 import genlayer as gl
@@ -32,7 +33,7 @@ TIME_URLS = (
     "https://www.cloudflare.com/cdn-cgi/trace",
     "https://1.1.1.1/cdn-cgi/trace",
 )
-SLOW_SECONDS = 75
+MAX_HOLD = 600
 MAX_FLIPS = 8
 
 
@@ -102,22 +103,31 @@ class AppealLadder(gl.contract.Contract):
             got = leader_res.calldata
             if not isinstance(got, str) or got.split("|")[0] != label:
                 return False
-            return mode_at(_now(), fl, start) == "accept"
+            try:
+                t = _now()
+            except Exception:  # no clock: a clean disagreement, never an error vote
+                return False
+            return mode_at(t, fl, start) == "accept"
 
         self.last = gl.vm.run_nondet(leader_fn, validator_fn)
         self.counter = u256(int(self.counter) + 1)
 
     @gl.public.write
-    def slow(self, label: str, slow_until: int) -> None:
+    def slow(self, label: str, slow_until: int, hold: int) -> None:
         if not label or len(label) > 64 or "|" in label:
             raise gl.vm.UserError("label must be 1-64 characters without |")
+        if hold < 1 or hold > MAX_HOLD:
+            raise gl.vm.UserError("hold must be 1-600 seconds")
 
         def leader_fn() -> str:
             t0 = _now()
             t = t0
             if t0 < slow_until:
-                while t < t0 + SLOW_SECONDS:
-                    t = _now()
+                while t < t0 + hold:
+                    try:
+                        t = _now()
+                    except Exception:  # keep holding: a failed read must not end the wait early
+                        pass
             return label + "|" + str(t0) + "|" + str(t)
 
         def validator_fn(leader_res) -> bool:
