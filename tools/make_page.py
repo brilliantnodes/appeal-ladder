@@ -1,0 +1,168 @@
+"""Build docs/index.html (the results page) from data/bradbury/{state,compare,checks}.json and
+data/predictions.json. Pure standard library; the page is one self-contained file.
+Usage: python3 tools/make_page.py
+"""
+import html
+import json
+import os
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+D = os.path.join(ROOT, "data", "bradbury")
+ST = json.load(open(os.path.join(D, "state.json")))
+CMP = json.load(open(os.path.join(D, "compare.json")))
+CHK = json.load(open(os.path.join(D, "checks.json"))) if os.path.exists(os.path.join(D, "checks.json")) else {}
+PRED = json.load(open(os.path.join(ROOT, "data", "predictions.json")))
+SCAN = "https://scan.bradbury.genlayer.com"
+E = html.escape
+
+RT = PRED.get("_round_type_hypothesis", {})
+COLORS = {"SKIP": "#6b7280", "SUCCESSFUL": "#10b981", "UNSUCCESSFUL": "#f59e0b", "NORMAL": "#60a5fa", "LEADER_TIMEOUT": "#f472b6", "SPLIT": "#a78bfa"}
+
+
+def color(label):
+    if not label:
+        return "#374151"
+    if label.startswith("SKIP"):
+        return COLORS["SKIP"]
+    if "UNSUCCESSFUL" in label:
+        return COLORS["UNSUCCESSFUL"]
+    if "SUCCESSFUL" in label:
+        return COLORS["SUCCESSFUL"]
+    if label.startswith("LEADER_TIMEOUT"):
+        return COLORS["LEADER_TIMEOUT"]
+    if label.startswith("SPLIT"):
+        return COLORS["SPLIT"]
+    return COLORS["NORMAL"]
+
+
+def short(label):
+    return (label or "?").replace("APPEAL_", "A_").replace("LEADER_TIMEOUT", "LT").replace("_SUCCESSFUL", " ✓").replace("_UNSUCCESSFUL", " ✗").replace("_PREVIOUS_", " prev ").replace("_PERCENT", "%").replace("_ROUND", "").replace("_", " ")
+
+
+def ribbon(sid):
+    c = CMP.get(sid, {})
+    labels = c.get("labels_final") or []
+    sizes = c.get("committees") or []
+    rts = c.get("chain_round_types") or []
+    cells = []
+    for i, lab in enumerate(labels):
+        rt = rts[i] if i < len(rts) else None
+        hyp = RT.get(str(rt)) if rt is not None else None
+        ok = "✓" if hyp == lab else ("≠" if hyp else "")
+        size = sizes[i] if i < len(sizes) else "?"
+        kinds = [k for k in c.get("segments", [])]
+        # map rounds to segment kinds: appeal segments are rounds of their own
+        rk, cur = [], None
+        for k in kinds:
+            if k in ("rotation", "leader_timeout"):
+                if cur != "normal":
+                    rk.append("normal"); cur = "normal"
+            else:
+                rk.append(k); cur = k
+        kind = rk[i] if i < len(rk) else "normal"
+        size_txt = "no jury on chain" if kind == "leader_appeal" else (f"{size} seat" + ("s" if size != 1 else ""))
+        cells.append(f'<div class="cell" style="--c:{color(lab)}"><div class="r">round {i}</div><div class="l">{E(short(lab))}</div>'
+                     f'<div class="m">{size_txt} · chain type {rt} {ok}</div></div>')
+    return '<div class="ribbon">' + '<div class="arrow">→</div>'.join(cells) + "</div>"
+
+
+TITLES = {
+    "A1": ("A1 · Successful leader appeal", "Clock says reject → UNDETERMINED. After the flip our appellant appeals; a new round of 11 accepts."),
+    "A2": ("A2 · Successful validator appeal", "Clock says accept → ACCEPTED. After the flip our appellant appeals; the jury of 7 overturns it."),
+    "A3": ("A3 · The ladder: validator appeal, then leader appeal", "Two flips inside one appeal window: 5 → jury 7 → 11 → leader appeal → 23."),
+    "A4": ("A4 · Successful leader-timeout appeal", "Only the first leader is slow. The third-party appellant appeals; the same committee minus that leader accepts."),
+    "A5": ("A5 · Unsuccessful leader-timeout appeals", "Every leader is slow. The third-party appellant keeps appealing; each new leader times out too."),
+    "smoke_T": ("Observed before registration · smoke_T", "Unplanned: four chained leader-timeout appeals by the third party (bonds 1030 → 9430)."),
+    "smoke_T2": ("Observed before registration · smoke_T2", "Unplanned: the calibration run for A4."),
+}
+
+
+def tx_link(h):
+    return f'<a href="{SCAN}/tx/{E(h)}" target="_blank" rel="noopener">{E(h[:10])}…{E(h[-6:])}</a>'
+
+
+def scenario(sid):
+    if sid not in CMP:
+        return ""
+    c = CMP[sid]
+    t = ST["tx"][sid]
+    title, sub = TITLES.get(sid, (sid, ""))
+    exact = c["address_mismatches"] == 0 and c["round_mismatches"] == 0 and c.get("invariants") == "pass"
+    badge = '<span class="badge ok">exact</span>' if exact else ('<span class="badge warn">attribution only</span>' if c.get("attribution_only") else '<span class="badge bad">differs</span>')
+    rows = []
+    for x in c["per_round"]:
+        cls = "" if x["chain"] == x["sim"] else ' class="diff"'
+        rows.append(f'<tr{cls}><td>{x["round"]}</td><td class="mono">{E(x["address"][:8])}…{E(x["address"][-4:])}</td><td class="num">{x["chain"]}</td><td class="num">{x["sim"]}</td></tr>')
+    bonds = []
+    for b in c["bonds"]:
+        who = b.get("appealer") or b.get("appellant") or ""
+        tag = "ours" if who.lower() in [a.lower() for a in ST.get("appellants", [])] else ("third party" if who else "")
+        amt = b.get("amount") or b.get("bondAmount") or ""
+        extra = ""
+        if b["event"] == "AppealBondResolved":
+            extra = f' success={b.get("success")} return={b.get("returnAmount")}'
+        if b["event"] == "AppealerRewardsCredited":
+            extra = " " + " ".join(f"{k}={v}" for k, v in b.items() if k not in ("event", "block"))
+        bonds.append(f'<li><b>{E(b["event"])}</b> {E(str(amt))} <span class="dim">{E(tag)}{E(extra)}</span></li>')
+    checks = CHK.get(sid, {})
+    chk_html = "".join(f'<span class="chk {"ok" if v.get("pass") else ("na" if v.get("pass") is None else "bad")}" title="{E(v.get("detail", ""))}">{E(k)}</span>' for k, v in checks.items())
+    return f'''
+<section class="card" id="{E(sid)}">
+  <div class="head"><h3>{E(title)}</h3>{badge}</div>
+  <p class="sub">{E(sub)}</p>
+  {ribbon(sid)}
+  <div class="chks">{chk_html}</div>
+  <div class="grid2">
+    <div><h4>Payout per round and address (wei of time units)</h4>
+      <table><thead><tr><th>round</th><th>validator</th><th>chain</th><th>simulator</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+      <p class="dim">{c["addresses_compared"]} addresses, {c["address_mismatches"]} differ by total; {len(c["per_round"])} (round, address) cells, {c["round_mismatches"]} differ. Invariants: {E(str(c.get("invariants")))}.</p>
+    </div>
+    <div><h4>Bond events</h4><ul class="bonds">{"".join(bonds) or "<li class=dim>none</li>"}</ul>
+      <h4>Transaction</h4><p>{tx_link(t["txId"])} · sent {E(t["sentAt"][:19])} UTC · args <span class="mono">{E(json.dumps(t["args"]))}</span></p>
+      <p class="dim">Simulator labels: {E(", ".join(c.get("labels_final") or []))}</p>
+    </div>
+  </div>
+</section>'''
+
+
+def main():
+    order = [k for k in ["A1", "A2", "A3", "A4", "A5"] + sorted(k for k in CMP if k.startswith("A") and k not in ("A1", "A2", "A3", "A4", "A5")) if k in CMP]
+    observed = [k for k in ["smoke_T", "smoke_T2"] if k in CMP]
+    head = CHK.get("_headline", {})
+    css = open(os.path.join(ROOT, "web", "style.css")).read()
+    body = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appeal Ladder · successful appeals on GenLayer Bradbury, checked against the fee simulator</title><style>{css}</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="kicker">Brilliant Nodes · GenLayer Gas Fees Simulator Tests · Bradbury testnet, 5–6 Dec 2026</div>
+<h1>Appeal Ladder</h1>
+<p class="lede">When an appeal on GenLayer actually overturns a decision, do the deployed contracts pay what the official fee simulator says? Earlier on-chain checks could only test appeals that failed. We made appeals succeed, on purpose and in public, with a clock.</p>
+<div class="stats">{"".join(f'<div class="stat"><div class="n">{E(str(v))}</div><div class="t">{E(k)}</div></div>' for k, v in head.items())}</div>
+</div></header>
+<main class="wrap">
+<section class="explain"><h2>How an appeal is made to succeed</h2>
+<div class="clock"><div class="lane"><div class="seg a">accept</div><div class="flip">flip</div><div class="seg r">reject</div></div>
+<p>Every validator reads the current time from Cloudflare's public <span class="mono">/cdn-cgi/trace</span>. The contract's rule changes at flip times written into the transaction itself, so anyone can see on chain why each vote went the way it did. The original committee votes before the flip; the appeal jury votes after it. These are <b>induced</b> successful appeals: real Bradbury validators and the protocol's own success record, but the appellant knew the outcome. They test fee accounting on the successful paths, not whether appeals correct a faulty majority.</p></div>
+</section>
+<h2>Registered scenarios</h2>
+{"".join(scenario(s) for s in order)}
+<h2>Observed before registration</h2>
+<p class="dim">Smoke transactions sent before the design was registered (DESIGN.md §8). Compared the same way, kept apart.</p>
+{"".join(scenario(s) for s in observed)}
+<section class="card"><h2>The third-party appellant</h2>
+<p>Address <a class="mono" href="{SCAN}/address/0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d" target="_blank" rel="noopener">0xD20EA26E…De7d</a> (about 1,000,000 test GEN) appealed every leader timeout we produced within seconds, depositing exactly the minimum bond, and chained appeals while leaders kept timing out. It did not appeal UNDETERMINED or ACCEPTED transactions. We do not know who runs it.</p></section>
+<section class="card"><h2>Limits</h2><ul>
+<li>Bradbury testnet on one day; one to three transactions per path. Nothing about mainnet or Clarke.</li>
+<li>Induced appeals: the overturn follows a public clock rule, not a faulty majority.</li>
+<li>The simulator models time-unit fees only. Execution budget, receipt and storage fees, and burns, are outside the comparison.</li>
+<li>GENPerTimeUnit is 1 wei on Bradbury, so every amount here is in time units and economically negligible.</li>
+</ul></section>
+<section class="card"><h2>Credit and reproduce</h2>
+<p>Method and event decoding from <a href="https://github.com/Mutu-s/genlayer-fee-sim-testnet">Mutu-s (0xHub)/genlayer-fee-sim-testnet</a> (MIT); its "Not covered" list defined this gap. Simulator: <a href="https://github.com/genlayerlabs/genlayer-fee-distribution-simulator">genlayerlabs/genlayer-fee-distribution-simulator</a> at 101c31e. Code, design note, reviews and every raw log: <a href="https://github.com/brilliantnodes/appeal-ladder">github.com/brilliantnodes/appeal-ladder</a>.</p></section>
+</main><footer class="wrap dim">Fictional labels; test GEN only. Built from data/bradbury by tools/make_page.py.</footer></body></html>'''
+    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
+    open(os.path.join(ROOT, "docs", "index.html"), "w").write(body)
+    print("docs/index.html", len(body))
+
+
+if __name__ == "__main__":
+    main()

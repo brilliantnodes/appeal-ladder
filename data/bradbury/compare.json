@@ -1,0 +1,2222 @@
+{
+ "smoke_T": {
+  "segments": [
+   "leader_timeout",
+   "leader_appeal",
+   "leader_timeout",
+   "leader_appeal",
+   "leader_timeout",
+   "leader_appeal",
+   "leader_timeout",
+   "leader_appeal",
+   "leader_timeout"
+  ],
+  "sender": "0x1f84ff56f47b142a167d24026662df615948c27f",
+  "appellants": [
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d",
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d",
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d",
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d"
+  ],
+  "committees": [
+   1,
+   7,
+   1,
+   7,
+   1,
+   7,
+   1,
+   7,
+   1
+  ],
+  "labels": [
+   "LEADER_TIMEOUT_50_PERCENT",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND"
+  ],
+  "labels_final": [
+   "LEADER_TIMEOUT_50_PERCENT",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND"
+  ],
+  "invariants": "pass",
+  "chain_round_types": [
+   5,
+   13,
+   6,
+   13,
+   6,
+   13,
+   6,
+   13,
+   6
+  ],
+  "per_address": [
+   {
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 515,
+    "sim": 515
+   },
+   {
+    "address": "0x866b59466501386de8b7ed3a89790c2d86d12821",
+    "chain": 15,
+    "sim": 15
+   },
+   {
+    "address": "0x9f49aafd4b0046953de3824e8ef6c677e28afc18",
+    "chain": 4715,
+    "sim": 4715
+   },
+   {
+    "address": "0xe9259007ef1de0d8de1998cd6bc24a00e7958f78",
+    "chain": 2315,
+    "sim": 2315
+   },
+   {
+    "address": "0xf368f2e7262efab643ed6e1def8616d8468a1514",
+    "chain": 1115,
+    "sim": 1115
+   }
+  ],
+  "address_mismatches": 0,
+  "addresses_compared": 5,
+  "per_round": [
+   {
+    "round": 0,
+    "address": "0x866b59466501386de8b7ed3a89790c2d86d12821",
+    "chain": 15,
+    "sim": 15
+   },
+   {
+    "round": 2,
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 515,
+    "sim": 515
+   },
+   {
+    "round": 4,
+    "address": "0xf368f2e7262efab643ed6e1def8616d8468a1514",
+    "chain": 1115,
+    "sim": 1115
+   },
+   {
+    "round": 6,
+    "address": "0xe9259007ef1de0d8de1998cd6bc24a00e7958f78",
+    "chain": 2315,
+    "sim": 2315
+   },
+   {
+    "round": 8,
+    "address": "0x9f49aafd4b0046953de3824e8ef6c677e28afc18",
+    "chain": 4715,
+    "sim": 4715
+   }
+  ],
+  "round_mismatches": 0,
+  "attribution_only": false,
+  "chain_total": 8675,
+  "sim_total_validators": 8675,
+  "bonds": [
+   {
+    "event": "BondDeposited",
+    "block": 831815,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "1030"
+   },
+   {
+    "event": "BondDeposited",
+    "block": 831817,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "2230"
+   },
+   {
+    "event": "BondDeposited",
+    "block": 831819,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "4630"
+   },
+   {
+    "event": "BondDeposited",
+    "block": 831821,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "9430"
+   },
+   {
+    "event": "BondForfeited",
+    "block": 832251,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "1030"
+   },
+   {
+    "event": "BondForfeited",
+    "block": 832251,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "2230"
+   },
+   {
+    "event": "BondForfeited",
+    "block": 832251,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "4630"
+   },
+   {
+    "event": "BondForfeited",
+    "block": 832251,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "9430"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832251,
+    "round": "1",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "1030",
+    "success": "False",
+    "returnAmount": "0"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832251,
+    "round": "3",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "2230",
+    "success": "False",
+    "returnAmount": "0"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832251,
+    "round": "5",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "4630",
+    "success": "False",
+    "returnAmount": "0"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832251,
+    "round": "7",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "9430",
+    "success": "False",
+    "returnAmount": "0"
+   }
+  ],
+  "sim_appellant_earned": {
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d": 0
+  },
+  "sim_sender_earned": 116895,
+  "sim_sender_cost": 108250,
+  "dao": 0,
+  "developer": 2
+ },
+ "smoke_T2": {
+  "segments": [
+   "leader_timeout",
+   "leader_appeal",
+   "rotation"
+  ],
+  "sender": "0x1f84ff56f47b142a167d24026662df615948c27f",
+  "appellants": [
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d"
+  ],
+  "committees": [
+   1,
+   7,
+   4
+  ],
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "labels_final": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "invariants": "pass",
+  "chain_round_types": [
+   2,
+   12,
+   7
+  ],
+  "per_address": [
+   {
+    "address": "0x4fe20b9431357a539aa67f1fa8b73bdf5bf2dd82",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0x860f65b87f9cbf29439f3b98599c2709e92bb225",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "address": "0x912fc835ccc5c9226e45699a8e323d79fbc329e0",
+    "chain": 350,
+    "sim": 350
+   },
+   {
+    "address": "0xc0f47778de3770bfdce4f0802716029a0cccd6c5",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 200,
+    "sim": 200
+   }
+  ],
+  "address_mismatches": 0,
+  "addresses_compared": 5,
+  "per_round": [
+   {
+    "round": 0,
+    "address": "0x860f65b87f9cbf29439f3b98599c2709e92bb225",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x912fc835ccc5c9226e45699a8e323d79fbc329e0",
+    "chain": 350,
+    "sim": 350
+   },
+   {
+    "round": 2,
+    "address": "0xc0f47778de3770bfdce4f0802716029a0cccd6c5",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0x4fe20b9431357a539aa67f1fa8b73bdf5bf2dd82",
+    "chain": 200,
+    "sim": 200
+   }
+  ],
+  "round_mismatches": 0,
+  "attribution_only": false,
+  "chain_total": 950,
+  "sim_total_validators": 950,
+  "bonds": [
+   {
+    "event": "BondDeposited",
+    "block": 831960,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "1100"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832527,
+    "round": "1",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "1100",
+    "success": "True",
+    "returnAmount": "2750"
+   }
+  ],
+  "sim_appellant_earned": {
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d": 2750
+  },
+  "sim_sender_earned": 5750,
+  "sim_sender_cost": 8350,
+  "dao": 55,
+  "developer": 112
+ },
+ "A1": {
+  "segments": [
+   "rotation",
+   "leader_appeal",
+   "rotation"
+  ],
+  "sender": "0x1f84ff56f47b142a167d24026662df615948c27f",
+  "appellants": [
+   "0x4675b79b47fdf2f0f4bac6438fef68b9c9d078d4"
+  ],
+  "committees": [
+   5,
+   7,
+   11
+  ],
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "labels_final": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "invariants": "pass",
+  "chain_round_types": [
+   2,
+   10,
+   1
+  ],
+  "per_address": [
+   {
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "address": "0x33e23d3886be23813f00dc2be54e9064778ba4e3",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0x673172922d695aeffff895aec62209d60daea453",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0x76d18f671b22a6c60abbce39cd0893ecbca78977",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0x912fc835ccc5c9226e45699a8e323d79fbc329e0",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0xa029126eb195fbbb21e608250f7e0eb7fdd89566",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0xc0f47778de3770bfdce4f0802716029a0cccd6c5",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 300,
+    "sim": 300
+   },
+   {
+    "address": "0xf368f2e7262efab643ed6e1def8616d8468a1514",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0xf51773a9d294c81b4c19144bc68e3d871c8488b7",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0xfcfb283546cbddee8c12f204c3af79cab9581f34",
+    "chain": 200,
+    "sim": 200
+   }
+  ],
+  "address_mismatches": 0,
+  "addresses_compared": 12,
+  "per_round": [
+   {
+    "round": 0,
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0xc0f47778de3770bfdce4f0802716029a0cccd6c5",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0x33e23d3886be23813f00dc2be54e9064778ba4e3",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 300,
+    "sim": 300
+   },
+   {
+    "round": 2,
+    "address": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0xc0f47778de3770bfdce4f0802716029a0cccd6c5",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0x33e23d3886be23813f00dc2be54e9064778ba4e3",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0xf368f2e7262efab643ed6e1def8616d8468a1514",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0x76d18f671b22a6c60abbce39cd0893ecbca78977",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0x912fc835ccc5c9226e45699a8e323d79fbc329e0",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0xf51773a9d294c81b4c19144bc68e3d871c8488b7",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0x673172922d695aeffff895aec62209d60daea453",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0xa029126eb195fbbb21e608250f7e0eb7fdd89566",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0xfcfb283546cbddee8c12f204c3af79cab9581f34",
+    "chain": 200,
+    "sim": 200
+   }
+  ],
+  "round_mismatches": 0,
+  "attribution_only": false,
+  "chain_total": 2300,
+  "sim_total_validators": 2300,
+  "bonds": [
+   {
+    "event": "BondDeposited",
+    "block": 832139,
+    "appealer": "0x4675b79b47fDF2F0F4bac6438fef68b9c9D078D4",
+    "amount": "2300"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832636,
+    "round": "1",
+    "appealer": "0x4675b79b47fDF2F0F4bac6438fef68b9c9D078D4",
+    "bondAmount": "2300",
+    "success": "True",
+    "returnAmount": "5750"
+   }
+  ],
+  "sim_appellant_earned": {
+   "0x4675b79b47fdf2f0f4bac6438fef68b9c9d078d4": 5750
+  },
+  "sim_sender_earned": 2600,
+  "sim_sender_cost": 8350,
+  "dao": 135,
+  "developer": 270
+ },
+ "A2": {
+  "segments": [
+   "rotation",
+   "validator_appeal",
+   "rotation"
+  ],
+  "sender": "0x1f84ff56f47b142a167d24026662df615948c27f",
+  "appellants": [
+   "0x4675b79b47fdf2f0f4bac6438fef68b9c9d078d4"
+  ],
+  "committees": [
+   5,
+   7,
+   47
+  ],
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_VALIDATOR_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "sim_error": "ValueError('Fee pot overdrawn: credits (14400) exceed pot (9750)')",
+  "chain_round_types": [
+   2,
+   8,
+   1
+  ],
+  "per_address": [
+   {
+    "address": "0x090f497e558a0bc69cb119bc44907cc41c89d3cf",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x0a5d45e2886bf15e8880d6cd04cd56de08750309",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x0f511ef665137de9e428c7ad1964dc8189d98426",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x154fa1ff0c605cffad97fcf5a2c2e06bc3c14449",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x2359d6786d21c9c7c59c287b5c7057f0311d03ed",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x24b59ffb8051332a1f05d63cdd2db87cca04c85a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x2d4c7f90c9b1aa3a6a0d2c36ea8f2f65afc0ddc7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "address": "0x33e23d3886be23813f00dc2be54e9064778ba4e3",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0x3ac937965764dd5cd1d638a63cfdab3eb4e8c264",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x42e2b118d4a41734e176ba16232381aa05f9068a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x490d67973adb18235b062671cda20c76dd27e9f1",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x4b38eb3f1c7aa95ea76e5510111f9743c378a75e",
+    "chain": 300,
+    "sim": 0
+   },
+   {
+    "address": "0x4fd57f7b17e8a82c4e645b9ef281aa66fdae3a38",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x4fe20b9431357a539aa67f1fa8b73bdf5bf2dd82",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0x5168332a5956a723d73cc3557059a3974e06e16b",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x58cf4da524b920587e822f5115be754db90281fc",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x66c81827d02f369ea11ca4eff085496bc5afc13a",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0x673172922d695aeffff895aec62209d60daea453",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0x6eb53260b0a5d7755a54d3de38aee28d5b0853ec",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x71768cae54c436e1d34e31b568fb19762cad121a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x7507d4ea7ead36038ccc5b781b306b505ddd87cf",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x76d18f671b22a6c60abbce39cd0893ecbca78977",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x77aae1971413200077e05a08f89367fa69cc1b09",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x7f1b585874512e2c82de69536782b68e4befb42c",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0x860f65b87f9cbf29439f3b98599c2709e92bb225",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x866b59466501386de8b7ed3a89790c2d86d12821",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x912fc835ccc5c9226e45699a8e323d79fbc329e0",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x9163d5d66600a42dc83251b0b1c818dcaf02a79a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x947f285e0cfa6ef8aeb0f7de6a1007f63c5837a9",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x9cddebc6922d1fb52708cea06c07d3122abb2400",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x9d9a0390899b66f4803c9152f14ce9a8518aecbb",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x9f49aafd4b0046953de3824e8ef6c677e28afc18",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xa029126eb195fbbb21e608250f7e0eb7fdd89566",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xc0f47778de3770bfdce4f0802716029a0cccd6c5",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xc36f3428b5d14aa1fde17ddc030a7e236e58275b",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xde5bbcfc1923d6da53111d60c6beddada5187e44",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xe04bb8b6766dd7baaeacf38a41b1338216e631b7",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0xe3fcaba12cea82ce81a0a6746b019af0f74dbc11",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xe6b2fe9f8f9d3096746545aae3d5e51663747cad",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xe7892c5ff99d4d989d926f92734c62d5206f4347",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xe9259007ef1de0d8de1998cd6bc24a00e7958f78",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xf368f2e7262efab643ed6e1def8616d8468a1514",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xf51773a9d294c81b4c19144bc68e3d871c8488b7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xfcfb283546cbddee8c12f204c3af79cab9581f34",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0xfd9ac8d8cdeb58d70b95cc4c4f0b29743e0f9942",
+    "chain": 200,
+    "sim": 0
+   }
+  ],
+  "address_mismatches": 47,
+  "addresses_compared": 48,
+  "per_round": [
+   {
+    "round": 0,
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0x0f511ef665137de9e428c7ad1964dc8189d98426",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0x58cf4da524b920587e822f5115be754db90281fc",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0x77aae1971413200077e05a08f89367fa69cc1b09",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0x5168332a5956a723d73cc3557059a3974e06e16b",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0xe04bb8b6766dd7baaeacf38a41b1338216e631b7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0x7f1b585874512e2c82de69536782b68e4befb42c",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0x4fe20b9431357a539aa67f1fa8b73bdf5bf2dd82",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0x673172922d695aeffff895aec62209d60daea453",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0xfcfb283546cbddee8c12f204c3af79cab9581f34",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0x33e23d3886be23813f00dc2be54e9064778ba4e3",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0x66c81827d02f369ea11ca4eff085496bc5afc13a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x4b38eb3f1c7aa95ea76e5510111f9743c378a75e",
+    "chain": 300,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x5168332a5956a723d73cc3557059a3974e06e16b",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xc0f47778de3770bfdce4f0802716029a0cccd6c5",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xe9259007ef1de0d8de1998cd6bc24a00e7958f78",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x76d18f671b22a6c60abbce39cd0893ecbca78977",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x090f497e558a0bc69cb119bc44907cc41c89d3cf",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x66c81827d02f369ea11ca4eff085496bc5afc13a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x490d67973adb18235b062671cda20c76dd27e9f1",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x33e23d3886be23813f00dc2be54e9064778ba4e3",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xf368f2e7262efab643ed6e1def8616d8468a1514",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x42e2b118d4a41734e176ba16232381aa05f9068a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xfd9ac8d8cdeb58d70b95cc4c4f0b29743e0f9942",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xe04bb8b6766dd7baaeacf38a41b1338216e631b7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x3ac937965764dd5cd1d638a63cfdab3eb4e8c264",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x9d9a0390899b66f4803c9152f14ce9a8518aecbb",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x71768cae54c436e1d34e31b568fb19762cad121a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x912fc835ccc5c9226e45699a8e323d79fbc329e0",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x4fd57f7b17e8a82c4e645b9ef281aa66fdae3a38",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x154fa1ff0c605cffad97fcf5a2c2e06bc3c14449",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x4fe20b9431357a539aa67f1fa8b73bdf5bf2dd82",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xf51773a9d294c81b4c19144bc68e3d871c8488b7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x9cddebc6922d1fb52708cea06c07d3122abb2400",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x9f49aafd4b0046953de3824e8ef6c677e28afc18",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xfcfb283546cbddee8c12f204c3af79cab9581f34",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xe3fcaba12cea82ce81a0a6746b019af0f74dbc11",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x0a5d45e2886bf15e8880d6cd04cd56de08750309",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x7507d4ea7ead36038ccc5b781b306b505ddd87cf",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xde5bbcfc1923d6da53111d60c6beddada5187e44",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x673172922d695aeffff895aec62209d60daea453",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x7f1b585874512e2c82de69536782b68e4befb42c",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xc36f3428b5d14aa1fde17ddc030a7e236e58275b",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xe6b2fe9f8f9d3096746545aae3d5e51663747cad",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x24b59ffb8051332a1f05d63cdd2db87cca04c85a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x58cf4da524b920587e822f5115be754db90281fc",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x9163d5d66600a42dc83251b0b1c818dcaf02a79a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x77aae1971413200077e05a08f89367fa69cc1b09",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xa029126eb195fbbb21e608250f7e0eb7fdd89566",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x0f511ef665137de9e428c7ad1964dc8189d98426",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x6eb53260b0a5d7755a54d3de38aee28d5b0853ec",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x947f285e0cfa6ef8aeb0f7de6a1007f63c5837a9",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x2359d6786d21c9c7c59c287b5c7057f0311d03ed",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xe7892c5ff99d4d989d926f92734c62d5206f4347",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x860f65b87f9cbf29439f3b98599c2709e92bb225",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x2d4c7f90c9b1aa3a6a0d2c36ea8f2f65afc0ddc7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x866b59466501386de8b7ed3a89790c2d86d12821",
+    "chain": 200,
+    "sim": 0
+   }
+  ],
+  "round_mismatches": 54,
+  "attribution_only": false,
+  "chain_total": 10900,
+  "sim_total_validators": 0,
+  "bonds": [
+   {
+    "event": "BondDeposited",
+    "block": 832136,
+    "appealer": "0x4675b79b47fDF2F0F4bac6438fef68b9c9D078D4",
+    "amount": "1400"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832637,
+    "round": "1",
+    "appealer": "0x4675b79b47fDF2F0F4bac6438fef68b9c9D078D4",
+    "bondAmount": "1400",
+    "success": "True",
+    "returnAmount": "3500"
+   }
+  ],
+  "sim_appellant_earned": {
+   "0x4675b79b47fdf2f0f4bac6438fef68b9c9d078d4": 0
+  },
+  "sim_sender_earned": 0,
+  "sim_sender_cost": 0,
+  "dao": 641,
+  "developer": 1282
+ },
+ "A3": {
+  "segments": [
+   "rotation",
+   "validator_appeal",
+   "rotation"
+  ],
+  "sender": "0x1f84ff56f47b142a167d24026662df615948c27f",
+  "appellants": [
+   "0x4675b79b47fdf2f0f4bac6438fef68b9c9d078d4"
+  ],
+  "committees": [
+   5,
+   7,
+   47
+  ],
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_VALIDATOR_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "sim_error": "ValueError('Fee pot overdrawn: credits (14400) exceed pot (9750)')",
+  "chain_round_types": [
+   2,
+   8,
+   1
+  ],
+  "per_address": [
+   {
+    "address": "0x090f497e558a0bc69cb119bc44907cc41c89d3cf",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x0a5d45e2886bf15e8880d6cd04cd56de08750309",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x0f511ef665137de9e428c7ad1964dc8189d98426",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x154fa1ff0c605cffad97fcf5a2c2e06bc3c14449",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x2359d6786d21c9c7c59c287b5c7057f0311d03ed",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x24b59ffb8051332a1f05d63cdd2db87cca04c85a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x2d4c7f90c9b1aa3a6a0d2c36ea8f2f65afc0ddc7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0x33e23d3886be23813f00dc2be54e9064778ba4e3",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x3ac937965764dd5cd1d638a63cfdab3eb4e8c264",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x42e2b118d4a41734e176ba16232381aa05f9068a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0x490d67973adb18235b062671cda20c76dd27e9f1",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x4b38eb3f1c7aa95ea76e5510111f9743c378a75e",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x4fd57f7b17e8a82c4e645b9ef281aa66fdae3a38",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x4fe20b9431357a539aa67f1fa8b73bdf5bf2dd82",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x5168332a5956a723d73cc3557059a3974e06e16b",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "address": "0x58cf4da524b920587e822f5115be754db90281fc",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x66c81827d02f369ea11ca4eff085496bc5afc13a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x673172922d695aeffff895aec62209d60daea453",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x6eb53260b0a5d7755a54d3de38aee28d5b0853ec",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0x71768cae54c436e1d34e31b568fb19762cad121a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x7507d4ea7ead36038ccc5b781b306b505ddd87cf",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x76d18f671b22a6c60abbce39cd0893ecbca78977",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x77aae1971413200077e05a08f89367fa69cc1b09",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x7f1b585874512e2c82de69536782b68e4befb42c",
+    "chain": 300,
+    "sim": 0
+   },
+   {
+    "address": "0x860f65b87f9cbf29439f3b98599c2709e92bb225",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x866b59466501386de8b7ed3a89790c2d86d12821",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x912fc835ccc5c9226e45699a8e323d79fbc329e0",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x9163d5d66600a42dc83251b0b1c818dcaf02a79a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x947f285e0cfa6ef8aeb0f7de6a1007f63c5837a9",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0x9cddebc6922d1fb52708cea06c07d3122abb2400",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x9d9a0390899b66f4803c9152f14ce9a8518aecbb",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0x9f49aafd4b0046953de3824e8ef6c677e28afc18",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xa029126eb195fbbb21e608250f7e0eb7fdd89566",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xc0f47778de3770bfdce4f0802716029a0cccd6c5",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0xc36f3428b5d14aa1fde17ddc030a7e236e58275b",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xde5bbcfc1923d6da53111d60c6beddada5187e44",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xe04bb8b6766dd7baaeacf38a41b1338216e631b7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xe3fcaba12cea82ce81a0a6746b019af0f74dbc11",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xe6b2fe9f8f9d3096746545aae3d5e51663747cad",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0xe7892c5ff99d4d989d926f92734c62d5206f4347",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xe9259007ef1de0d8de1998cd6bc24a00e7958f78",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xf368f2e7262efab643ed6e1def8616d8468a1514",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xf51773a9d294c81b4c19144bc68e3d871c8488b7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "address": "0xfcfb283546cbddee8c12f204c3af79cab9581f34",
+    "chain": 400,
+    "sim": 0
+   },
+   {
+    "address": "0xfd9ac8d8cdeb58d70b95cc4c4f0b29743e0f9942",
+    "chain": 200,
+    "sim": 0
+   }
+  ],
+  "address_mismatches": 47,
+  "addresses_compared": 48,
+  "per_round": [
+   {
+    "round": 0,
+    "address": "0x5168332a5956a723d73cc3557059a3974e06e16b",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0x77aae1971413200077e05a08f89367fa69cc1b09",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0x4fe20b9431357a539aa67f1fa8b73bdf5bf2dd82",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0x2d4c7f90c9b1aa3a6a0d2c36ea8f2f65afc0ddc7",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 0,
+    "address": "0xf51773a9d294c81b4c19144bc68e3d871c8488b7",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0xfcfb283546cbddee8c12f204c3af79cab9581f34",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0xc0f47778de3770bfdce4f0802716029a0cccd6c5",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0xe6b2fe9f8f9d3096746545aae3d5e51663747cad",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0x947f285e0cfa6ef8aeb0f7de6a1007f63c5837a9",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 1,
+    "address": "0x6eb53260b0a5d7755a54d3de38aee28d5b0853ec",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x7f1b585874512e2c82de69536782b68e4befb42c",
+    "chain": 300,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xc0f47778de3770bfdce4f0802716029a0cccd6c5",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x4b38eb3f1c7aa95ea76e5510111f9743c378a75e",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xe9259007ef1de0d8de1998cd6bc24a00e7958f78",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x76d18f671b22a6c60abbce39cd0893ecbca78977",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x090f497e558a0bc69cb119bc44907cc41c89d3cf",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x66c81827d02f369ea11ca4eff085496bc5afc13a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x490d67973adb18235b062671cda20c76dd27e9f1",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x33e23d3886be23813f00dc2be54e9064778ba4e3",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xf368f2e7262efab643ed6e1def8616d8468a1514",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x42e2b118d4a41734e176ba16232381aa05f9068a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xfd9ac8d8cdeb58d70b95cc4c4f0b29743e0f9942",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xe04bb8b6766dd7baaeacf38a41b1338216e631b7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x3ac937965764dd5cd1d638a63cfdab3eb4e8c264",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x9d9a0390899b66f4803c9152f14ce9a8518aecbb",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x71768cae54c436e1d34e31b568fb19762cad121a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x912fc835ccc5c9226e45699a8e323d79fbc329e0",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x4fd57f7b17e8a82c4e645b9ef281aa66fdae3a38",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x154fa1ff0c605cffad97fcf5a2c2e06bc3c14449",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x4fe20b9431357a539aa67f1fa8b73bdf5bf2dd82",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xf51773a9d294c81b4c19144bc68e3d871c8488b7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x9cddebc6922d1fb52708cea06c07d3122abb2400",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x9f49aafd4b0046953de3824e8ef6c677e28afc18",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xfcfb283546cbddee8c12f204c3af79cab9581f34",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xe3fcaba12cea82ce81a0a6746b019af0f74dbc11",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x0a5d45e2886bf15e8880d6cd04cd56de08750309",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x7507d4ea7ead36038ccc5b781b306b505ddd87cf",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xde5bbcfc1923d6da53111d60c6beddada5187e44",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x673172922d695aeffff895aec62209d60daea453",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xc36f3428b5d14aa1fde17ddc030a7e236e58275b",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xe6b2fe9f8f9d3096746545aae3d5e51663747cad",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x24b59ffb8051332a1f05d63cdd2db87cca04c85a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x58cf4da524b920587e822f5115be754db90281fc",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x9163d5d66600a42dc83251b0b1c818dcaf02a79a",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x77aae1971413200077e05a08f89367fa69cc1b09",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xa029126eb195fbbb21e608250f7e0eb7fdd89566",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x0f511ef665137de9e428c7ad1964dc8189d98426",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xd9adcd39ffd0000f0c16f9159f0879534c84ad2d",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x6eb53260b0a5d7755a54d3de38aee28d5b0853ec",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x947f285e0cfa6ef8aeb0f7de6a1007f63c5837a9",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x2359d6786d21c9c7c59c287b5c7057f0311d03ed",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0xe7892c5ff99d4d989d926f92734c62d5206f4347",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x860f65b87f9cbf29439f3b98599c2709e92bb225",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x2d4c7f90c9b1aa3a6a0d2c36ea8f2f65afc0ddc7",
+    "chain": 200,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x866b59466501386de8b7ed3a89790c2d86d12821",
+    "chain": 200,
+    "sim": 0
+   }
+  ],
+  "round_mismatches": 54,
+  "attribution_only": false,
+  "chain_total": 10900,
+  "sim_total_validators": 0,
+  "bonds": [
+   {
+    "event": "BondDeposited",
+    "block": 832144,
+    "appealer": "0x4675b79b47fDF2F0F4bac6438fef68b9c9D078D4",
+    "amount": "1400"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832640,
+    "round": "1",
+    "appealer": "0x4675b79b47fDF2F0F4bac6438fef68b9c9D078D4",
+    "bondAmount": "1400",
+    "success": "True",
+    "returnAmount": "3500"
+   }
+  ],
+  "sim_appellant_earned": {
+   "0x4675b79b47fdf2f0f4bac6438fef68b9c9d078d4": 0
+  },
+  "sim_sender_earned": 0,
+  "sim_sender_cost": 0,
+  "dao": 641,
+  "developer": 1282
+ },
+ "A4": {
+  "segments": [
+   "leader_timeout",
+   "leader_appeal",
+   "rotation"
+  ],
+  "sender": "0x1f84ff56f47b142a167d24026662df615948c27f",
+  "appellants": [
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d"
+  ],
+  "committees": [
+   1,
+   7,
+   4
+  ],
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "labels_final": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "invariants": "pass",
+  "chain_round_types": [
+   2,
+   12,
+   7
+  ],
+  "per_address": [
+   {
+    "address": "0x2359d6786d21c9c7c59c287b5c7057f0311d03ed",
+    "chain": 350,
+    "sim": 350
+   },
+   {
+    "address": "0x2d4c7f90c9b1aa3a6a0d2c36ea8f2f65afc0ddc7",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "address": "0x9f49aafd4b0046953de3824e8ef6c677e28afc18",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "address": "0xe9259007ef1de0d8de1998cd6bc24a00e7958f78",
+    "chain": 200,
+    "sim": 200
+   }
+  ],
+  "address_mismatches": 0,
+  "addresses_compared": 5,
+  "per_round": [
+   {
+    "round": 0,
+    "address": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+    "chain": 0,
+    "sim": 0
+   },
+   {
+    "round": 2,
+    "address": "0x2359d6786d21c9c7c59c287b5c7057f0311d03ed",
+    "chain": 350,
+    "sim": 350
+   },
+   {
+    "round": 2,
+    "address": "0xe9259007ef1de0d8de1998cd6bc24a00e7958f78",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0x2d4c7f90c9b1aa3a6a0d2c36ea8f2f65afc0ddc7",
+    "chain": 200,
+    "sim": 200
+   },
+   {
+    "round": 2,
+    "address": "0x9f49aafd4b0046953de3824e8ef6c677e28afc18",
+    "chain": 200,
+    "sim": 200
+   }
+  ],
+  "round_mismatches": 0,
+  "attribution_only": false,
+  "chain_total": 950,
+  "sim_total_validators": 950,
+  "bonds": [
+   {
+    "event": "BondDeposited",
+    "block": 832086,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "1100"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832646,
+    "round": "1",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "1100",
+    "success": "True",
+    "returnAmount": "2750"
+   }
+  ],
+  "sim_appellant_earned": {
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d": 2750
+  },
+  "sim_sender_earned": 5750,
+  "sim_sender_cost": 8350,
+  "dao": 55,
+  "developer": 112
+ },
+ "A5": {
+  "segments": [
+   "leader_timeout",
+   "leader_appeal",
+   "leader_timeout",
+   "leader_appeal",
+   "leader_timeout",
+   "leader_appeal",
+   "leader_timeout",
+   "leader_appeal",
+   "leader_timeout"
+  ],
+  "sender": "0x1f84ff56f47b142a167d24026662df615948c27f",
+  "appellants": [
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d",
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d",
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d",
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d"
+  ],
+  "committees": [
+   1,
+   7,
+   1,
+   7,
+   1,
+   7,
+   1,
+   7,
+   1
+  ],
+  "labels": [
+   "LEADER_TIMEOUT_50_PERCENT",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND"
+  ],
+  "labels_final": [
+   "LEADER_TIMEOUT_50_PERCENT",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND"
+  ],
+  "invariants": "pass",
+  "chain_round_types": [
+   5,
+   13,
+   6,
+   13,
+   6,
+   13,
+   6,
+   13,
+   6
+  ],
+  "per_address": [
+   {
+    "address": "0x33e23d3886be23813f00dc2be54e9064778ba4e3",
+    "chain": 4750,
+    "sim": 4750
+   },
+   {
+    "address": "0x4b38eb3f1c7aa95ea76e5510111f9743c378a75e",
+    "chain": 50,
+    "sim": 50
+   },
+   {
+    "address": "0x673172922d695aeffff895aec62209d60daea453",
+    "chain": 550,
+    "sim": 550
+   },
+   {
+    "address": "0xe9259007ef1de0d8de1998cd6bc24a00e7958f78",
+    "chain": 1150,
+    "sim": 1150
+   },
+   {
+    "address": "0xf51773a9d294c81b4c19144bc68e3d871c8488b7",
+    "chain": 2350,
+    "sim": 2350
+   }
+  ],
+  "address_mismatches": 0,
+  "addresses_compared": 5,
+  "per_round": [
+   {
+    "round": 0,
+    "address": "0x4b38eb3f1c7aa95ea76e5510111f9743c378a75e",
+    "chain": 50,
+    "sim": 50
+   },
+   {
+    "round": 2,
+    "address": "0x673172922d695aeffff895aec62209d60daea453",
+    "chain": 550,
+    "sim": 550
+   },
+   {
+    "round": 4,
+    "address": "0xe9259007ef1de0d8de1998cd6bc24a00e7958f78",
+    "chain": 1150,
+    "sim": 1150
+   },
+   {
+    "round": 6,
+    "address": "0xf51773a9d294c81b4c19144bc68e3d871c8488b7",
+    "chain": 2350,
+    "sim": 2350
+   },
+   {
+    "round": 8,
+    "address": "0x33e23d3886be23813f00dc2be54e9064778ba4e3",
+    "chain": 4750,
+    "sim": 4750
+   }
+  ],
+  "round_mismatches": 0,
+  "attribution_only": false,
+  "chain_total": 8850,
+  "sim_total_validators": 8850,
+  "bonds": [
+   {
+    "event": "BondDeposited",
+    "block": 832085,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "1100"
+   },
+   {
+    "event": "BondDeposited",
+    "block": 832112,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "2300"
+   },
+   {
+    "event": "BondDeposited",
+    "block": 832114,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "4700"
+   },
+   {
+    "event": "BondDeposited",
+    "block": 832117,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "9500"
+   },
+   {
+    "event": "BondForfeited",
+    "block": 832664,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "1100"
+   },
+   {
+    "event": "BondForfeited",
+    "block": 832664,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "2300"
+   },
+   {
+    "event": "BondForfeited",
+    "block": 832664,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "4700"
+   },
+   {
+    "event": "BondForfeited",
+    "block": 832664,
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "amount": "9500"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832664,
+    "round": "1",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "1100",
+    "success": "False",
+    "returnAmount": "0"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832664,
+    "round": "3",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "2300",
+    "success": "False",
+    "returnAmount": "0"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832664,
+    "round": "5",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "4700",
+    "success": "False",
+    "returnAmount": "0"
+   },
+   {
+    "event": "AppealBondResolved",
+    "block": 832664,
+    "round": "7",
+    "appealer": "0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d",
+    "bondAmount": "9500",
+    "success": "False",
+    "returnAmount": "0"
+   }
+  ],
+  "sim_appellant_earned": {
+   "0xd20ea26e2a59e9b3be5d91af7668dcaefe68de7d": 0
+  },
+  "sim_sender_earned": 118050,
+  "sim_sender_cost": 109300,
+  "dao": 2,
+  "developer": 6
+ }
+}
