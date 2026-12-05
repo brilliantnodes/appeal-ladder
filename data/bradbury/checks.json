@@ -255,10 +255,78 @@
    "detail": "0 address and 0 round mismatches"
   }
  },
+ "A1b": {
+  "SKIP round unpaid": {
+   "pass": true,
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+  },
+  "appellant return = bond \u00d7 2.5": {
+   "pass": true,
+   "detail": "bond 2300 success True return 5750"
+  },
+  "150% leader fee": {
+   "pass": null,
+   "detail": "not on this path"
+  },
+  "bond = formula": {
+   "pass": true,
+   "detail": "first bond 2300 vs leader formula 2300; all bonds ['2300']"
+  },
+  "chain round types = labels": {
+   "pass": true,
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_LEADER_SUCCESSFUL/10; 2:NORMAL_ROUND/1"
+  },
+  "jury pay": {
+   "pass": null,
+   "detail": "no validator jury on this path"
+  },
+  "transaction exact": {
+   "pass": true,
+   "detail": "0 address and 0 round mismatches"
+  }
+ },
+ "A2b": {
+  "SKIP round unpaid": {
+   "pass": true,
+   "detail": "rounds [0]: chain pay {0: 0}, chain types [2]"
+  },
+  "appellant return = bond \u00d7 2.5": {
+   "pass": true,
+   "detail": "bond 1400 success True return 3500"
+  },
+  "150% leader fee": {
+   "pass": null,
+   "detail": "not on this path"
+  },
+  "bond = formula": {
+   "pass": true,
+   "detail": "first bond 1400 vs validator formula 1400; all bonds ['1400']"
+  },
+  "chain round types = labels": {
+   "pass": true,
+   "detail": "0:SKIP_ROUND/2; 1:APPEAL_VALIDATOR_SUCCESSFUL/8; 2:NORMAL_ROUND/1"
+  },
+  "jury pay": {
+   "pass": true,
+   "detail": "7 jurors: chain [200, 200, 200, 200, 200, 200, 200] vs the simulator's rule 200 each (simulator could not run)"
+  },
+  "per-seat rules (simulator could not run)": {
+   "pass": true,
+   "detail": "59 seats checked against the simulator's per-seat rules; differing: []; simulator error: ValueError('Fee pot overdrawn: credits (14400) exceed pot (9750)')"
+  },
+  "committee sizes = simulator table": {
+   "pass": false,
+   "detail": "chain committees [5, 7, 47]; the simulator's table gives 5, 7, 11 for this path"
+  },
+  "transaction exact": {
+   "pass": false,
+   "detail": "47 address and 54 round mismatches"
+  }
+ },
  "_headline": {
-  "registered transactions exact": "4 of 6",
-  "binary checks passed": "29 of 31",
-  "payouts equal (per address, where the simulator ran)": "27 of 27",
-  "successful appeals observed": "5"
+  "registered transactions exact": "5 of 8",
+  "binary checks passed": "39 of 42",
+  "payouts equal (per address, where the simulator ran)": "39 of 39",
+  "successful appeals observed": "7"
  }
 }
