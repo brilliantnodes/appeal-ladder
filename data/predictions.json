@@ -1,0 +1,342 @@
+{
+ "A1_leader_appeal_successful": {
+  "labels_raw": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "labels_final": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "invariants": "pass",
+  "appeal_rounds": 1,
+  "validators_total": 2300,
+  "sender_earned": 8350,
+  "rounds": [
+   {
+    "round": 0,
+    "size": 5,
+    "label": "SKIP_ROUND",
+    "earned": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "round": 1,
+    "size": 7,
+    "label": "APPEAL_LEADER_SUCCESSFUL",
+    "earned": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "round": 2,
+    "size": 11,
+    "label": "NORMAL_ROUND",
+    "earned": [
+     300,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  ]
+ },
+ "A2_validator_appeal_successful": {
+  "labels_raw": [
+   "SKIP_ROUND",
+   "APPEAL_VALIDATOR_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "labels_final": [
+   "SKIP_ROUND",
+   "APPEAL_VALIDATOR_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "invariants": "pass",
+  "appeal_rounds": 1,
+  "validators_total": 3700,
+  "sender_earned": 6050,
+  "rounds": [
+   {
+    "round": 0,
+    "size": 5,
+    "label": "SKIP_ROUND",
+    "earned": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "round": 1,
+    "size": 7,
+    "label": "APPEAL_VALIDATOR_SUCCESSFUL",
+    "earned": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   },
+   {
+    "round": 2,
+    "size": 11,
+    "label": "NORMAL_ROUND",
+    "earned": [
+     300,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  ]
+ },
+ "A3_chain_validator_then_leader": {
+  "labels_raw": [
+   "SKIP_ROUND",
+   "APPEAL_VALIDATOR_SUCCESSFUL",
+   "SKIP_ROUND",
+   "APPEAL_LEADER_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "labels_final": [
+   "SKIP_ROUND",
+   "APPEAL_VALIDATOR_SUCCESSFUL",
+   "SKIP_ROUND",
+   "APPEAL_LEADER_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "invariants": "pass",
+  "appeal_rounds": 2,
+  "validators_total": 6100,
+  "sender_earned": 22800,
+  "rounds": [
+   {
+    "round": 0,
+    "size": 5,
+    "label": "SKIP_ROUND",
+    "earned": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "round": 1,
+    "size": 7,
+    "label": "APPEAL_VALIDATOR_SUCCESSFUL",
+    "earned": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   },
+   {
+    "round": 2,
+    "size": 11,
+    "label": "SKIP_ROUND",
+    "earned": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "round": 3,
+    "size": 7,
+    "label": "APPEAL_LEADER_SUCCESSFUL",
+    "earned": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "round": 4,
+    "size": 23,
+    "label": "NORMAL_ROUND",
+    "earned": [
+     300,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  ]
+ },
+ "A4_leader_timeout_appeal_successful": {
+  "labels_raw": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "labels_final": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "invariants": "pass",
+  "appeal_rounds": 1,
+  "validators_total": 2245,
+  "sender_earned": 6820,
+  "rounds": [
+   {
+    "round": 0,
+    "size": 1,
+    "label": "SKIP_ROUND",
+    "earned": [
+     0
+    ]
+   },
+   {
+    "round": 1,
+    "size": 7,
+    "label": "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+    "earned": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "round": 2,
+    "size": 11,
+    "label": "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND",
+    "earned": [
+     245,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  ]
+ },
+ "A5_leader_timeout_appeal_unsuccessful": {
+  "labels_raw": [
+   "LEADER_TIMEOUT_50_PERCENT",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND"
+  ],
+  "labels_final": [
+   "LEADER_TIMEOUT_50_PERCENT",
+   "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+   "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND"
+  ],
+  "invariants": "pass",
+  "appeal_rounds": 1,
+  "validators_total": 530,
+  "sender_earned": 8535,
+  "rounds": [
+   {
+    "round": 0,
+    "size": 1,
+    "label": "LEADER_TIMEOUT_50_PERCENT",
+    "earned": [
+     15
+    ]
+   },
+   {
+    "round": 1,
+    "size": 7,
+    "label": "APPEAL_LEADER_TIMEOUT_UNSUCCESSFUL",
+    "earned": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "round": 2,
+    "size": 1,
+    "label": "LEADER_TIMEOUT_50_PREVIOUS_APPEAL_BOND",
+    "earned": [
+     515
+    ]
+   }
+  ]
+ }
+}

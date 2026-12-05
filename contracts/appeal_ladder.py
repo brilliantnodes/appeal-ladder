@@ -1,0 +1,136 @@
+# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+"""AppealLadder: a test contract whose consensus outcome follows a public clock,
+so that an appeal can genuinely overturn a decision.
+
+TEST HARNESS FOR FEE-PATH MEASUREMENT. NOT FOR PRODUCTION.
+
+Why a clock: an appeal only changes the outcome if the appeal jury judges differently
+from the original committee. A deterministic contract (as in earlier fee tests) can
+never flip, so successful appeals were never observed on chain. Here every validator
+reads the current UTC time from Cloudflare's public /cdn-cgi/trace endpoint (field
+"ts") and the accept/reject rule changes at flip times written into the call itself.
+The schedule is on chain in the transaction's calldata, so anyone can check why each
+vote went the way it did. No server of ours is involved.
+
+Methods
+  gate(label, flips, start)   leader returns "label|ts"; a validator accepts iff the
+                              leader returned that label and the mode at the
+                              validator's own clock is "accept". The mode starts as
+                              `start` ("accept" or "reject") and toggles at each unix
+                              time in `flips` (comma-separated, increasing).
+  slow(label, slow_until)     the leader keeps fetching the clock for ~75 s while its
+                              clock is before slow_until (to overrun a 30 s propose
+                              deadline), else returns at once; validators accept the
+                              label without delay.
+  det()                       deterministic write (a control).
+"""
+from genlayer import *
+
+TIME_URLS = (
+    "https://www.cloudflare.com/cdn-cgi/trace",
+    "https://1.1.1.1/cdn-cgi/trace",
+)
+SLOW_SECONDS = 75
+MAX_FLIPS = 8
+
+
+def _now() -> int:
+    """Current unix time (seconds) from Cloudflare's trace endpoint; raises if both fail."""
+    last = ""
+    for url in TIME_URLS:
+        try:
+            resp = gl.nondet.web.get(url)
+            body = resp.body.decode("utf-8", "replace") if resp.body else ""
+            for line in body.splitlines():
+                if line.startswith("ts="):
+                    return int(float(line[3:].strip()))
+            last = "no ts line"
+        except Exception as e:  # try the next host
+            last = str(e)[:80]
+    raise gl.vm.UserError("clock unavailable: " + last)
+
+
+def parse_flips(flips: str) -> list:
+    out = []
+    for part in flips.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if not part.isdigit():
+            raise gl.vm.UserError("flips must be unix seconds separated by commas")
+        out.append(int(part))
+    if len(out) > MAX_FLIPS:
+        raise gl.vm.UserError("too many flips")
+    for a, b in zip(out, out[1:]):
+        if b <= a:
+            raise gl.vm.UserError("flips must increase")
+    return out
+
+
+def mode_at(t: int, flips: list, start: str) -> str:
+    """The accept/reject mode at unix time t: start, toggled once per flip time <= t."""
+    n = sum(1 for f in flips if f <= t)
+    if n % 2 == 0:
+        return start
+    return "reject" if start == "accept" else "accept"
+
+
+class AppealLadder(gl.Contract):
+    counter: u256
+    last: str
+
+    def __init__(self):
+        self.counter = u256(0)
+        self.last = ""
+
+    @gl.public.write
+    def gate(self, label: str, flips: str, start: str) -> None:
+        if start not in ("accept", "reject"):
+            raise gl.vm.UserError("start must be accept or reject")
+        if not label or len(label) > 64 or "|" in label:
+            raise gl.vm.UserError("label must be 1-64 characters without |")
+        fl = parse_flips(flips)
+
+        def leader_fn() -> str:
+            return label + "|" + str(_now())
+
+        def validator_fn(leader_res) -> bool:
+            if not isinstance(leader_res, gl.vm.Return):
+                return False
+            got = leader_res.calldata
+            if not isinstance(got, str) or got.split("|")[0] != label:
+                return False
+            return mode_at(_now(), fl, start) == "accept"
+
+        self.last = gl.vm.run_nondet_unsafe(leader_fn, validator_fn)
+        self.counter = u256(int(self.counter) + 1)
+
+    @gl.public.write
+    def slow(self, label: str, slow_until: int) -> None:
+        if not label or len(label) > 64 or "|" in label:
+            raise gl.vm.UserError("label must be 1-64 characters without |")
+
+        def leader_fn() -> str:
+            t0 = _now()
+            t = t0
+            if t0 < slow_until:
+                while t < t0 + SLOW_SECONDS:
+                    t = _now()
+            return label + "|" + str(t0) + "|" + str(t)
+
+        def validator_fn(leader_res) -> bool:
+            if not isinstance(leader_res, gl.vm.Return):
+                return False
+            got = leader_res.calldata
+            return isinstance(got, str) and got.split("|")[0] == label
+
+        self.last = gl.vm.run_nondet_unsafe(leader_fn, validator_fn)
+        self.counter = u256(int(self.counter) + 1)
+
+    @gl.public.write
+    def det(self) -> None:
+        self.counter = u256(int(self.counter) + 1)
+
+    @gl.public.view
+    def state(self) -> str:
+        return str(int(self.counter)) + "|" + self.last

@@ -1,0 +1,202 @@
+{
+ "startBalance": "0",
+ "codeSha256": "2f8e22f6eec920354fa4225f58b4cbed832aba70fa4f09e4a63dbfb01ae25071",
+ "tx": {
+  "studio_A0": {
+   "txId": "0x7ffb20f8f6e7520526911e3ae6c7e7136488d92825893569aae53a51e21b27cb",
+   "fn": "gate",
+   "args": [
+    "A0",
+    "1796505071",
+    "accept"
+   ],
+   "fromBlock": "1796504831",
+   "sentAt": "2026-12-05T21:07:12.545Z",
+   "sentUnix": 1796504832,
+   "feeValue": "25000000000002588",
+   "distribution": {
+    "leaderTimeunitsAllocation": "100",
+    "validatorTimeunitsAllocation": "200",
+    "appealRounds": "0",
+    "executionBudgetPerRound": "25000000000000000",
+    "executionConsumed": "0",
+    "totalMessageFees": "0",
+    "rotations": [
+     "0"
+    ],
+    "maxPriceGenPerTimeUnit": "2",
+    "storageFeeMaxGasPrice": "300000000",
+    "receiptFeeMaxGasPrice": "300000000"
+   },
+   "balanceBefore": "24921372000000471",
+   "appeals": []
+  },
+  "studio_L1": {
+   "txId": "0xc89900e8cdd6a33e742c7053748f41e9b9cd28589ddf5f612329b7d9135a101e",
+   "fn": "gate",
+   "args": [
+    "L1",
+    "1796505071",
+    "reject"
+   ],
+   "fromBlock": "1796504833",
+   "sentAt": "2026-12-05T21:07:13.849Z",
+   "sentUnix": 1796504833,
+   "feeValue": "25000000000002588",
+   "distribution": {
+    "leaderTimeunitsAllocation": "100",
+    "validatorTimeunitsAllocation": "200",
+    "appealRounds": "0",
+    "executionBudgetPerRound": "25000000000000000",
+    "executionConsumed": "0",
+    "totalMessageFees": "0",
+    "rotations": [
+     "0"
+    ],
+    "maxPriceGenPerTimeUnit": "2",
+    "storageFeeMaxGasPrice": "300000000",
+    "receiptFeeMaxGasPrice": "300000000"
+   },
+   "balanceBefore": "0",
+   "appeals": []
+  },
+  "studio_L2": {
+   "txId": "0xd533c6f105a1b1cae0873cd3d0f33a10b153e3490c4a533da0eb15a9370fbf46",
+   "fn": "gate",
+   "args": [
+    "L2",
+    "1796504957",
+    "reject"
+   ],
+   "fromBlock": "1796504923",
+   "sentAt": "2026-12-05T21:08:43.568Z",
+   "sentUnix": 1796504923,
+   "feeValue": "25000000000002588",
+   "distribution": {
+    "leaderTimeunitsAllocation": "100",
+    "validatorTimeunitsAllocation": "200",
+    "appealRounds": "0",
+    "executionBudgetPerRound": "25000000000000000",
+    "executionConsumed": "0",
+    "totalMessageFees": "0",
+    "rotations": [
+     "0"
+    ],
+    "maxPriceGenPerTimeUnit": "2",
+    "storageFeeMaxGasPrice": "300000000",
+    "receiptFeeMaxGasPrice": "300000000"
+   },
+   "balanceBefore": "149763988000012824",
+   "appeals": []
+  },
+  "studio_W": {
+   "txId": "0x4dbe769d4d92dd3af8e6faceb8527e85e3ebd2e4092f7a082b42bba1aa77ec42",
+   "fn": "gate",
+   "args": [
+    "W",
+    "1796508050",
+    "reject"
+   ],
+   "fromBlock": "1796505051",
+   "sentAt": "2026-12-05T21:10:51.560Z",
+   "sentUnix": 1796505051,
+   "feeValue": "25000000000002588",
+   "distribution": {
+    "leaderTimeunitsAllocation": "100",
+    "validatorTimeunitsAllocation": "200",
+    "appealRounds": "0",
+    "executionBudgetPerRound": "25000000000000000",
+    "executionConsumed": "0",
+    "totalMessageFees": "0",
+    "rotations": [
+     "0"
+    ],
+    "maxPriceGenPerTimeUnit": "2",
+    "storageFeeMaxGasPrice": "300000000",
+    "receiptFeeMaxGasPrice": "300000000"
+   },
+   "balanceBefore": "149685296000011766",
+   "appeals": []
+  },
+  "studio_L3": {
+   "txId": "0x389c6ae2ca6ef2f2a4c953e605d5e738561a7c23f126f1728eb7b58a4b3bc7d3",
+   "fn": "gate",
+   "args": [
+    "L3",
+    "1796505163",
+    "reject"
+   ],
+   "fromBlock": "1796505150",
+   "sentAt": "2026-12-05T21:12:31.010Z",
+   "sentUnix": 1796505151,
+   "feeValue": "25000000000002588",
+   "distribution": {
+    "leaderTimeunitsAllocation": "100",
+    "validatorTimeunitsAllocation": "200",
+    "appealRounds": "0",
+    "executionBudgetPerRound": "25000000000000000",
+    "executionConsumed": "0",
+    "totalMessageFees": "0",
+    "rotations": [
+     "0"
+    ],
+    "maxPriceGenPerTimeUnit": "2",
+    "storageFeeMaxGasPrice": "300000000",
+    "receiptFeeMaxGasPrice": "300000000"
+   },
+   "balanceBefore": "149606608000010943",
+   "appeals": [
+    {
+     "statusAtAppeal": "UNDETERMINED",
+     "charge": "50000000000008455",
+     "fromBlock": "1796505168",
+     "atUnix": 1796505168,
+     "at": "2026-12-05T21:12:48.000Z",
+     "evmTx": "0x389c6ae2ca6ef2f2a4c953e605d5e738561a7c23f126f1728eb7b58a4b3bc7d3",
+     "balanceBefore": "124606608000008355"
+    }
+   ]
+  },
+  "studio_V1": {
+   "txId": "0xcdbd2722a5469c1232ecb8e46cd1cb56d0f25471a89972878f6d5599e453cbeb",
+   "fn": "gate",
+   "args": [
+    "V1",
+    "1796505273",
+    "accept"
+   ],
+   "fromBlock": "1796505260",
+   "sentAt": "2026-12-05T21:14:20.959Z",
+   "sentUnix": 1796505260,
+   "feeValue": "25000000000002588",
+   "distribution": {
+    "leaderTimeunitsAllocation": "100",
+    "validatorTimeunitsAllocation": "200",
+    "appealRounds": "0",
+    "executionBudgetPerRound": "25000000000000000",
+    "executionConsumed": "0",
+    "totalMessageFees": "0",
+    "rotations": [
+     "0"
+    ],
+    "maxPriceGenPerTimeUnit": "2",
+    "storageFeeMaxGasPrice": "300000000",
+    "receiptFeeMaxGasPrice": "300000000"
+   },
+   "balanceBefore": "149449224000009414",
+   "appeals": [
+    {
+     "statusAtAppeal": "ACCEPTED",
+     "charge": "50000000000009735",
+     "fromBlock": "1796505278",
+     "atUnix": 1796505278,
+     "at": "2026-12-05T21:14:38.000Z",
+     "evmTx": "0xcdbd2722a5469c1232ecb8e46cd1cb56d0f25471a89972878f6d5599e453cbeb",
+     "balanceBefore": "124449224000006826"
+    }
+   ]
+  }
+ },
+ "contract": "0x7c23A96d7c59B53DEEFa4b17289D2B27c7A8035e",
+ "deployTx": "0x1313ac99f48721947cb98a0c2378da0c51f44229efec140eed2f0452d72e23b3"
+}
