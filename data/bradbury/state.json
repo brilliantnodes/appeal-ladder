@@ -1,0 +1,65 @@
+{
+ "startBalance": "5000000000000000000",
+ "codeSha256": "b232dd55218b0fcf9d2352f87aa7e095bebf5db865e7d726c925910d4a0018df",
+ "failedDeploys": [
+  {
+   "tx": "0x0a7cd63a1dfd65b24489e054f21cc800fa97ed1f5336c121f0a871c4e0095ab7",
+   "contract": "0x6B448241A8D8B041EcD3022FDb4E02AFfc56B3ee",
+   "header": "1jb45aa8",
+   "result": "FINISHED_WITH_ERROR"
+  },
+  {
+   "tx": "0x10fd754f7479840ee469aa6c91080847f169ca15461d976cec03f8f2a696cb48",
+   "contract": "0xbF5C0AC549B3378F97DA77edAb848E8D4Df11Ac6",
+   "header": "latest",
+   "result": "FINISHED_WITH_ERROR"
+  },
+  {
+   "tx": "0xaa2f5506953913b4af5627ec55c99644664cafd0d4315ede8a9f7c0895916039",
+   "contract": "0xD2F90Db88BBb2d04f03AfF794f8be2588dA7970a",
+   "header": "latest+exec2e16",
+   "result": "FINISHED_WITH_ERROR"
+  }
+ ],
+ "smoke": [
+  {
+   "what": "Mutu-s fee_probe.py verbatim",
+   "tx": "0x1b2669fcbfb0bd2e7382be348af7bdddbeb4035350839f37f6c7b2750e039f30",
+   "contract": "0xe9e5d62d75C7353D1fAF99E389a6918E33ee672b",
+   "result": "FINISHED_WITH_RETURN"
+  }
+ ],
+ "contract": "0x90Eb80d2002FA9e77F41B676A4528C1D63e5d2e6",
+ "deployTx": "0x45518400345195737e35bc0d8e5a204911e789723260ae3f5a50d57c0b01a923",
+ "tx": {
+  "smoke_S0": {
+   "txId": "0x400720a23825939af735a397322006dfc5ff15ca18c87941f2868dbf25240821",
+   "fn": "gate",
+   "args": [
+    "S0",
+    "",
+    "accept"
+   ],
+   "fromBlock": "831770",
+   "sentAt": "2026-12-05T21:23:31.305Z",
+   "sentUnix": 1796505811,
+   "feeValue": "1000000000002588",
+   "distribution": {
+    "leaderTimeunitsAllocation": "100",
+    "validatorTimeunitsAllocation": "200",
+    "appealRounds": "0",
+    "executionBudgetPerRound": "1000000000000000",
+    "executionConsumed": "0",
+    "totalMessageFees": "0",
+    "rotations": [
+     "0"
+    ],
+    "maxPriceGenPerTimeUnit": "2",
+    "storageFeeMaxGasPrice": "300000000",
+    "receiptFeeMaxGasPrice": "12000000"
+   },
+   "balanceBefore": "4969713371429971532",
+   "appeals": []
+  }
+ }
+}

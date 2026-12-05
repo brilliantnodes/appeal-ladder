@@ -1,4 +1,5 @@
-# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+# v0.4.0
+# { "Depends": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0" }
 """AppealLadder: a test contract whose consensus outcome follows a public clock,
 so that an appeal can genuinely overturn a decision.
 
@@ -24,7 +25,8 @@ Methods
                               label without delay.
   det()                       deterministic write (a control).
 """
-from genlayer import *
+import genlayer as gl
+from genlayer.types import *
 
 TIME_URLS = (
     "https://www.cloudflare.com/cdn-cgi/trace",
@@ -75,7 +77,7 @@ def mode_at(t: int, flips: list, start: str) -> str:
     return "reject" if start == "accept" else "accept"
 
 
-class AppealLadder(gl.Contract):
+class AppealLadder(gl.contract.Contract):
     counter: u256
     last: str
 
@@ -102,7 +104,7 @@ class AppealLadder(gl.Contract):
                 return False
             return mode_at(_now(), fl, start) == "accept"
 
-        self.last = gl.vm.run_nondet_unsafe(leader_fn, validator_fn)
+        self.last = gl.vm.run_nondet(leader_fn, validator_fn)
         self.counter = u256(int(self.counter) + 1)
 
     @gl.public.write
@@ -124,7 +126,7 @@ class AppealLadder(gl.Contract):
             got = leader_res.calldata
             return isinstance(got, str) and got.split("|")[0] == label
 
-        self.last = gl.vm.run_nondet_unsafe(leader_fn, validator_fn)
+        self.last = gl.vm.run_nondet(leader_fn, validator_fn)
         self.counter = u256(int(self.counter) + 1)
 
     @gl.public.write

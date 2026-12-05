@@ -9,7 +9,7 @@ const { NET, pub, owner, guard, log, state, save, J, ROOT } = require("./common.
   }
   const b0 = await guard(account.address);
   console.log(NET, "owner", account.address, "balance", String(b0));
-  const est = await client.estimateTransactionFees({ leaderTimeunitsAllocation: 100n, validatorTimeunitsAllocation: 200n });
+  const est = await client.estimateTransactionFees({ leaderTimeunitsAllocation: 100n, validatorTimeunitsAllocation: 200n, rotations: [0n], executionBudgetPerRound: BigInt(process.env.EXEC_BUDGET || "1000000000000000") });
   const code = fs.readFileSync(path.join(ROOT, "contracts", "appeal_ladder.py"), "utf8");
   const sha = require("crypto").createHash("sha256").update(code).digest("hex");
   const t0 = Date.now();
