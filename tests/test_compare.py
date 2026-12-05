@@ -81,3 +81,16 @@ def test_posthoc_budget_reproduces_the_47_seat_records():
     d = json.load(open(os.path.join(ROOT, "data", "bradbury", "compare-posthoc.json")))
     for sid in ("A2", "A2b", "A3"):
         assert d[sid]["address_mismatches"] == 0 and d[sid]["round_mismatches"] == 0
+
+
+def test_pr37_posthoc_matches_chain_bonus_and_leader():
+    """Post hoc: PR #37 output (if generated) charges the chain's penalised leader with the chain's appellantBonus."""
+    import json, os, pytest
+    p = os.path.join(os.path.dirname(__file__), "..", "data", "bradbury", "compare-pr37.json")
+    if not os.path.exists(p):
+        pytest.skip("compare-pr37.json not generated")
+    d = json.load(open(p))
+    assert set(d) >= {"A1", "A1b", "A4", "A4b", "smoke_T2"}
+    for k, r in d.items():
+        assert r["same_leader"] and r["bonus_matches"], k
+        assert r["pr37_total_charge"] == r["pr37_correction_bonus"] + r["pr37_other_gain_supplied"], k

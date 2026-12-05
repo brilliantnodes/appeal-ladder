@@ -104,7 +104,7 @@ def scenario(sid):
     exact = c["address_mismatches"] == 0 and c["round_mismatches"] == 0 and c.get("invariants") == "pass"
     penm = c.get("penalty_mismatches")
     if exact:
-        badge = '<span class="badge warn">fee credits exact · leader penalty not in simulator</span>' if penm else '<span class="badge ok">exact</span>'
+        badge = '<span class="badge warn">fee credits exact · leader correction not in simulator main (PR #37 models it)</span>' if penm else '<span class="badge ok">exact</span>'
     elif c.get("sim_error"):
         badge = '<span class="badge warn">not exact under the declared budget</span>'
     else:
@@ -172,7 +172,7 @@ def main():
     body = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Appeal Ladder · successful appeals on GenLayer Bradbury, checked against the fee simulator</title><style>{css}</style></head><body>
 <header class="hero"><div class="wrap">
-<div class="kicker">Brilliant Nodes · GenLayer Gas Fees Simulator Tests · Bradbury testnet, 5–6 Dec 2026</div>
+<div class="kicker">Brilliant Nodes · GenLayer Gas Fees Simulator Tests · Bradbury testnet, runs on 5 Dec 2026 (UTC)</div>
 <h1>Appeal Ladder</h1>
 <p class="lede">When an appeal on GenLayer actually overturns a decision, do the deployed contracts pay what the official fee simulator says? Earlier on-chain checks could only test appeals that failed. We made appeals succeed, on purpose and in public, with a clock.</p>
 <div class="stats">{"".join(f'<div class="stat"><div class="n">{E(str(v))}</div><div class="t">{E(k)}</div></div>' for k, v in head.items())}</div>
@@ -180,10 +180,10 @@ def main():
 <main class="wrap">
 <section class="explain"><h2>How an appeal is made to succeed</h2>
 <div class="clock"><div class="lane"><div class="seg a">accept</div><div class="flip">flip</div><div class="seg r">reject</div></div>
-<p>Every validator reads the current time from Cloudflare's public <span class="mono">/cdn-cgi/trace</span>. The contract's rule changes at flip times written into the transaction itself, so anyone can see on chain why each vote went the way it did. The original committee votes before the flip; the appeal jury votes after it. These are <b>induced</b> successful appeals: real Bradbury validators and the protocol's own success record, but the appellant knew the outcome. They test fee accounting on the successful paths, not whether appeals correct a faulty majority.</p></div>
+<p>Every validator reads the current time from Cloudflare's public <span class="mono">/cdn-cgi/trace</span>. The rule toggles at flip times written into the transaction itself (A1 starts at reject, A2 and A3 at accept; the picture shows the A2/A3 case), so anyone can check on chain which rule applied; the validators' own clock readings are not recorded. The original committee votes before the flip; the appeal jury votes after it. These are <b>induced</b> successful appeals: real Bradbury validators and the protocol's own success record, but the appellant knew the outcome. They test fee accounting on the successful paths, not whether appeals correct a faulty majority.</p></div>
 </section>
-<section class="card alert"><h2>The finding for GenLayer: who pays the appellant</h2>
-<p>On every successful leader-type appeal (4 of 4 registered and repeat runs, plus smoke_T2) the chain penalised the <b>original round's leader</b>; the penalty's appellantBonus part equals the appellant's profit: <span class="mono">ValidatorPenaltyRecorded</span> 4025 = <span class="mono">LeaderCorrectionCharged</span> appellantBonus 3450 + gainBound 575 on a leader appeal, 1975 = 1650 + 325 on a leader-timeout appeal. The simulator has no such penalty: it charges the reward to the sender. That the penalty funds the profit is our inference. Fee credits match it exactly; the penalty side does not. Draft reports in <a href="https://github.com/brilliantnodes/appeal-ladder/tree/main/issues">issues/</a> (not opened).</p></section>
+<section class="card alert"><h2>The leader correction: deployed on Bradbury, not yet in the simulator's main branch</h2>
+<p>On every successful leader-type appeal (4 of 4 registered and repeat runs, plus smoke_T2) the chain charged the <b>original round's leader</b>: <span class="mono">ValidatorPenaltyRecorded</span> 4025 = <span class="mono">LeaderCorrectionCharged</span> appellantBonus 3450 + gainBound 575 on a leader appeal, 1975 = 1650 + 325 on a leader-timeout appeal; appellantBonus equals the appellant's profit. The simulator's main branch (101c31e) does not model this; open simulator PR #37 ("owner-funded negative fees") does. Post hoc, PR #37 charges the same leader with the same bonus on all five records; it takes the 575 / 325 part as an input, so that part remains an open question. Fee credits match main exactly. Draft issues in <a href="https://github.com/brilliantnodes/appeal-ladder/tree/main/issues">issues/</a> (not opened).</p></section>
 <h2>Registered scenarios</h2>
 {"".join(scenario(s) for s in order if s in ("A1","A2","A3","A4","A5"))}
 <h2>Unplanned repeats</h2>
@@ -194,12 +194,12 @@ def main():
 {"".join(scenario(s) for s in observed)}
 <section class="card"><h2>The third-party appellant</h2>
 <p>Address <a class="mono" href="{SCAN}/address/0xD20EA26E2A59e9b3be5d91AF7668DcaefE68De7d" target="_blank" rel="noopener">0xD20EA26E…De7d</a> (about 1,000,000 test GEN) appealed every leader timeout we produced within seconds, depositing exactly the minimum bond, and chained appeals while leaders kept timing out. It did not appeal UNDETERMINED or ACCEPTED transactions. We do not know who runs it.</p></section>
-<section class="card"><h2>Effects on others</h2><p>Test GEN on a testnet, but it touched other parties. Five validators were penalised for doing their job by their own clock (round-0 leaders of A1 and A1b: 4025 each; of A4, A4b and smoke_T2: 1975 each). The third-party appellant lost eight bonds (1100 + 2300 + 4700 + 9500 on A5, which we designed knowing it would appeal and lose; 1030 + 2230 + 4630 + 9430 on smoke_T). We offer this list to GenLayer with the report.</p></section>
+<section class="card"><h2>Effects on others</h2><p>Test GEN on a testnet, but it touched other parties. Five validators were charged the leader correction although they followed the rule by their own clock (round-0 leaders of A1 and A1b: 4025 each; of A4, A4b and smoke_T2: 1975 each). The third-party appellant lost eight bonds (1100 + 2300 + 4700 + 9500 on A5, which we designed knowing it would appeal and lose; 1030 + 2230 + 4630 + 9430 on smoke_T). We offer this list to GenLayer with the report.</p></section>
 <section class="card"><h2>Limits</h2><ul>
-<li>Bradbury testnet on one day; one to three transactions per path. Nothing about mainnet or Clarke.</li>
+<li>Bradbury testnet, all runs on 5 Dec 2026 (UTC); one to three transactions per path, smoke tests included. Nothing about mainnet or Clarke.</li>
 <li>Induced appeals: the overturn follows a public clock rule, not a faulty majority.</li>
 <li>The simulator models time-unit fees only. Execution budget, receipt and storage fees are outside the comparison. Txid-less burn events were scanned over blocks 832000–832934; none concerns the penalised leaders.</li>
-<li>The binary checks script, the penalty comparison, the post-hoc budget run and the repeats were decided after the data were seen.</li>
+<li>The binary checks script, the penalty comparison, the post-hoc budget run, the PR #37 run, the A2/A3 appellant check (3500 on 1400) and the repeats were decided after the data were seen. The A4 and A5 paths were first seen in smoke tests (DESIGN.md §8).</li>
 <li>GENPerTimeUnit is 1 wei on Bradbury, so every amount here is in time units and economically negligible.</li>
 </ul></section>
 <section class="card"><h2>Credit and reproduce</h2>

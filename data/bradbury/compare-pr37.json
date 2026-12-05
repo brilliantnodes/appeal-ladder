@@ -1,0 +1,92 @@
+{
+ "A1": {
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "penalised_on_chain": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+  "pr37_charged": "0x2fd8b3ce65ca330a9ede089a3ef206d4e525ead9",
+  "chain_appellantBonus": 3450,
+  "pr37_correction_bonus": 3450,
+  "chain_gainBound": 575,
+  "pr37_other_gain_supplied": 575,
+  "chain_penalty": 4025,
+  "pr37_total_charge": 4025,
+  "bonus_matches": true,
+  "same_leader": true,
+  "total_matches": true
+ },
+ "A1b": {
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_SUCCESSFUL",
+   "NORMAL_ROUND"
+  ],
+  "penalised_on_chain": "0xde5bbcfc1923d6da53111d60c6beddada5187e44",
+  "pr37_charged": "0xde5bbcfc1923d6da53111d60c6beddada5187e44",
+  "chain_appellantBonus": 3450,
+  "pr37_correction_bonus": 3450,
+  "chain_gainBound": 575,
+  "pr37_other_gain_supplied": 575,
+  "chain_penalty": 4025,
+  "pr37_total_charge": 4025,
+  "bonus_matches": true,
+  "same_leader": true,
+  "total_matches": true
+ },
+ "A4": {
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "penalised_on_chain": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+  "pr37_charged": "0x47ae0f5258b9123183da8b8473e6ed55803049da",
+  "chain_appellantBonus": 1650,
+  "pr37_correction_bonus": 1650,
+  "chain_gainBound": 325,
+  "pr37_other_gain_supplied": 325,
+  "chain_penalty": 1975,
+  "pr37_total_charge": 1975,
+  "bonus_matches": true,
+  "same_leader": true,
+  "total_matches": true
+ },
+ "A4b": {
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "penalised_on_chain": "0x6eb53260b0a5d7755a54d3de38aee28d5b0853ec",
+  "pr37_charged": "0x6eb53260b0a5d7755a54d3de38aee28d5b0853ec",
+  "chain_appellantBonus": 1650,
+  "pr37_correction_bonus": 1650,
+  "chain_gainBound": 325,
+  "pr37_other_gain_supplied": 325,
+  "chain_penalty": 1975,
+  "pr37_total_charge": 1975,
+  "bonus_matches": true,
+  "same_leader": true,
+  "total_matches": true
+ },
+ "smoke_T2": {
+  "labels": [
+   "SKIP_ROUND",
+   "APPEAL_LEADER_TIMEOUT_SUCCESSFUL",
+   "LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND"
+  ],
+  "penalised_on_chain": "0x860f65b87f9cbf29439f3b98599c2709e92bb225",
+  "pr37_charged": "0x860f65b87f9cbf29439f3b98599c2709e92bb225",
+  "chain_appellantBonus": 1650,
+  "pr37_correction_bonus": 1650,
+  "chain_gainBound": 325,
+  "pr37_other_gain_supplied": 325,
+  "chain_penalty": 1975,
+  "pr37_total_charge": 1975,
+  "bonus_matches": true,
+  "same_leader": true,
+  "total_matches": true
+ }
+}

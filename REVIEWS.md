@@ -69,3 +69,20 @@ chain and scanned every git object for secrets (none). Eleven smaller items, all
 | 9 | stale "(simulator could not run)" in the jury check | "simulator raised under the declared budget; post hoc it agrees" |
 | 10 | A3 refusal time | by 22:05:41 UTC, about 9.5 minutes before the 22:15:16 deadline |
 | 11 | repro steps in issues incomplete | `npm install` and the `.venv` lines added |
+
+## 4. Pre-submission check (6 Dec 2026), `research/precheck-appeal-ladder-2026-12-06.md`
+
+| Sev | Item | Fix |
+|---|---|---|
+| H1 | The leader correction was framed as a simulator bug and a new finding; simulator PR #37 already models it. | We checked PR #37 (branch `codex/coalition-economic-invariants`, tip `2472e41`, open, not in main). The wording everywhere (README finding 2 and For GenLayer row 1, docs page card, issue 01, checks headline) is now: main (101c31e) does not yet model the leader correction that Bradbury charges; open PR #37 adds it. "Bug", "new" and "severity: high" are removed. A post-hoc run (`tools/compare_pr37.py` → `data/bradbury/compare-pr37.json`, test added) shows PR #37 charges the same leader with the same bonus (3450 / 1650) on all 5 records. It does **not** explain 575 / 325, because `other_gain_bound` is an input there; that question stays open. |
+| H2 | "3 of 5 registered transactions exact" overstated parity. | Headline now reads "exact on fee credits (A1 and A4 also carry the leader correction main does not model)". Repeats are qualified the same way (A1b, A4b). |
+| M | Undecoded logs not quantified. | README Measurement: 5–11 per transaction (A1 7/135, A4 6/92, A2/A3 11/276, A5 5/166). The cause is a topic0 missing from Mutu-s's `topics.json`; 8 distinct, kept raw and receipt-checked. |
+| M | Pre-registration line hid that A4/A5 paths were seen first. | Line now names smoke_T / smoke_T2 and DESIGN §8; the page Limits says the same. |
+| M | Issue 05 read as a bug report. | Titled and marked as documentation; README says the drafts are not bug reports. |
+| M | "refused any further appeal". | Now "refused a further appeal in the one case tried (A3)". |
+| M | Successful-appeal count inconsistent. | Headline: 7 in registered runs and repeats (8 with smoke_T2), used the same way everywhere. |
+| L | Clock diagram scope. | Text says the picture is the A2/A3 case (A1 starts at reject), and that validators' clock readings are not on chain. |
+| L | "3500 on 1400" not marked post hoc. | Marked in finding 4 and in the after-the-data list. |
+| L | Date range. | All runs on 5 Dec 2026 (UTC): header, kicker and Limits. |
+
+Tests 54 passed; checks, README and page rebuilt; verify re-run.

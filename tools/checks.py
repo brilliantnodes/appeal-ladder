@@ -180,12 +180,12 @@ pen_runs = [s for s in REGISTERED + REPEATS if s in CMP and CMP[s].get("penaltie
 pen_diff = [s for s in pen_runs if CMP[s].get("penalty_mismatches")]
 lt_appeals = [s for s in REGISTERED + REPEATS if s in CMP and any(l in ("APPEAL_LEADER_SUCCESSFUL", "APPEAL_LEADER_TIMEOUT_SUCCESSFUL") for l in (CMP[s].get("labels_final") or []))]
 out["_headline"] = {
-    "pre-registered transactions exact (fee credits)": f"{re_} of {rn}",
+    "pre-registered transactions exact on fee credits (A1 and A4 also carry the leader correction main does not model)": f"{re_} of {rn}",
     "registered checks passed (pre-registered runs)": f"{rp} of {rt}",
-    "unplanned repeats exact": f"{pe} of {pn}",
-    "fee credits equal per address": f"{ra_ok} of {ra_n} registered, {pa_ok} of {pa_n} repeats",
-    "leader penalty not modelled by the simulator (post hoc)": f"{len(pen_diff)} of {len(lt_appeals)} successful leader-type appeals ({', '.join(lt_appeals)}), and smoke_T2",
-    "successful appeals observed": str(sum(1 for s in REGISTERED + REPEATS if s in CMP for l in (CMP[s].get("labels_final") or CMP[s].get("labels") or []) if l.endswith("_SUCCESSFUL") and "UNSUCCESSFUL" not in l)),
+    "unplanned repeats exact on fee credits (A1b and A4b also carry the leader correction)": f"{pe} of {pn}",
+    "fee credits equal per address, where the simulator ran": f"{ra_ok} of {ra_n} registered, {pa_ok} of {pa_n} repeats",
+    "leader correction charged on chain, not in simulator main 101c31e (open PR #37 models it; post hoc)": f"{len(pen_diff)} of {len(lt_appeals)} successful leader-type appeals ({', '.join(lt_appeals)}), and smoke_T2",
+    "successful appeals in registered runs and repeats (8 with smoke_T2)": str(sum(1 for s in REGISTERED + REPEATS if s in CMP for l in (CMP[s].get("labels_final") or CMP[s].get("labels") or []) if l.endswith("_SUCCESSFUL") and "UNSUCCESSFUL" not in l)),
 }
 json.dump(out, open(os.path.join(D, "checks.json"), "w"), indent=1)
 for s in out:

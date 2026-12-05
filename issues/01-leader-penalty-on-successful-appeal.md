@@ -1,7 +1,7 @@
-# Draft issue (not opened): successful leader / leader-timeout appeals penalise the original leader on chain; the simulator has no such penalty
+# Draft issue (not opened): the simulator's main branch (101c31e) does not yet model the leader correction that Bradbury charges; open PR #37 adds it
 
 **Repo:** genlayerlabs/genlayer-fee-distribution-simulator (at `101c31e`) · **Network:** Bradbury testnet, chain 4221, 5 Dec 2026
-**Severity guess:** high for the specification (who funds the appellant's reward differs on every successful leader-type appeal); negligible value at testnet prices (GENPerTimeUnit = 1 wei).
+**Kind:** the main branch lags the deployed contracts. This is most likely GenLayer's own design, already modelled in open PR #37 (branch `codex/coalition-economic-invariants`, tip `2472e41`, 9 Oct 2026); the request is to merge or document it, and to say how `gainBound` is set. Value at testnet prices is negligible (GENPerTimeUnit = 1 wei).
 
 ## Observed
 
@@ -25,9 +25,23 @@ Scanning blocks 832000–832934 for `ValidatorFeePenaltyBurned`, `ForfeitedRewar
 
 On successful **validator** appeals (txIds 0xc97ef274…dff, 0x264423f9…a773, 0x4200a716…1de) there is no such event, although the appellant's profit (2100) is also paid.
 
-## Simulator says
+## Simulator main (101c31e) says
 
 `process_transaction` on the exact same vote records gives those leaders `slashed = 0` and `burned = 0`, and charges the appellant's reward to the sender (leader appeal: sender cost 8350, earned back 2600). Labels: SKIP_ROUND, APPEAL_LEADER_SUCCESSFUL / APPEAL_LEADER_TIMEOUT_SUCCESSFUL, then NORMAL_ROUND / LEADER_TIMEOUT_150_PREVIOUS_NORMAL_ROUND. All `ValidatorFeeDistributed` credits match exactly; only the penalty side differs.
+
+## Open PR #37 (post hoc)
+
+PR #37 adds `simulate_owner_funded_fees` (`src/fee_simulator/core/owner_liability.py`), which charges the original leader `appellant bonus + other_gain_bound` on `APPEAL_LEADER_SUCCESSFUL` and `APPEAL_LEADER_TIMEOUT_SUCCESSFUL`. We ran it **after** seeing the results (not pre-registered), with `tools/compare_pr37.py` on the same records, supplying each chain `gainBound` as `other_gain_bound`:
+
+| Run | Same leader charged | appellantBonus chain / PR #37 | total chain / PR #37 |
+|---|---|---|---|
+| A1 | yes | 3450 / 3450 | 4025 / 4025 |
+| A1b | yes | 3450 / 3450 | 4025 / 4025 |
+| A4 | yes | 1650 / 1650 | 1975 / 1975 |
+| A4b | yes | 1650 / 1650 | 1975 / 1975 |
+| smoke_T2 | yes | 1650 / 1650 | 1975 / 1975 |
+
+So PR #37 explains who is charged and the bonus part. It does **not** explain the 575 / 325 part: in PR #37 `other_gain_bound` is a committed input, so the equal totals only show consistency. How the deployed contract derives `gainBound` (575 for bond 2300, 325 for bond 1100) is the open question. The values fit bond ÷ 4, plus half the leader allocation (50) in the timeout case (575 = 2300 / 4; 325 = 1100 / 4 + 50), but two data points cannot establish a rule.
 
 ## Reproduce
 
@@ -37,8 +51,11 @@ npm install
 git clone https://github.com/genlayerlabs/genlayer-fee-distribution-simulator vendor/sim && git -C vendor/sim checkout 101c31e
 python3 -m venv .venv && .venv/bin/pip install -r vendor/sim/requirements.txt
 (cd vendor/sim && NET=bradbury ../../.venv/bin/python ../../tools/compare.py A1 A4)   # see "penalties" in data/bradbury/compare.json
+# post hoc, PR #37:
+git clone https://github.com/genlayerlabs/genlayer-fee-distribution-simulator vendor/sim37 && git -C vendor/sim37 fetch origin pull/37/head && git -C vendor/sim37 checkout 2472e41
+(cd vendor/sim37 && NET=bradbury ../../.venv/bin/python ../../tools/compare_pr37.py)   # writes data/bradbury/compare-pr37.json
 ```
 
 ## Note on how these appeals were produced
 
-The appeals were induced with a public clock rule in the contract (the original committee rejected or timed out by design), so the penalised leaders did nothing wrong by their own clock. This is exactly the case where a penalty on the original leader is questionable, which is worth deciding explicitly in the specification.
+The appeals were induced with a public clock rule in the contract (the original committee rejected or timed out by design), so the penalised leaders did nothing wrong by their own clock. Whether the correction should apply when the original leader followed the rule correctly is worth stating in the specification.
