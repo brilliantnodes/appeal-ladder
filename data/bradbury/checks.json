@@ -429,7 +429,7 @@
   "registered checks passed (pre-registered runs)": "22 of 22",
   "unplanned repeats exact on fee credits (A1b and A4b also carry the leader correction)": "2 of 3",
   "fee credits equal per address, where the simulator ran": "22 of 22 registered, 17 of 17 repeats",
-  "leader correction charged on chain, not in simulator main 101c31e (open PR #37 models it; post hoc)": "4 of 4 successful leader-type appeals (A1, A4, A1b, A4b), and smoke_T2",
+  "leader correction charged on chain, not in simulator main 101c31e (open PR #37 models it; post hoc): successful leader-type appeals A1, A4, A1b, A4b, plus smoke_T2": "4 of 4",
   "successful appeals in registered runs and repeats (8 with smoke_T2)": "7"
  }
 }

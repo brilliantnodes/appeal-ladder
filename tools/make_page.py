@@ -166,6 +166,31 @@ def scenario(sid):
 </section>'''
 
 
+# Plain-English headlines for the top tiles (the technical label stays underneath as the subtitle).
+PLAIN_TILES = [
+    ("pre-registered transactions exact", "planned runs where every fee payment matched the simulator"),
+    ("registered checks passed", "planned checks that passed"),
+    ("unplanned repeats exact", "extra repeat runs where every fee payment matched"),
+    ("fee credits equal per address", "accounts paid exactly what the simulator predicts, wherever it could run"),
+    ("leader correction charged on chain", "winning appeals against a leader where the testnet fined that leader; the simulator has no such fine yet"),
+    ("successful appeals in registered runs", "appeals that won on the testnet"),
+]
+PLAIN_WORDS = [
+    "We made appeals win on GenLayer's Bradbury testnet on purpose, using a public clock, and checked who got paid against GenLayer's official fee simulator.",
+    "Wherever the simulator could process a run, every account was paid exactly what it predicts.",
+    "When an appeal against the leader wins, the testnet also fines the original leader; most of that fine matches the appellant's reward. The simulator's main version has no such fine yet; a pending update (PR #37) adds it.",
+    "After an appeal against the validators' vote won, the testnet re-ran the transaction with a jury of 47 instead of the 11 the simulator expects, and paid beyond the transaction's budget. Why 47 is not known.",
+    "Our tests cost others something: five validators were fined and an outside account lost eight bonds, all in test tokens. Everything is listed below.",
+]
+
+
+def plain_tile(k):
+    for key, txt in PLAIN_TILES:
+        if k.startswith(key):
+            return txt
+    return ""
+
+
 def main():
     order = [k for k in ["A1", "A2", "A3", "A4", "A5"] + sorted(k for k in CMP if k.startswith("A") and k not in ("A1", "A2", "A3", "A4", "A5")) if k in CMP]
     observed = [k for k in ["smoke_T", "smoke_T2"] if k in CMP]
@@ -177,7 +202,8 @@ def main():
 <div class="kicker">Brilliant Nodes · GenLayer Gas Fees Simulator Tests · Bradbury testnet, runs on 5 Dec 2026 (UTC)</div>
 <h1>Appeal Ladder</h1>
 <p class="lede">When an appeal on GenLayer actually overturns a decision, do the deployed contracts pay what the official fee simulator says? Earlier on-chain checks could only test appeals that failed. We made appeals succeed, on purpose and in public, with a clock.</p>
-<div class="stats">{"".join(f'<div class="stat"><div class="n">{E(str(v))}</div><div class="t">{E(k)}</div></div>' for k, v in head.items())}</div>
+<div class="plainbox"><h2>In plain words</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in PLAIN_WORDS)}</ul></div>
+<div class="stats">{"".join(f'<div class="stat"><div class="n">{E(str(v))}</div><div class="p">{E(plain_tile(k))}</div><div class="t">{E(k)}</div></div>' for k, v in head.items())}</div>
 </div></header>
 <main class="wrap">
 <section class="explain"><h2>How an appeal is made to succeed</h2>

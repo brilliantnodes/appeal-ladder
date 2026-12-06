@@ -6,6 +6,15 @@ Brilliant Nodes · GenLayer portal: Validator → Gas Fees Simulator Tests · ru
 
 Results page: https://brilliantnodes.github.io/appeal-ladder/ · Design note (registered before the first counted transaction): [DESIGN.md](DESIGN.md) · Reviews: [REVIEWS.md](REVIEWS.md) · Draft issues for GenLayer (not opened): [issues/](issues/)
 
+## In plain words
+
+- We made appeals win on GenLayer's Bradbury testnet on purpose, using a public clock, and checked who got paid against GenLayer's official fee simulator.
+- Wherever the simulator could process a run, every account was paid exactly what it predicts (22 of 22 in the planned runs, 17 of 17 in the repeats).
+- When an appeal against the leader wins, the testnet also fines the original leader; most of that fine matches the appellant's reward. The simulator's main version has no such fine yet; a pending update (PR #37) adds it. We found this afterwards, in the final audit.
+- After an appeal against the validators' vote won, the testnet re-ran the transaction with a jury of 47 instead of the 11 the simulator expects, and paid beyond the transaction's budget. Why 47 is not known.
+- Our tests cost others something: five validators were fined and an outside account lost eight bonds, all in test tokens. Every case is listed below.
+- These are appeals made to win by a rule we set in advance: they test the fee accounting, not whether appeals fix a wrong majority.
+
 ## The question
 
 GenLayer's [fee distribution simulator](https://github.com/genlayerlabs/genlayer-fee-distribution-simulator) (commit `101c31e`) is the reference specification of how fees, appeal bonds and appellant rewards are split. The best on-chain check so far, [Mutu-s (0xHub)/genlayer-fee-sim-testnet](https://github.com/Mutu-s/genlayer-fee-sim-testnet) (3 Dec 2026), matched it on Bradbury for normal rounds, failed appeals, a voided appeal and a leader timeout. It could not reach **successful appeals**: its contract could never change its own outcome.
