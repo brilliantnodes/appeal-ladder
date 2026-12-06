@@ -171,16 +171,17 @@ PLAIN_TILES = [
     ("pre-registered transactions exact", "planned runs where every fee payment matched the simulator"),
     ("registered checks passed", "planned checks that passed"),
     ("unplanned repeats exact", "extra repeat runs where every fee payment matched"),
-    ("fee credits equal per address", "accounts paid exactly what the simulator predicts, wherever it could run"),
+    ("fee credits equal per address", "accounts whose fees matched the simulator, wherever it could run"),
     ("leader correction charged on chain", "winning appeals against a leader where the testnet fined that leader; the simulator has no such fine yet"),
     ("successful appeals in registered runs", "appeals that won on the testnet"),
 ]
 PLAIN_WORDS = [
     "We made appeals win on GenLayer's Bradbury testnet on purpose, using a public clock, and checked who got paid against GenLayer's official fee simulator.",
-    "Wherever the simulator could process a run, every account was paid exactly what it predicts.",
-    "When an appeal against the leader wins, the testnet also fines the original leader; most of that fine matches the appellant's reward. The simulator's main version has no such fine yet; a pending update (PR #37) adds it.",
+    "Wherever the simulator could process a run, every account received exactly the fees it predicts, the leader fine below aside.",
+    "When an appeal against the leader wins, the testnet also fines the original leader; most of that fine matches the appellant's reward. The simulator's main version has no such fine yet; a pending update (PR #37) adds it. We found this afterwards, in the final audit.",
     "After an appeal against the validators' vote won, the testnet re-ran the transaction with a jury of 47 instead of the 11 the simulator expects, and paid beyond the transaction's budget. Why 47 is not known.",
     "Our tests cost others something: five validators were fined and an outside account lost eight bonds, all in test tokens. Everything is listed below.",
+    "These are appeals made to win by a rule we set in advance: they test the fee accounting, not whether appeals fix a wrong majority.",
 ]
 
 

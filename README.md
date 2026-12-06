@@ -9,7 +9,7 @@ Results page: https://brilliantnodes.github.io/appeal-ladder/ · Design note (re
 ## In plain words
 
 - We made appeals win on GenLayer's Bradbury testnet on purpose, using a public clock, and checked who got paid against GenLayer's official fee simulator.
-- Wherever the simulator could process a run, every account was paid exactly what it predicts (22 of 22 in the planned runs, 17 of 17 in the repeats).
+- Wherever the simulator could process a run, every account received exactly the fees it predicts, the leader fine below aside (22 of 22 accounts in the planned runs, 17 of 17 in the repeats).
 - When an appeal against the leader wins, the testnet also fines the original leader; most of that fine matches the appellant's reward. The simulator's main version has no such fine yet; a pending update (PR #37) adds it. We found this afterwards, in the final audit.
 - After an appeal against the validators' vote won, the testnet re-ran the transaction with a jury of 47 instead of the 11 the simulator expects, and paid beyond the transaction's budget. Why 47 is not known.
 - Our tests cost others something: five validators were fined and an outside account lost eight bonds, all in test tokens. Every case is listed below.
