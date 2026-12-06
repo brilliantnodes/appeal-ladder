@@ -34,7 +34,7 @@ def seat_rule_check(c, L, V):
     """When the simulator cannot process a record (sim_error), check the chain's per-seat payouts
     against the simulator's own per-seat rules for the labels it assigns (label_rounds plus the
     SKIP rewrite): skipped round 0; successful-validator-appeal juror V; normal round leader L + V,
-    other members V. Reported separately from 'transaction exact'."""
+    other members V. Reported separately from 'exact on fee credits'."""
     labels = list(c.get("labels") or [])
     for i, l in enumerate(labels):
         if l in ("APPEAL_VALIDATOR_SUCCESSFUL", "APPEAL_LEADER_SUCCESSFUL") and i > 0 and labels[i - 1] == "NORMAL_ROUND":
@@ -150,7 +150,7 @@ def checks_for(sid):
             "detail": "; ".join(f'round {p["round"]} {p["address"][:10]}: chain penalty {p["chain_penalty"]}, simulator slashed+burned {p["sim_slashed_plus_burned"]}' for p in c["penalties"])}
     for k, v in out.items():
         v["registered"] = k in SIX
-    out["transaction exact"] = {"pass": (c["address_mismatches"] == 0 and c["round_mismatches"] == 0 and c.get("invariants") == "pass") if not c.get("sim_error") else False,
+    out["exact on fee credits"] = {"pass": (c["address_mismatches"] == 0 and c["round_mismatches"] == 0 and c.get("invariants") == "pass") if not c.get("sim_error") else False,
                                 "detail": (f'{c["address_mismatches"]} address and {c["round_mismatches"]} round mismatches in ValidatorFeeDistributed credits'
                                            if not c.get("sim_error") else "not computed: the simulator raised under the declared budget"), "registered": True}
     return out
@@ -161,8 +161,8 @@ out = {sid: checks_for(sid) for sid in CMP if sid in ST["tx"] and sid not in ("s
 
 def tally(ids):
     ids = [s for s in ids if s in out]
-    exact = sum(1 for s in ids if out[s]["transaction exact"]["pass"])
-    six = [(s, k, v["pass"]) for s in ids for k, v in out[s].items() if v.get("registered") and k != "transaction exact" and v["pass"] is not None]
+    exact = sum(1 for s in ids if out[s]["exact on fee credits"]["pass"])
+    six = [(s, k, v["pass"]) for s in ids for k, v in out[s].items() if v.get("registered") and k != "exact on fee credits" and v["pass"] is not None]
     return exact, len(ids), sum(1 for b in six if b[2]), len(six)
 
 

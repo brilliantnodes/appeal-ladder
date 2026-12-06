@@ -71,7 +71,7 @@ for sid in order:
     who = "ours" if c["appellants"] and all(a in ours for a in c["appellants"]) else ("third party" if c["appellants"] else "none")
     if sid == "A3":
         who += "; 2nd step refused (CanNotAppeal)"
-    passed = [v["pass"] for kk, v in k.items() if v.get("registered") and v["pass"] is not None and kk != "transaction exact"]
+    passed = [v["pass"] for kk, v in k.items() if v.get("registered") and v["pass"] is not None and kk != "exact on fee credits"]
     v = VER.get(sid, {})
     onchain = ("re-checked " + ("✓" if v.get("match") else "✗")) if v else ""
     pen = "; ".join(f'{p["chain_penalty"]} / {p["sim_slashed_plus_burned"]}' for p in c.get("penalties", [])) or "none"

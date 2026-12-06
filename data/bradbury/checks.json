@@ -30,7 +30,7 @@
    "detail": "no validator jury on this path",
    "registered": true
   },
-  "transaction exact": {
+  "exact on fee credits": {
    "pass": true,
    "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
    "registered": true
@@ -72,7 +72,7 @@
    "detail": "round 0 0x860f65b8: chain penalty 1975, simulator slashed+burned 0",
    "registered": false
   },
-  "transaction exact": {
+  "exact on fee credits": {
    "pass": true,
    "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
    "registered": true
@@ -114,7 +114,7 @@
    "detail": "round 0 0x2fd8b3ce: chain penalty 4025, simulator slashed+burned 0",
    "registered": false
   },
-  "transaction exact": {
+  "exact on fee credits": {
    "pass": true,
    "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
    "registered": true
@@ -161,7 +161,7 @@
    "detail": "chain committees [5, 7, 47]; 47 is NORMAL_ROUND_SIZES[3] in the simulator's own table, whereas its labels for this path imply index 1 (11)",
    "registered": false
   },
-  "transaction exact": {
+  "exact on fee credits": {
    "pass": false,
    "detail": "not computed: the simulator raised under the declared budget",
    "registered": true
@@ -208,7 +208,7 @@
    "detail": "chain committees [5, 7, 47]; 47 is NORMAL_ROUND_SIZES[3] in the simulator's own table, whereas its labels for this path imply index 1 (11)",
    "registered": false
   },
-  "transaction exact": {
+  "exact on fee credits": {
    "pass": false,
    "detail": "not computed: the simulator raised under the declared budget",
    "registered": true
@@ -250,7 +250,7 @@
    "detail": "round 0 0x47ae0f52: chain penalty 1975, simulator slashed+burned 0",
    "registered": false
   },
-  "transaction exact": {
+  "exact on fee credits": {
    "pass": true,
    "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
    "registered": true
@@ -287,7 +287,7 @@
    "detail": "no validator jury on this path",
    "registered": true
   },
-  "transaction exact": {
+  "exact on fee credits": {
    "pass": true,
    "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
    "registered": true
@@ -329,7 +329,7 @@
    "detail": "round 0 0x6eb53260: chain penalty 1975, simulator slashed+burned 0",
    "registered": false
   },
-  "transaction exact": {
+  "exact on fee credits": {
    "pass": true,
    "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
    "registered": true
@@ -371,7 +371,7 @@
    "detail": "round 0 0xde5bbcfc: chain penalty 4025, simulator slashed+burned 0",
    "registered": false
   },
-  "transaction exact": {
+  "exact on fee credits": {
    "pass": true,
    "detail": "0 address and 0 round mismatches in ValidatorFeeDistributed credits",
    "registered": true
@@ -418,7 +418,7 @@
    "detail": "chain committees [5, 7, 47]; 47 is NORMAL_ROUND_SIZES[3] in the simulator's own table, whereas its labels for this path imply index 1 (11)",
    "registered": false
   },
-  "transaction exact": {
+  "exact on fee credits": {
    "pass": false,
    "detail": "not computed: the simulator raised under the declared budget",
    "registered": true

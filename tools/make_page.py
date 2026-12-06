@@ -144,6 +144,8 @@ def scenario(sid):
         bonds.append(pens)
     checks = CHK.get(sid, {})
     chk_html = "".join(f'<span class="chk {"ok" if v.get("pass") else ("na" if v.get("pass") is None else "bad")}{"" if v.get("registered") else " extra"}" title="{E(v.get("detail", ""))}">{E(k)}{"" if v.get("registered") else " ·added"}</span>' for k, v in checks.items())
+    if c.get("penalties"):
+        chk_html += '<span class="chk warn" title="Chain charged the round-0 leader (ValidatorPenaltyRecorded + LeaderCorrectionCharged); simulator main 101c31e does not model it, open PR #37 does (post-hoc run: same leader, same bonus).">leader correction (PR #37)</span>'
     return f'''
 <section class="card" id="{E(sid)}">
   <div class="head"><h3>{E(title)}</h3>{badge}</div>

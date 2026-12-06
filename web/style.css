@@ -15,4 +15,4 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{border-bottom:1
 .lane{display:flex;align-items:center;gap:0;margin-bottom:14px}.seg{flex:1;padding:10px;text-align:center;font-weight:700;border-radius:10px}.seg.a{background:#064e3b;color:#6ee7b7}.seg.r{background:#7f1d1d;color:#fca5a5}.flip{padding:0 14px;color:#fde68a;font-weight:700}
 footer{padding:30px 24px 60px}
 details{margin-top:8px}summary{cursor:pointer;color:#7dd3fc;font-size:.85rem}
-.alert{border-color:#b45309;background:linear-gradient(180deg,#1c1307,#111827)}.chk.extra{border-style:dashed}
+.alert{border-color:#b45309;background:linear-gradient(180deg,#1c1307,#111827)}.chk.extra{border-style:dashed}.chk.warn{color:#fcd34d;border-color:#b45309}
