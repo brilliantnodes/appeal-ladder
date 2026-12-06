@@ -178,7 +178,7 @@ PLAIN_TILES = [
 PLAIN_WORDS = [
     "We made appeals win on GenLayer's Bradbury testnet on purpose, using a public clock, and checked who got paid against GenLayer's official fee simulator.",
     "Wherever the simulator could process a run, every account received exactly the fees it predicts, the leader fine below aside.",
-    "When an appeal against the leader wins, the testnet also fines the original leader; most of that fine matches the appellant's reward. The simulator's main version has no such fine yet; a pending update (PR #37) adds it. We found this afterwards, in the final audit.",
+    "When an appeal against the leader wins, the testnet also fines the original leader; most of that fine matches the appellant's reward. The simulator's current version has no such fine yet; a pending update to the simulator adds it. We found this afterwards, in the final audit.",
     "After an appeal against the validators' vote won, the testnet re-ran the transaction with a jury of 47 instead of the 11 the simulator expects, and paid beyond the transaction's budget. Why 47 is not known.",
     "Our tests cost others something: five validators were fined and an outside account lost eight bonds, all in test tokens. Everything is listed below.",
     "These are appeals made to win by a rule we set in advance: they test the fee accounting, not whether appeals fix a wrong majority.",
@@ -211,7 +211,7 @@ def main():
 <div class="clock"><div class="lane"><div class="seg a">accept</div><div class="flip">flip</div><div class="seg r">reject</div></div>
 <p>Every validator reads the current time from Cloudflare's public <span class="mono">/cdn-cgi/trace</span>. The rule toggles at flip times written into the transaction itself (A1 starts at reject, A2 and A3 at accept; the picture shows the A2/A3 case), so anyone can check on chain which rule applied; the validators' own clock readings are not recorded. The original committee votes before the flip; the appeal jury votes after it. These are <b>induced</b> successful appeals: real Bradbury validators and the protocol's own success record, but the appellant knew the outcome. They test fee accounting on the successful paths, not whether appeals correct a faulty majority.</p></div>
 </section>
-<section class="card alert"><h2>The leader correction: deployed on Bradbury, not yet in the simulator's main branch</h2>
+<section class="card alert"><h2>The leader fine: charged on Bradbury, not yet in the simulator's current version</h2>
 <p>On every successful leader-type appeal (4 of 4 registered and repeat runs, plus smoke_T2) the chain charged the <b>original round's leader</b>: <span class="mono">ValidatorPenaltyRecorded</span> 4025 = <span class="mono">LeaderCorrectionCharged</span> appellantBonus 3450 + gainBound 575 on a leader appeal, 1975 = 1650 + 325 on a leader-timeout appeal; appellantBonus equals the appellant's profit. The simulator's main branch (101c31e) does not model this; open simulator PR #37 ("owner-funded negative fees") does. Post hoc, PR #37 charges the same leader with the same bonus on all five records; it takes the 575 / 325 part as an input, so that part remains an open question. Fee credits match main exactly. Draft issues in <a href="https://github.com/brilliantnodes/appeal-ladder/tree/main/issues">issues/</a> (not opened).</p></section>
 <h2>Registered scenarios</h2>
 {"".join(scenario(s) for s in order if s in ("A1","A2","A3","A4","A5"))}
