@@ -93,6 +93,8 @@ node tools/verify.cjs            # keyless re-check of every stored log against 
 node tools/analyze.cjs           # re-fetch every log (read-only)
 (cd vendor/sim && NET=bradbury ../../.venv/bin/python ../../tools/compare.py)
 (cd vendor/sim && POSTHOC_APPEAL_ROUNDS=2 NET=bradbury ../../.venv/bin/python ../../tools/compare.py A2 A2b A3)   # post hoc
+git clone https://github.com/genlayerlabs/genlayer-fee-distribution-simulator vendor/sim37 && git -C vendor/sim37 fetch origin pull/37/head && git -C vendor/sim37 checkout 2472e41
+(cd vendor/sim37 && NET=bradbury ../../.venv/bin/python ../../tools/compare_pr37.py)   # post hoc: simulator PR #37 (leader correction)
 node tools/burns.cjs             # search for burn events in the settlement transactions
 python3 tools/checks.py && python3 tools/fill_readme.py && python3 tools/make_page.py
 ```
@@ -104,7 +106,7 @@ Sending your own transactions needs a funded Bradbury key in `secrets/key.json` 
 - `contracts/appeal_ladder.py`: the clock-switch contract (`gate`, `slow`, `det`).
 - `tools/`: deploy, send, appeal (with guards), analyze, compare, checks, predict, verify, burns, fill_readme, make_page; `tools/mutu/`: Mutu-s's decoder and event table (MIT).
 - `data/predictions.json`: simulator predictions on idealised records, registered before the runs.
-- `data/bradbury/`: `state.json` (every transaction, appeal and contract), `ledger.jsonl`, `events/` (decoded logs with timestamps), `compare.json`, `compare-posthoc.json`, `checks.json`, `verify.json`, `burns.json`.
+- `data/bradbury/`: `state.json` (every transaction, appeal and contract), `ledger.jsonl`, `events/` (decoded logs with timestamps), `compare.json`, `compare-posthoc.json`, `compare-pr37.json` (post hoc, simulator PR #37 at 2472e41), `checks.json`, `verify.json`, `burns.json`.
 - `data/studio/`: the Studio dry run of the clock switch, with consensus histories. `data/mutu-replay/`: our comparison re-run on Mutu-s's events (reproduces his 6 of 7).
 - `reviews/`: the independent design review and final audit; `REVIEWS.md`: what changed. `issues/`: draft reports for GenLayer.
 - `docs/`: the results page.
